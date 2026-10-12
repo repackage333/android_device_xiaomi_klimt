@@ -1,0 +1,102 @@
+From: misakazip <git@misaka.zip>
+Subject: [PATCH] Use platform property reads without MiCloud SDK
+
+Replace the MiCloud property wrapper with the equivalent platform API.
+
+SPDX-FileCopyrightText: WitAqua
+SPDX-FileCopyrightText: The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+
+diff --git a/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali b/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali
+--- a/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali
++++ b/smali_classes2/com/miui/gallery/data/remote/RequestEnvCaChe$1.smali
+@@ -88,7 +88,7 @@
+     .line 119
+     const-string/jumbo v0, "ro.product.marketname"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali b/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali
+--- a/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali
++++ b/smali_classes2/com/miui/gallery/domain/LibraryStrategyUtils.smali
+@@ -36,7 +36,7 @@
+     .line 40
+     const-string/jumbo v0, "ro.soc.model"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali b/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali
+--- a/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali
++++ b/smali_classes2/com/miui/gallery/search/utils/SearchUtils.smali
+@@ -80,7 +80,7 @@
+     .line 146
+     const-string/jumbo v0, "ro.soc.model"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/com/miui/gallery/util/MiscUtil.smali b/smali_classes3/com/miui/gallery/util/MiscUtil.smali
+--- a/smali_classes3/com/miui/gallery/util/MiscUtil.smali
++++ b/smali_classes3/com/miui/gallery/util/MiscUtil.smali
+@@ -1002,7 +1002,7 @@
+ 
+     const-string v1, "0"
+ 
+-    invoke-static {v0, v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali b/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
+--- a/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
++++ b/smali_classes3/com/xiaomi/micloudsdk/cloudinfo/utils/CloudInfoUtils.smali
+@@ -495,7 +495,7 @@
+     .line 40
+     const-string/jumbo v1, "ro.product.mod_device"
+ 
+-    invoke-static {v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+diff --git a/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali b/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali
+--- a/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali
++++ b/smali_classes3/com/xiaomi/micloudsdk/utils/SystemUtils.smali
+@@ -10,7 +10,7 @@
+     .line 42
+     const-string/jumbo v0, "ro.mi.os.version.name"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -47,7 +47,7 @@
+     .line 30
+     const-string/jumbo v0, "ro.miui.ui.version.name"
+ 
+-    invoke-static {v0}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali b/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
+--- a/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
++++ b/smali_classes3/micloud/compat/independent/request/RequestEnvBuilderCompatInternal$1.smali
+@@ -112,7 +112,7 @@
+     .line 169
+     const-string/jumbo v1, "ro.product.marketname"
+ 
+-    invoke-static {v1}, Lmiui/cloud/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 

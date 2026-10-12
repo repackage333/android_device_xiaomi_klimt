@@ -1,0 +1,9 @@
+#
+# SPDX-FileCopyrightText: WitAqua
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+
+# Expose only the camera capability, not unlabeled vendor properties.
+get_prop(appdomain, vendor_camera_dsac_prop)

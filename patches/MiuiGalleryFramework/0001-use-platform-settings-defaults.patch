@@ -1,0 +1,62 @@
+Subject: [PATCH] Resolve MIUI settings defaults without MIUI framework resources
+
+Look up the platform notification color by name instead of a stock resource ID.
+Keep the stock 4000 ms LED period and false carrier-label default.
+These legacy settings must not prevent haptic feedback initialization.
+
+SPDX-FileCopyrightText: WitAqua
+SPDX-License-Identifier: Apache-2.0
+
+--- a/smali/android/provider/MiuiSettings$System.smali
++++ b/smali/android/provider/MiuiSettings$System.smali
+@@ -1069,7 +1069,15 @@
+ 
+     move-result-object v0
+ 
+-    const v1, 0x11060002
++    const-string v1, "config_defaultNotificationColor"
++
++    const-string v2, "color"
++
++    const-string v3, "android"
++
++    invoke-virtual {v0, v1, v2, v3}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v1
+ 
+     invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getColor(I)I
+ 
+@@ -1078,15 +1086,7 @@
+     sput v0, Landroid/provider/MiuiSettings$System;->CALL_BREATHING_LIGHT_COLOR_DEFAULT:I
+ 
+     .line 1158
+-    invoke-static {}, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;
+-
+-    move-result-object v0
+-
+-    const v1, 0x110b0015
+-
+-    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getInteger(I)I
+-
+-    move-result v0
++    const/16 v0, 0xfa0
+ 
+     sput v0, Landroid/provider/MiuiSettings$System;->CALL_BREATHING_LIGHT_FREQ_DEFAULT:I
+ 
+@@ -3024,15 +3024,7 @@
+ 
+     if-nez v0, :cond_1
+ 
+-    invoke-static {}, Landroid/content/res/Resources;->getSystem()Landroid/content/res/Resources;
+-
+-    move-result-object v0
+-
+-    const v1, 0x11050075
+-
+-    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getBoolean(I)Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     if-eqz v0, :cond_0
+ 

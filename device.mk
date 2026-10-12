@@ -68,6 +68,13 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sysconfig/miuicamera-hiddenapi-package-allowlist.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/miuicamera-hiddenapi-package-allowlist.xml \
     $(LOCAL_PATH)/configs/public.libraries-xiaomi.txt:$(TARGET_COPY_OUT_SYSTEM)/etc/public.libraries-xiaomi.txt
 
+# Xiaomi gallery and app-scoped stock SDKs.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/default-permissions-miuigallery.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-miuigallery.xml \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-miuigallery.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-miuigallery.xml \
+    $(LOCAL_PATH)/configs/permissions/miuigallery-shared-libraries.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/miuigallery-shared-libraries.xml \
+    $(LOCAL_PATH)/configs/sysconfig/miuigallery-hiddenapi-package-allowlist.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/miuigallery-hiddenapi-package-allowlist.xml
+
 # Common MediaTek diagnostics and SoC information
 PRODUCT_PACKAGES += \
     chipinfo \

@@ -1,0 +1,1176 @@
+From: misakazip <git@misaka.zip>
+Subject: [PATCH] Disable MiCloud account and synchronization paths
+
+Skip cloud startup, return no Xiaomi account, reject cloud synchronization
+and disable cloud album sharing. Google backup settings remain available.
+Keep local database, media browsing and Android file sharing paths.
+
+SPDX-FileCopyrightText: WitAqua
+SPDX-FileCopyrightText: The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+
+diff --git a/smali/com/miui/account/AccountHelper.smali b/smali/com/miui/account/AccountHelper.smali
+--- a/smali/com/miui/account/AccountHelper.smali
++++ b/smali/com/miui/account/AccountHelper.smali
+@@ -5,12 +5,9 @@
+ 
+ # direct methods
+ .method public static getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+-    .locals 0
++    .locals 1
+ 
+-    .line 23
+-    invoke-static {p0}, Lmiui/accounts/ExtraAccountManager;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
++    const/4 v0, 0x0
+ 
+-    move-result-object p0
+-
+-    return-object p0
++    return-object v0
+ .end method
+diff --git a/smali_classes2/com/miui/gallery/cloud/account/AccountCache.smali b/smali_classes2/com/miui/gallery/cloud/account/AccountCache.smali
+--- a/smali_classes2/com/miui/gallery/cloud/account/AccountCache.smali
++++ b/smali_classes2/com/miui/gallery/cloud/account/AccountCache.smali
+@@ -17,76 +17,11 @@
+ 
+ # direct methods
+ .method public static declared-synchronized getAccount()Landroid/accounts/Account;
+-    .locals 4
+-
+-    const-class v0, Lcom/miui/gallery/cloud/account/AccountCache;
+-
+-    monitor-enter v0
+-
+-    .line 52
+-    :try_start_0
+-    sget-object v1, Lcom/miui/gallery/cloud/account/AccountCache;->sAccountInfo:Lcom/miui/gallery/cloud/account/AccountCache$AccountInfo;
+-
+-    if-eqz v1, :cond_0
+-
+-    .line 53
+-    iget-object v1, v1, Lcom/miui/gallery/cloud/account/AccountCache$AccountInfo;->mAccount:Landroid/accounts/Account;
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    monitor-exit v0
+-
+-    return-object v1
+-
+-    :catchall_0
+-    move-exception v1
+-
+-    goto :goto_0
+-
+-    .line 55
+-    :cond_0
+-    :try_start_1
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->safeGetXiaomiAccount()Landroid/accounts/Account;
+-
+-    move-result-object v1
+-
+-    if-nez v1, :cond_1
+-
+-    .line 56
+-    invoke-static {}, Lcom/miui/gallery/util/BuildUtil;->isGlobal()Z
+-
+-    move-result v2
+-
+-    if-eqz v2, :cond_1
+-
+-    .line 57
+-    new-instance v1, Landroid/accounts/Account;
+-
+-    const-string v2, "google_default_account"
+-
+-    const-string v3, "default_type"
+-
+-    invoke-direct {v1, v2, v3}, Landroid/accounts/Account;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+-    :try_end_1
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+-
+-    monitor-exit v0
+-
+-    return-object v1
+-
+-    .line 59
+-    :cond_1
+-    monitor-exit v0
+-
+-    return-object v1
+-
+-    :goto_0
+-    :try_start_2
+-    monitor-exit v0
+-    :try_end_2
+-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+-
+-    throw v1
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return-object v0
+ .end method
+ 
+ .method public static getAccountInfo()Lcom/miui/gallery/cloud/account/AccountCache$AccountInfo;
+@@ -319,36 +254,9 @@
+ .end method
+ 
+ .method public static safeGetXiaomiAccount()Landroid/accounts/Account;
+-    .locals 2
+-
+-    .line 63
+-    invoke-static {}, Lcom/miui/gallery/preference/BaseGalleryPreferences$CTA;->isSystemCTAPermissionAllowed()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 64
+-    const-string v0, "AccountCache"
+-
+-    const-string/jumbo v1, "safeGetXiaomiAccount, CTA not allowed"
+-
+-    invoke-static {v0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->w(Ljava/lang/String;Ljava/lang/String;)V
++    .locals 1
+ 
+     const/4 v0, 0x0
+-
+-    return-object v0
+-
+-    .line 68
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/GalleryApp;->sGetAndroidContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    .line 69
+-    invoke-static {v0}, Lcom/miui/account/AccountHelper;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+-
+-    move-result-object v0
+ 
+     return-object v0
+ .end method
+diff --git a/smali_classes3/com/miui/gallery/util/SyncUtil.smali b/smali_classes3/com/miui/gallery/util/SyncUtil.smali
+--- a/smali_classes3/com/miui/gallery/util/SyncUtil.smali
++++ b/smali_classes3/com/miui/gallery/util/SyncUtil.smali
+@@ -88,262 +88,24 @@
+ .end method
+ 
+ .method public static checkSyncCondition(Z)Z
+-    .locals 2
+-
+-    .line 268
+-    invoke-static {}, Lcom/miui/gallery/preference/BaseGalleryPreferences$CTA;->canConnectNetwork()Z
+-
+-    move-result v0
+-
+-    const/4 v1, 0x0
+-
+-    if-nez v0, :cond_0
+-
+-    return v1
+-
+-    .line 271
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/util/BaseNetworkUtils;->isNetworkConnected()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_1
+-
+-    return v1
+-
+-    :cond_1
+-    if-nez p0, :cond_2
+-
+-    .line 274
+-    invoke-static {}, Lcom/miui/gallery/util/StaticContext;->sGetAndroidContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lmiuix/net/ConnectivityHelper;->getInstance(Landroid/content/Context;)Lmiuix/net/ConnectivityHelper;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Lmiuix/net/ConnectivityHelper;->isUnmeteredNetworkConnected()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_2
+-
+-    return v1
+-
+-    :cond_2
+-    if-nez p0, :cond_3
+-
+-    .line 277
+-    invoke-static {}, Lcom/miui/gallery/preference/GalleryPreferences$Sync;->getPowerCanSync()Z
+-
+-    move-result p0
+-
+-    if-nez p0, :cond_3
+-
+-    return v1
+-
+-    :cond_3
+-    const/4 p0, 0x1
+-
+-    return p0
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method public static doRequestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
+-    .locals 4
+-
+-    .line 211
+-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+-
+-    move-result-object p0
+-
+-    .line 212
+-    invoke-static {p0}, Lcom/miui/gallery/util/SyncUtil;->isGalleryCloudSyncable(Landroid/content/Context;)Z
+-
+-    move-result v0
+-
+-    const-string v1, "SyncUtil"
+-
+-    if-nez v0, :cond_0
+-
+-    .line 213
+-    const-string p0, "isGalleryCloudSyncable false"
+-
+-    invoke-static {v1, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 216
+-    :cond_0
+-    invoke-static {p0}, Lcom/miui/gallery/util/SyncUtil;->isSyncPause(Landroid/content/Context;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    .line 217
+-    const-string/jumbo p0, "sync has pause"
+-
+-    invoke-static {v1, p0}, Lcom/miui/gallery/util/SyncLogger;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 221
+-    :cond_1
+-    invoke-static {}, Lcom/miui/gallery/util/SyncUtil;->checkIsCameraScene()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_2
+-
+-    .line 222
+-    const-string p0, "in camera scene , skip sync"
+-
+-    invoke-static {v1, p0}, Lcom/miui/gallery/util/SyncLogger;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 227
+-    :cond_2
+-    invoke-virtual {p1}, Lcom/miui/gallery/base/syncresult/SyncRequest;->getSyncType()Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/miui/gallery/util/SyncUtil;->wrapSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    move-result-object v0
+-
+-    .line 228
+-    new-instance v2, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    invoke-direct {v2}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;-><init>()V
+-
+-    invoke-virtual {v2, p1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->cloneFrom(Lcom/miui/gallery/base/syncresult/SyncRequest;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p1, v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->build()Lcom/miui/gallery/base/syncresult/SyncRequest;
+-
+-    move-result-object p1
+-
+-    .line 230
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2}, Ljava/lang/Thread;->getStackTrace()[Ljava/lang/StackTraceElement;
+-
+-    move-result-object v2
+-
+-    const-string v3, "\n\t"
+-
+-    invoke-static {v3, v2}, Landroid/text/TextUtils;->join(Ljava/lang/CharSequence;[Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 229
+-    const-string/jumbo v3, "requestSync: request[%s] %s"
+-
+-    invoke-static {v1, v3, p1, v2}, Lcom/miui/gallery/util/SyncLogger;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+-
+-    .line 232
+-    invoke-static {}, Lcom/miui/gallery/GalleryApp;->sGetAndroidContext()Landroid/content/Context;
+-
+-    move-result-object v2
+-
+-    invoke-static {v2}, Lcom/miui/account/AccountHelper;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+-
+-    move-result-object v2
+-
+-    if-nez v2, :cond_3
+-
+-    .line 234
+-    const-string p0, "account is null"
+-
+-    invoke-static {v1, p0}, Lcom/miui/gallery/util/SyncLogger;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 239
+-    :cond_3
+-    invoke-static {v0}, Lcom/miui/gallery/util/SyncUtil;->statSyncOvertimeInterval(Lcom/miui/gallery/base/syncresult/SyncType;)V
+-
+-    .line 241
+-    invoke-static {p0, p1}, Lcom/miui/gallery/util/SyncUtil;->packSyncParams(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)Landroid/content/SyncRequest;
+-
+-    move-result-object p1
+-
+-    if-eqz p1, :cond_4
+-
+-    .line 243
+-    invoke-static {p1}, Landroid/content/ContentResolver;->requestSync(Landroid/content/SyncRequest;)V
+-
+-    .line 244
+-    invoke-static {p0}, Landroidx/localbroadcastmanager/content/LocalBroadcastManager;->getInstance(Landroid/content/Context;)Landroidx/localbroadcastmanager/content/LocalBroadcastManager;
+-
+-    move-result-object p0
+-
+-    new-instance p1, Landroid/content/Intent;
+-
+-    const-string v1, "com.miui.gallery.SYNC_COMMAND_DISPATCHED"
+-
+-    invoke-direct {p1, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {p0, p1}, Landroidx/localbroadcastmanager/content/LocalBroadcastManager;->sendBroadcast(Landroid/content/Intent;)Z
+-
+-    .line 246
+-    invoke-static {v0}, Lcom/miui/gallery/preference/GalleryPreferences$Sync;->markRequestStartTimeIfNone(Lcom/miui/gallery/base/syncresult/SyncType;)V
+-
+-    goto :goto_0
+-
+-    .line 248
+-    :cond_4
+-    const-string/jumbo p0, "sync request null"
+-
+-    invoke-static {v1, p0}, Lcom/miui/gallery/util/SyncLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    :goto_0
++    .locals 1
++
+     return-void
+ .end method
+ 
+ .method public static existXiaomiAccount(Landroid/content/Context;)Z
+-    .locals 2
++    .locals 1
+ 
+     const/4 v0, 0x0
+ 
+-    if-nez p0, :cond_0
+-
+-    .line 68
+-    const-string p0, "SyncUtil"
+-
+-    const-string v1, "existXiaomiAccount context null"
+-
+-    invoke-static {p0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return v0
+-
+-    .line 71
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->getAccount()Landroid/accounts/Account;
+-
+-    move-result-object p0
+-
+-    if-eqz p0, :cond_1
+-
+-    .line 72
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->isNotDefaultAccount()Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_1
+-
+-    const/4 v0, 0x1
+-
+-    :cond_1
+     return v0
+ .end method
+ 
+@@ -395,58 +157,11 @@
+ .end method
+ 
+ .method public static isGalleryCloudSyncable(Landroid/content/Context;)Z
+-    .locals 2
+-
+-    .line 76
+-    const-string v0, "SyncUtil"
+-
+-    const/4 v1, 0x0
+-
+-    if-nez p0, :cond_0
+-
+-    .line 77
+-    const-string p0, "isGalleryCloudSyncable context null"
+-
+-    invoke-static {v0, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return v1
+-
+-    .line 80
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->getAccount()Landroid/accounts/Account;
+-
+-    move-result-object p0
+-
+-    if-nez p0, :cond_1
+-
+-    .line 82
+-    const-string p0, "isGalleryCloudSyncable account null"
+-
+-    invoke-static {v0, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return v1
+-
+-    .line 85
+-    :cond_1
+-    invoke-static {}, Lmiui/cloud/util/SyncAutoSettingUtil;->getXiaomiGlobalSyncAutomatically()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_2
+-
+-    const-string v0, "com.miui.gallery.cloud.provider"
+-
+-    .line 86
+-    invoke-static {p0, v0}, Landroid/content/ContentResolver;->getSyncAutomatically(Landroid/accounts/Account;Ljava/lang/String;)Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_2
+-
+-    const/4 v1, 0x1
+-
+-    :cond_2
+-    return v1
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method public static isMetaDataRequest()Z
+@@ -855,384 +570,49 @@
+ .end method
+ 
+ .method public static requestSync(Landroid/content/Context;)V
+-    .locals 3
+-
+-    .line 90
+-    new-instance v0, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    invoke-direct {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;-><init>()V
+-
+-    sget-object v1, Lcom/miui/gallery/base/syncresult/SyncType;->NORMAL:Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    .line 91
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const-wide/16 v1, 0x1a31
+-
+-    .line 92
+-    invoke-virtual {v0, v1, v2}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncReason(J)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    .line 98
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setDelayUpload(Z)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    .line 99
+-    invoke-virtual {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->build()Lcom/miui/gallery/base/syncresult/SyncRequest;
+-
+-    move-result-object v0
+-
+-    .line 100
+-    invoke-static {p0, v0}, Lcom/miui/gallery/util/SyncUtil;->requestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
++    .locals 1
+ 
+     return-void
+ .end method
+ 
+ .method public static requestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
+-    .locals 2
+-
+-    .line 149
+-    const-string v0, "SyncUtil"
+-
+-    if-nez p0, :cond_0
+-
+-    .line 150
+-    const-string/jumbo p0, "requestSync context null"
+-
+-    invoke-static {v0, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 153
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/agreement/AgreementsUtils;->isNetworkingAgreementAccepted()Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_1
+-
+-    .line 154
+-    const-string p0, "networking agreement hasn\'t accepted"
+-
+-    invoke-static {v0, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 157
+-    :cond_1
+-    invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
+-
+-    move-result-object v0
+-
+-    invoke-static {}, Landroid/os/Looper;->myLooper()Landroid/os/Looper;
+-
+-    move-result-object v1
+-
+-    if-ne v0, v1, :cond_2
+-
+-    .line 158
+-    invoke-static {p0, p1}, Lcom/miui/gallery/util/SyncUtil;->requestSyncInWorkThread(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
+-
+-    goto :goto_0
+-
+-    .line 160
+-    :cond_2
+-    invoke-static {p0, p1}, Lcom/miui/gallery/util/SyncUtil;->doRequestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
+-
+-    :goto_0
++    .locals 1
++
+     return-void
+ .end method
+ 
+ .method public static requestSyncFace(Landroid/content/Context;)V
+-    .locals 3
+-
+-    .line 165
+-    const-string v0, "SyncUtil"
+-
+-    const-string/jumbo v1, "requestSyncFace"
+-
+-    invoke-static {v0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    if-nez p0, :cond_0
+-
+-    return-void
+-
+-    .line 170
+-    :cond_0
+-    new-instance v0, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    invoke-direct {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;-><init>()V
+-
+-    sget-object v1, Lcom/miui/gallery/base/syncresult/SyncType;->POWER_FORCE:Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    .line 171
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const-wide/16 v1, 0x88
+-
+-    .line 172
+-    invoke-virtual {v0, v1, v2}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncReason(J)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    .line 174
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setManual(Z)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    .line 175
+-    invoke-virtual {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->build()Lcom/miui/gallery/base/syncresult/SyncRequest;
+-
+-    move-result-object v0
+-
+-    .line 176
+-    invoke-static {p0, v0}, Lcom/miui/gallery/util/SyncUtil;->requestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
++    .locals 1
+ 
+     return-void
+ .end method
+ 
+ .method public static requestSyncHome(Landroid/content/Context;)V
+-    .locals 3
+-
+-    .line 104
+-    invoke-static {}, Lcom/miui/gallery/util/FeatureUtil;->isSupportHomeAlbum()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    return-void
+-
+-    .line 107
+-    :cond_0
+-    const-string v0, "SyncUtil"
+-
+-    const-string/jumbo v1, "requestSyncHome"
+-
+-    invoke-static {v0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 108
+-    new-instance v0, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    invoke-direct {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;-><init>()V
+-
+-    sget-object v1, Lcom/miui/gallery/base/syncresult/SyncType;->POWER_FORCE:Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    .line 109
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const-wide/16 v1, 0x1e11
+-
+-    .line 110
+-    invoke-virtual {v0, v1, v2}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncReason(J)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    .line 116
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setManual(Z)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    .line 117
+-    invoke-virtual {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->build()Lcom/miui/gallery/base/syncresult/SyncRequest;
+-
+-    move-result-object v0
+-
+-    .line 118
+-    invoke-static {p0, v0}, Lcom/miui/gallery/util/SyncUtil;->requestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
++    .locals 1
+ 
+     return-void
+ .end method
+ 
+ .method public static requestSyncInWorkThread(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
+-    .locals 2
+-
+-    .line 180
+-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+-
+-    move-result-object p0
+-
+-    .line 181
+-    invoke-static {}, Lcom/miui/gallery/util/concurrent/ThreadManager;->getMiscPool()Lcom/miui/gallery/concurrent/ThreadPool;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/miui/gallery/util/SyncUtil$1;
+-
+-    invoke-direct {v1, p0, p1}, Lcom/miui/gallery/util/SyncUtil$1;-><init>(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
+-
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/concurrent/ThreadPool;->submit(Lcom/miui/gallery/concurrent/ThreadPool$Job;)Lcom/miui/gallery/concurrent/Future;
++    .locals 1
+ 
+     return-void
+ .end method
+ 
+ .method public static requestSyncPinned(Landroid/content/Context;)V
+-    .locals 3
+-
+-    .line 122
+-    invoke-static {}, Lcom/miui/gallery/util/FeatureUtil;->isSupportHomeAlbum()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    return-void
+-
+-    .line 125
+-    :cond_0
+-    const-string v0, "SyncUtil"
+-
+-    const-string/jumbo v1, "requestSyncPinned"
+-
+-    invoke-static {v0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 126
+-    new-instance v0, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    invoke-direct {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;-><init>()V
+-
+-    sget-object v1, Lcom/miui/gallery/base/syncresult/SyncType;->POWER_FORCE:Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    .line 127
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const-wide/16 v1, 0x1800
+-
+-    .line 128
+-    invoke-virtual {v0, v1, v2}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncReason(J)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    .line 130
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setManual(Z)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    .line 131
+-    invoke-virtual {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->build()Lcom/miui/gallery/base/syncresult/SyncRequest;
+-
+-    move-result-object v0
+-
+-    .line 132
+-    invoke-static {p0, v0}, Lcom/miui/gallery/util/SyncUtil;->requestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
++    .locals 1
+ 
+     return-void
+ .end method
+ 
+ .method public static requestSyncShare(Landroid/content/Context;)V
+-    .locals 3
+-
+-    .line 136
+-    invoke-static {}, Lcom/miui/gallery/util/FeatureUtil;->isSupportHomeAlbum()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    return-void
+-
+-    .line 139
+-    :cond_0
+-    const-string v0, "SyncUtil"
+-
+-    const-string/jumbo v1, "requestSyncShare"
+-
+-    invoke-static {v0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 140
+-    new-instance v0, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    invoke-direct {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;-><init>()V
+-
+-    sget-object v1, Lcom/miui/gallery/base/syncresult/SyncType;->POWER_FORCE:Lcom/miui/gallery/base/syncresult/SyncType;
+-
+-    .line 141
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncType(Lcom/miui/gallery/base/syncresult/SyncType;)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const-wide/16 v1, 0x210
+-
+-    .line 142
+-    invoke-virtual {v0, v1, v2}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setSyncReason(J)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    .line 143
+-    invoke-virtual {v0, v1}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->setManual(Z)Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;
+-
+-    move-result-object v0
+-
+-    .line 144
+-    invoke-virtual {v0}, Lcom/miui/gallery/base/syncresult/SyncRequest$Builder;->build()Lcom/miui/gallery/base/syncresult/SyncRequest;
+-
+-    move-result-object v0
+-
+-    .line 145
+-    invoke-static {p0, v0}, Lcom/miui/gallery/util/SyncUtil;->requestSync(Landroid/content/Context;Lcom/miui/gallery/base/syncresult/SyncRequest;)V
++    .locals 1
+ 
+     return-void
+ .end method
+ 
+ .method public static resumeSync(Landroid/content/Context;)V
+-    .locals 2
+-
+-    .line 312
+-    const-string v0, "SyncUtil"
+-
+-    if-nez p0, :cond_0
+-
+-    .line 313
+-    const-string/jumbo p0, "resumeSync context null"
+-
+-    invoke-static {v0, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 316
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->getAccount()Landroid/accounts/Account;
+-
+-    move-result-object v1
+-
+-    if-nez v1, :cond_1
+-
+-    .line 318
+-    const-string p0, "pauseSync account null"
+-
+-    invoke-static {v0, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-void
+-
+-    .line 321
+-    :cond_1
+-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+-
+-    move-result-object p0
+-
+-    const-string v0, "com.miui.gallery.cloud.provider"
+-
+-    invoke-static {p0, v1, v0}, Lmiui/cloud/sdk/CloudResolverCompat;->resumeSync(Landroid/content/Context;Landroid/accounts/Account;Ljava/lang/String;)Z
++    .locals 1
+ 
+     return-void
+ .end method
+@@ -1379,221 +759,13 @@
+ .end method
+ 
+ .method public static setSyncAutomatically(Landroid/content/Context;ZILcom/miui/gallery/micloud/OnVerificationResultListener;)V
+-    .locals 6
+-
+-    .line 346
+-    new-instance v0, Lcom/miui/gallery/util/SyncUtil$2;
+-
+-    invoke-direct {v0, p3, p0}, Lcom/miui/gallery/util/SyncUtil$2;-><init>(Lcom/miui/gallery/micloud/OnVerificationResultListener;Landroid/content/Context;)V
+-
+-    const/4 v1, 0x1
+-
+-    .line 357
+-    const-string v2, "SyncUtil"
+-
+-    if-nez p0, :cond_0
+-
+-    .line 358
+-    const-string/jumbo p0, "switchBackup context null"
+-
+-    invoke-static {v2, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 359
+-    invoke-interface {v0, v1}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    return-void
+-
+-    .line 362
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/GalleryApp;->sGetAndroidContext()Landroid/content/Context;
+-
+-    move-result-object v3
+-
+-    invoke-static {v3}, Lcom/miui/account/AccountHelper;->getXiaomiAccount(Landroid/content/Context;)Landroid/accounts/Account;
+-
+-    move-result-object v3
+-
+-    if-eqz p1, :cond_5
+-
+-    .line 364
+-    invoke-static {p0}, Lcom/miui/gallery/util/PrivacyAgreementUtils;->isCloudServiceAgreementEnable(Landroid/content/Context;)Z
+-
+-    move-result v4
+-
+-    if-nez v4, :cond_2
+-
+-    .line 365
+-    invoke-static {p0}, Lcom/miui/gallery/util/IntentUtil;->startCloudMainPage(Landroid/content/Context;)Z
+-
+-    move-result v4
+-
+-    if-eqz v4, :cond_2
+-
+-    if-eqz p3, :cond_1
+-
+-    .line 367
+-    invoke-interface {p3, v1}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    :cond_1
+-    return-void
+-
+-    :cond_2
+-    if-nez v3, :cond_6
+-
+-    .line 373
+-    instance-of p1, p0, Lcom/miui/gallery/app/activity/GalleryActivity;
+-
+-    if-eqz p1, :cond_3
+-
+-    if-lez p2, :cond_3
+-
+-    .line 374
+-    check-cast p0, Lcom/miui/gallery/app/activity/GalleryActivity;
+-
+-    sget-object p1, Lcom/miui/gallery/util/GalleryIntent$CloudGuideSource;->AUTOBACKUP:Lcom/miui/gallery/util/GalleryIntent$CloudGuideSource;
+-
+-    invoke-static {p0, p1, p2}, Lcom/miui/gallery/util/IntentUtil;->guideToLoginXiaomiAccount(Landroid/app/Activity;Lcom/miui/gallery/util/GalleryIntent$CloudGuideSource;I)V
+-
+-    goto :goto_0
+-
+-    .line 376
+-    :cond_3
+-    sget-object p1, Lcom/miui/gallery/util/GalleryIntent$CloudGuideSource;->AUTOBACKUP:Lcom/miui/gallery/util/GalleryIntent$CloudGuideSource;
+-
+-    invoke-static {p0, p1}, Lcom/miui/gallery/util/IntentUtil;->guideToLoginXiaomiAccount(Landroid/content/Context;Lcom/miui/gallery/util/GalleryIntent$CloudGuideSource;)V
+-
+-    :goto_0
+-    if-eqz p3, :cond_4
+-
+-    .line 379
+-    invoke-interface {p3, v1}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    :cond_4
+-    return-void
+-
+-    .line 384
+-    :cond_5
+-    invoke-static {p0}, Lcom/miui/gallery/util/SyncUtil;->stopSync(Landroid/content/Context;)V
+-
+-    .line 390
+-    :cond_6
+-    invoke-static {p1}, Lcom/miui/gallery/util/SyncUtil;->statSyncEnabledEvent(Z)V
+-
+-    .line 391
+-    invoke-static {}, Lcom/miui/gallery/util/BuildUtil;->isGlobal()Z
+-
+-    move-result p2
+-
+-    const/4 p3, 0x0
+-
+-    const-string v4, "com.miui.gallery.cloud.provider"
+-
+-    if-eqz p2, :cond_8
+-
+-    .line 392
+-    const-string p0, "global set sync automatically"
+-
+-    invoke-static {v2, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    if-eqz v3, :cond_7
+-
+-    .line 394
+-    invoke-static {v3, v4, p1}, Landroid/content/ContentResolver;->setSyncAutomatically(Landroid/accounts/Account;Ljava/lang/String;Z)V
+-
+-    .line 396
+-    :cond_7
+-    invoke-interface {v0, p3}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    goto :goto_2
+-
+-    .line 398
+-    :cond_8
+-    invoke-static {p0, v4, p1}, Lcom/xiaomi/micloudsdk/sync/MiCloudResolver;->requestSetSyncAutomatically(Landroid/content/Context;Ljava/lang/String;Z)Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult;
+-
+-    move-result-object p2
+-
+-    if-eqz p2, :cond_c
+-
+-    .line 400
+-    invoke-virtual {p2}, Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult;->isSuccess()Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_9
+-
+-    .line 402
+-    const-string/jumbo p0, "set sync automatically result success"
+-
+-    invoke-static {v2, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 403
+-    invoke-interface {v0, p3}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    goto :goto_1
+-
+-    .line 404
+-    :cond_9
+-    iget v1, p2, Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult;->resultCode:I
+-
+-    const/4 v5, -0x1
+-
+-    if-ne v1, v5, :cond_a
+-
+-    if-eqz v3, :cond_a
+-
+-    .line 406
+-    const-string/jumbo p0, "set sync automatically old version"
+-
+-    invoke-static {v2, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 407
+-    invoke-static {v3, v4, p1}, Landroid/content/ContentResolver;->setSyncAutomatically(Landroid/accounts/Account;Ljava/lang/String;Z)V
+-
+-    .line 408
+-    invoke-interface {v0, p3}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    goto :goto_1
+-
+-    .line 409
+-    :cond_a
+-    iget-object p1, p2, Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult;->info:Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult$FailedDialogInfo;
+-
+-    if-eqz p1, :cond_b
+-
+-    .line 411
+-    const-string/jumbo p1, "set sync automatically result failed with info"
+-
+-    invoke-static {v2, p1}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 412
+-    iget-object p1, p2, Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult;->info:Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult$FailedDialogInfo;
+-
+-    invoke-static {p0, p1, v0}, Lcom/miui/gallery/util/IntentUtil;->goToMiCloudSecurityVerification(Landroid/content/Context;Lcom/xiaomi/micloudsdk/sync/MiCloudResolver$SyncSwitchResult$FailedDialogInfo;Lcom/miui/gallery/micloud/OnVerificationResultListener;)V
+-
+-    :cond_b
+-    :goto_1
+-    return-void
+-
+-    .line 416
+-    :cond_c
+-    const-string/jumbo p0, "set sync automatically result info failed"
+-
+-    invoke-static {v2, p0}, Lcom/miui/gallery/util/logger/DefaultLogger;->i(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 417
+-    invoke-interface {v0, v1}, Lcom/miui/gallery/micloud/OnVerificationResultListener;->onVerificationResult(I)V
+-
+-    :goto_2
++    .locals 1
++
+     return-void
+ .end method
+ 
+ .method public static setSyncAutomatically(Landroid/content/Context;ZLcom/miui/gallery/micloud/OnVerificationResultListener;)V
+     .locals 1
+-
+-    const/4 v0, -0x1
+-
+-    .line 342
+-    invoke-static {p0, p1, v0, p2}, Lcom/miui/gallery/util/SyncUtil;->setSyncAutomatically(Landroid/content/Context;ZILcom/miui/gallery/micloud/OnVerificationResultListener;)V
+ 
+     return-void
+ .end method
+diff --git a/smali_classes3/com/miui/gallery/util/deviceprovider/ApplicationHelper.smali b/smali_classes3/com/miui/gallery/util/deviceprovider/ApplicationHelper.smali
+--- a/smali_classes3/com/miui/gallery/util/deviceprovider/ApplicationHelper.smali
++++ b/smali_classes3/com/miui/gallery/util/deviceprovider/ApplicationHelper.smali
+@@ -105,8 +105,7 @@
+ .method public static isCloudTrashBinFeatureOpen()Z
+     .locals 1
+ 
+-    .line 0
+-    const/4 v0, 0x1
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+@@ -164,14 +163,7 @@
+ .method public static supportShare()Z
+     .locals 1
+ 
+-    .line 92
+-    invoke-static {}, Lcom/miui/gallery/util/deviceprovider/ApplicationHelper;->getInstance()Lcom/miui/gallery/util/deviceprovider/ApplicationHelper;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Lcom/miui/gallery/util/deviceprovider/ApplicationHelper;->supportShareInternal()Z
+-
+-    move-result v0
++    const/4 v0, 0x0
+ 
+     return v0
+ .end method
+diff --git a/smali/com/miui/gallery/GalleryApp.smali b/smali/com/miui/gallery/GalleryApp.smali
+--- a/smali/com/miui/gallery/GalleryApp.smali
++++ b/smali/com/miui/gallery/GalleryApp.smali
+@@ -355,34 +355,12 @@
+     invoke-static {p0}, Lcom/miui/gallery/glide/mmkv/MMKVWrapper;->initialize(Landroid/content/Context;)V
+ 
+     .line 72
+-    invoke-static {}, Lmicloud/compat/independent/MiCloudLib;->init()V
+ 
+     .line 73
+     sget-object p0, Lcom/miui/gallery/GalleryApp;->sContext:Landroid/content/Context;
+ 
+     invoke-static {p0}, Lcom/xiaomi/videocomponent/framework/ApplicationContextHolder;->init(Landroid/content/Context;)V
+ 
+-    .line 74
+-    sget-object p0, Lcom/miui/gallery/GalleryApp;->sContext:Landroid/content/Context;
+-
+-    invoke-static {p0}, Lcom/miui/gallery/cloud/e2ee/GalleryE2EEManager;->init(Landroid/content/Context;)V
+-
+-    .line 75
+-    sget-object p0, Lcom/miui/gallery/GalleryApp;->sContext:Landroid/content/Context;
+-
+-    invoke-static {p0}, Lcom/miui/gallery/cloud/e2ee/GallerySFSFileTransferManager;->init(Landroid/content/Context;)V
+-
+-    .line 76
+-    invoke-static {}, Lcom/xiaomi/e2ee/stat/MiCloudE2EEEventStatInjector;->getInstance()Lcom/xiaomi/e2ee/stat/MiCloudE2EEEventStatInjector;
+-
+-    move-result-object p0
+-
+-    new-instance v0, Lcom/miui/gallery/cloud/e2ee/CloudGalleryE2EEEventStatCallback;
+-
+-    invoke-direct {v0}, Lcom/miui/gallery/cloud/e2ee/CloudGalleryE2EEEventStatCallback;-><init>()V
+-
+-    invoke-virtual {p0, v0}, Lcom/xiaomi/e2ee/stat/MiCloudE2EEEventStatInjector;->init(Lcom/xiaomi/e2ee/stat/IMiCloudE2EEEventStatCallback;)V
+-
+     return-void
+ .end method
+ 

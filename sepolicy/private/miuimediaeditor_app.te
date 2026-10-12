@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: WitAqua
+# SPDX-License-Identifier: Apache-2.0
+
+# Media Editor loads downloaded algorithm libraries from its own sandbox.
+type miuimediaeditor_app, domain;
+typeattribute miuimediaeditor_app coredomain;
+app_domain(miuimediaeditor_app)
+net_domain(miuimediaeditor_app)
+bluetooth_domain(miuimediaeditor_app)
+platform_app_domain(miuimediaeditor_app)
+
+# Allow downloaded algorithms to traverse the cgroup v2 hierarchy.
+allow miuimediaeditor_app cgroup_v2:dir search;
+
+type miuimediaeditor_data_file, file_type, data_file_type, core_data_file_type, app_data_file_type;
+allow miuimediaeditor_app miuimediaeditor_data_file:dir create_dir_perms;
+allow miuimediaeditor_app miuimediaeditor_data_file:{ file lnk_file } create_file_perms;
+allow miuimediaeditor_app miuimediaeditor_data_file:file { execute map };
+
+# Match the legacy ashmem access provided to platform_app_36.
+allow miuimediaeditor_app domain:memfd_file ioctl;
+allowxperm miuimediaeditor_app domain:memfd_file ioctl ashmem_ioctls;
+allow miuimediaeditor_app ashmem_libcutils_device:chr_file open;

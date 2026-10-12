@@ -7,9 +7,12 @@
 
 import os
 import re
+import tempfile
+from pathlib import Path
 from zipfile import ZipFile
 
-from extract_utils.fixups_blob import blob_fixup
+from extract_utils.fixups_blob import BlobFixupCtx, blob_fixup
+from extract_utils.file import File
 from extract_utils.fixups_lib import lib_fixups
 from extract_utils.tools import apktool_path, java_path
 from extract_utils.utils import run_cmd
@@ -37,6 +40,7 @@ def unpack_miuicamera(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
         file_path, '-o', tmp_dir, '-f',
     ])
     # Save resources outside the decoded res/ directory for restoration.
+    os.makedirs(os.path.join(tmp_dir, 'original'), exist_ok=True)
     with ZipFile(file_path) as source, ZipFile(
         os.path.join(tmp_dir, 'original', 'camera-resources.zip'), 'w'
     ) as saved:
@@ -50,6 +54,10 @@ def pack_miuicamera(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
     run_cmd([
         java_path, '-jar', apktool_path, 'b', tmp_dir, '-o', file_path,
     ])
+    restore_apk_resources(tmp_dir, file_path)
+
+
+def restore_apk_resources(tmp_dir, file_path):
     # Keep the rebuilt binary manifest and dex, but restore ResGuard paths.
     # The decoded public.xml preserves the original resource IDs.
     rebuilt_path = file_path + '.rebuilt'
@@ -65,6 +73,153 @@ def pack_miuicamera(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
             entry.extra = b''
             output.writestr(entry, saved.read(entry.filename))
     os.replace(rebuilt_path, file_path)
+
+
+def unpack_miuigallery(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    assert tmp_dir is not None
+    framework_dir = os.path.join(tmp_dir, 'framework')
+    system_apk = os.path.join(module.vendor_path,
+                             'proprietary/system_ext/app/miuisystem/miuisystem.apk')
+    run_cmd([java_path, '-jar', apktool_path, 'if', system_apk, '-p', framework_dir])
+    run_cmd([java_path, '-jar', apktool_path, 'd', file_path,
+             '-o', os.path.join(tmp_dir, 'decoded'), '-p', framework_dir, '-f'])
+    os.makedirs(os.path.join(tmp_dir, 'original'), exist_ok=True)
+    with ZipFile(file_path) as source, ZipFile(
+        os.path.join(tmp_dir, 'original', 'camera-resources.zip'), 'w'
+    ) as saved:
+        for entry in source.infolist():
+            if camera_resource(entry.filename):
+                saved.writestr(entry, source.read(entry.filename))
+
+
+def patch_miuigallery(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    assert tmp_dir is not None
+    for patch in sorted((Path(__file__).resolve().parent / 'patches/MiuiGallery').glob('*.patch')):
+        run_cmd(['patch', '-p1', '--batch', '--forward', '-i', str(patch)],
+                cwd=os.path.join(tmp_dir, 'decoded'))
+    manifest = Path(tmp_dir) / 'decoded/AndroidManifest.xml'
+    text = manifest.read_text()
+    text = text.replace('<uses-library android:name="micloud-sdk"/>', '')
+    text = text.replace('android:allowBackup="true"', 'android:allowBackup="false"')
+    text = re.sub(r' android:backupAgent="[^"]+"', '', text)
+    # Disable registered cloud endpoints; preserve the local GalleryProvider,
+    # scanner, secret-album storage and normal Android share interfaces.
+    cloud_components = (
+        'com.miui.gallery.micloud.', 'com.miui.gallery.cloud.',
+        'com.miui.gallery.share.', 'com.xiaomi.passport.',
+        'com.xiaomi.account.', 'com.miui.gallery.settingsbackup.',
+        'com.xiaomi.push.', 'com.xiaomi.mipush.', 'com.miui.gallery.push.',
+    )
+    cloud_names = {
+        'com.xiaomi.channel.commonutils.android.MIPushProvider',
+        'com.miui.gallery.base.service.AsyncUpDownloadService',
+        'com.miui.gallery.base.service.GallerySyncService',
+        'com.miui.gallery.base.service.GallerySyncCommandService',
+        'com.miui.gallery.base.receiver.GalleryResumeSyncReceiver',
+        'com.miui.gallery.base.receiver.GallerySyncCommandReceiver',
+        'com.miui.gallery.base.receiver.CloudPrivacyAgreementDeniedReceiver',
+        'com.miui.gallery.receiver.MiCloudPushReceiver',
+        'com.miui.gallery.secret.backup.service.MiMoverSecretBackupService',
+    }
+    def disable_cloud_component(match):
+        tag = match.group(0)
+        name = re.search(r'android:name="([^"]+)"', tag)
+        if name is None:
+            return tag
+        name = name.group(1)
+        cloud_activity = match.group(1) in ('activity', 'activity-alias') and (
+            '.Cloud' in name or
+            name.endswith('BackupSettingsLoginActivity')
+        )
+        if name.startswith(cloud_components) or name in cloud_names or cloud_activity:
+            tag = re.sub(r' android:enabled="[^"]+"', '', tag)
+            tag = tag[:-2] + ' android:enabled="false"/>' if tag.endswith('/>') else tag[:-1] + ' android:enabled="false">'
+        return tag
+    text = re.sub(r'<(activity-alias|activity|service|receiver|provider)\b[^>]*>',
+                  disable_cloud_component, text)
+    for permission in (
+        'android.permission.USE_CREDENTIALS',
+        'android.permission.AUTHENTICATE_ACCOUNTS',
+        'android.permission.MANAGE_ACCOUNTS',
+        'android.permission.READ_SYNC_SETTINGS',
+        'android.permission.WRITE_SYNC_SETTINGS',
+        'android.permission.READ_SYNC_STATS',
+        'com.xiaomi.permission.CLOUD_MANAGER',
+        'com.xiaomi.permission.MICLOUD',
+        'com.xiaomi.permission.SYNC_TAG_DATA',
+        'com.xiaomi.gallery.permission.CLOUD',
+    ):
+        text = re.sub(r'<uses-permission android:name="' + re.escape(permission) + r'"[^>]*/>', '', text)
+    manifest.write_text(text)
+    marker = Path(tmp_dir) / 'decoded/assets/witaqua-gallery-local-only.txt'
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text('WitAqua: app-scoped stock MIUI APIs; MiCloud disabled.\n')
+
+
+def pack_miuigallery(ctx, file, file_path, *args, tmp_dir=None, **kwargs):
+    assert tmp_dir is not None
+    run_cmd([java_path, '-jar', apktool_path, 'b',
+             os.path.join(tmp_dir, 'decoded'), '-p', os.path.join(tmp_dir, 'framework'),
+             '-o', file_path])
+    restore_apk_resources(tmp_dir, file_path)
+
+
+def prepare_miuigallery(ctx):
+    # Run after copying all blobs so the stock shared resource APK is available.
+    relative_path = 'product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk'
+    apk = os.path.join(module.vendor_path, 'proprietary', relative_path)
+    if not os.path.isfile(apk):
+        return
+    with ZipFile(apk) as source:
+        if 'assets/witaqua-gallery-local-only.txt' in source.namelist():
+            return
+    fixup_ctx = BlobFixupCtx(str(Path(__file__).resolve().parent))
+    gallery_file = File(relative_path)
+    # Large APKs need many inodes; keep the working files on the vendor filesystem.
+    with tempfile.TemporaryDirectory(prefix='.miuigallery-', dir=module.vendor_path) as work:
+        unpack_miuigallery(fixup_ctx, gallery_file, apk, tmp_dir=work)
+        patch_miuigallery(fixup_ctx, gallery_file, apk, tmp_dir=work)
+        pack_miuigallery(fixup_ctx, gallery_file, apk, tmp_dir=work)
+    blob_fixup().stripzip().run(fixup_ctx, gallery_file, apk)
+
+
+def prepare_miuimediaeditor(ctx):
+    relative_path = 'product/priv-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk'
+    apk = os.path.join(module.vendor_path, 'proprietary', relative_path)
+    if not os.path.isfile(apk):
+        return
+    marker_name = 'assets/witaqua-mediaeditor.txt'
+    with ZipFile(apk) as source:
+        if marker_name in source.namelist() and source.read(marker_name) == b'WitAqua: stock Media Editor integration v2.\n':
+            return
+    fixup_ctx = BlobFixupCtx(str(Path(__file__).resolve().parent))
+    editor_file = File(relative_path)
+    with tempfile.TemporaryDirectory(prefix='.mediaeditor-', dir=module.vendor_path) as work:
+        unpack_miuigallery(fixup_ctx, editor_file, apk, tmp_dir=work)
+        for patch in sorted((Path(__file__).resolve().parent / 'patches/MiuiMediaEditor').glob('*.patch')):
+            run_cmd(['patch', '-p1', '--batch', '--forward', '-i', str(patch)],
+                    cwd=os.path.join(work, 'decoded'))
+        manifest = Path(work) / 'decoded/AndroidManifest.xml'
+        text = manifest.read_text()
+        # Stock declares these SDKs but has no direct DEX references to them.
+        for name in ('micloud-sdk', 'security-device-credential-sdk.jar'):
+            text = text.replace('<uses-library android:name="' + name + '"/>', '')
+        text = text.replace('<uses-library android:name="com.miui.rom" android:required="false"/>',
+                            '<uses-library android:name="miui-gallery-framework"/>')
+        for permission in (
+            'com.xiaomi.gallery.permission.CLOUD', 'com.xiaomi.permission.CLOUD_MANAGER',
+            'com.xiaomi.permission.MICLOUD', 'com.xiaomi.permission.SYNC_TAG_DATA',
+            'android.permission.USE_CREDENTIALS', 'android.permission.AUTHENTICATE_ACCOUNTS',
+            'android.permission.MANAGE_ACCOUNTS',
+            'miui.cloud.cloudserive.permission.SECURITY_DEVICE_CREDENTIAL',
+        ):
+            text = re.sub(r'<uses-permission android:name="' + re.escape(permission) + r'"[^>]*/>', '', text)
+        manifest.write_text(text)
+        marker = Path(work) / 'decoded' / marker_name
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text('WitAqua: stock Media Editor integration v2.\n')
+        pack_miuigallery(fixup_ctx, editor_file, apk, tmp_dir=work)
+    blob_fixup().stripzip().run(fixup_ctx, editor_file, apk)
 
 
 def aidl_bump(interface: str, from_version: int, to_version: int):
@@ -128,6 +283,9 @@ a15_audio_stack = (
 )
 
 blob_fixups = {
+    # Resolve legacy MIUI settings defaults without stock framework resources.
+    'system_ext/framework/miui-gallery-framework.jar': blob_fixup()
+    .apktool_patch('patches/MiuiGalleryFramework'),
     'product/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
     .call(unpack_miuicamera)
     .patch_dir('patches/MiuiCamera')
@@ -377,6 +535,9 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+
+module.add_postprocess_fn(prepare_miuigallery)
+module.add_postprocess_fn(prepare_miuimediaeditor)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)

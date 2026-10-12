@@ -25,6 +25,11 @@ bluetooth.profile.pan.panu.enabled=true
 bluetooth.profile.sap.server.enabled=false
 bluetooth.profile.vcp.controller.enabled=true
 
+# Camera
+# Select the global market-name entry provided by the stock klimt feature table.
+ro.product.mod_device=klimt_global
+ro.product.marketname=Xiaomi 15T Pro
+
 # Display
 debug.sf.disable_backpressure=1
 persist.sys.sf.releasebuf_rt=1

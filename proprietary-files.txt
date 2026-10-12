@@ -1770,6 +1770,14 @@ vendor/bin/hw/android.hardware.gatekeeper-service.mitee
 vendor/etc/init/android.hardware.gatekeeper-service.mitee.rc
 vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.mitee.xml
 
+# Gallery (application)
+# MIUIGalleryGlobal 4.3.1.14-global from klimt OS3.0.335.0.XOSMIXM.
+# Stock SDKs are app-scoped shared libraries, not additions to the boot classpath.
+product/data-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk:product/priv-app/MIMediaEditorGlobal/MIMediaEditorGlobal.apk
+product/priv-app/MIUIGalleryGlobal/MIUIGalleryGlobal.apk
+system_ext/app/miuisystem/miuisystem.apk;PRESIGNED
+system_ext/framework/miui-framework.jar:system_ext/framework/miui-gallery-framework.jar
+
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
 vendor/bin/mnld

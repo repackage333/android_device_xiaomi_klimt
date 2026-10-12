@@ -5,3 +5,5 @@
 #
 
 user=system seinfo=platform isPrivApp=true name=org.lineageos.esimswitcher domain=esimswitcher_app type=system_app_data_file
+
+user=_app seinfo=platform isPrivApp=true name=com.miui.mediaeditor domain=miuimediaeditor_app type=miuimediaeditor_data_file levelFrom=user

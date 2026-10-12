@@ -1,0 +1,21 @@
+From: misakazip <git@misaka.zip>
+Subject: [PATCH] Load stock MIUI APIs through an app-scoped library
+
+Declare the stock MIUI framework as a shared library for Gallery.
+Keep the platform boot classpath unchanged.
+
+SPDX-FileCopyrightText: WitAqua
+SPDX-FileCopyrightText: The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -163,6 +163,7 @@
+         <uses-library android:name="com.miui.system" android:required="false"/>
+         <uses-library android:name="miui-cameraopt" android:required="false"/>
+         <uses-library android:name="micloud-sdk"/>
++        <uses-library android:name="miui-gallery-framework"/>
+         <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+         <uses-native-library android:name="libapuwareutils_v2.mtk.so" android:required="false"/>
+         <uses-native-library android:name="libneuronusdk_adapter.mtk.so" android:required="false"/>

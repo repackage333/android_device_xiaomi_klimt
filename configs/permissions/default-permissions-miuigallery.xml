@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+SPDX-FileCopyrightText: WitAqua
+SPDX-FileCopyrightText: The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+-->
+<exceptions>
+    <exception package="com.miui.gallery">
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="true" />
+        <permission name="android.permission.READ_MEDIA_VIDEO" fixed="true" />
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="true" />
+    </exception>
+    <exception package="com.miui.mediaeditor">
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="true" />
+        <permission name="android.permission.READ_MEDIA_VIDEO" fixed="true" />
+        <permission name="android.permission.POST_NOTIFICATIONS" fixed="true" />
+    </exception>
+</exceptions>

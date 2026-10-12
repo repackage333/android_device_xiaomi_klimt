@@ -1,0 +1,1932 @@
+From: misakazip <git@misaka.zip>
+Subject: [PATCH] Disable Xiaomi cloud startup and transport
+
+Keep Google Photos integration and local initialization.
+
+SPDX-FileCopyrightText: WitAqua
+SPDX-FileCopyrightText: The LineageOS Project
+SPDX-License-Identifier: Apache-2.0
+
+diff --git a/smali_classes2/com/miui/gallery/startup/GalleryAppInitializer.smali b/smali_classes2/com/miui/gallery/startup/GalleryAppInitializer.smali
+--- a/smali_classes2/com/miui/gallery/startup/GalleryAppInitializer.smali
++++ b/smali_classes2/com/miui/gallery/startup/GalleryAppInitializer.smali
+@@ -347,28 +347,7 @@
+     .line 286
+     invoke-static {}, Landroidx/tracing/Trace;->endSection()V
+ 
+-    .line 289
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->getAccountInfo()Lcom/miui/gallery/cloud/account/AccountCache$AccountInfo;
+-
+     const/4 v0, 0x1
+-
+-    .line 292
+-    :try_start_0
+-    invoke-static {}, Lcom/miui/gallery/GalleryApp;->sGetAndroidContext()Landroid/content/Context;
+-
+-    move-result-object v2
+-
+-    invoke-static {v2, v0}, Lcom/xiaomi/passport/accountmanager/XiaomiAccountManager;->setup(Landroid/content/Context;Z)Lcom/xiaomi/passport/accountmanager/XiaomiAccountManager;
+-    :try_end_0
+-    .catch Ljava/lang/NoSuchMethodError; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception v2
+-
+-    .line 294
+-    invoke-static {v1, v2}, Lcom/miui/gallery/util/logger/DefaultLogger;->e(Ljava/lang/String;Ljava/lang/Throwable;)V
+ 
+     .line 297
+     :goto_0
+@@ -587,23 +566,6 @@
+     :cond_6
+     invoke-static {}, Lcom/miui/gallery/base/syncstate/SyncMonitor;->getInstance()Lcom/miui/gallery/base/syncstate/SyncMonitor;
+ 
+-    .line 365
+-    new-instance v0, Lcom/xiaomi/passport/PassportSDK$SDKInitParams;
+-
+-    invoke-static {}, Lcom/miui/gallery/util/BaseBuildUtil;->isInternational()Z
+-
+-    move-result v1
+-
+-    invoke-direct {v0, v3, v1}, Lcom/xiaomi/passport/PassportSDK$SDKInitParams;-><init>(ZZ)V
+-
+-    sget-object v1, Lcom/xiaomi/accountsdk/account/stat/AccountStatInterface$AccountStatType;->NONE:Lcom/xiaomi/accountsdk/account/stat/AccountStatInterface$AccountStatType;
+-
+-    invoke-virtual {v0, v1}, Lcom/xiaomi/passport/PassportSDK$SDKInitParams;->statType(Lcom/xiaomi/accountsdk/account/stat/AccountStatInterface$AccountStatType;)Lcom/xiaomi/passport/PassportSDK$SDKInitParams;
+-
+-    move-result-object v0
+-
+-    invoke-static {p1, v0}, Lcom/xiaomi/passport/PassportSDK;->init(Landroid/content/Context;Lcom/xiaomi/passport/PassportSDK$SDKInitParams;)V
+-
+     .line 369
+     invoke-static {}, Lcom/miui/gallery/sdk/uploadstatus/SyncProxy;->getInstance()Lcom/miui/gallery/sdk/uploadstatus/SyncProxy;
+ 
+@@ -1023,20 +985,6 @@
+ 
+ .method public final initDataInUIThread(Landroid/content/Context;)V
+     .locals 2
+-
+-    .line 198
+-    invoke-static {p1}, Lcom/xiaomi/micloudsdk/request/utils/Request;->init(Landroid/content/Context;)V
+-
+-    .line 199
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/stat/MiCloudNetEventStatInjector;->getInstance()Lcom/xiaomi/micloudsdk/stat/MiCloudNetEventStatInjector;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/miui/gallery/cloud/download/MiCloudDownloadFileNetEventStatCallback;
+-
+-    invoke-direct {v1}, Lcom/miui/gallery/cloud/download/MiCloudDownloadFileNetEventStatCallback;-><init>()V
+-
+-    invoke-virtual {v0, v1}, Lcom/xiaomi/micloudsdk/stat/MiCloudNetEventStatInjector;->initDownloadFile(Lcom/xiaomi/micloudsdk/stat/IMiCloudDownloadFileNetEventStatCallback;)V
+ 
+     .line 200
+     invoke-static {p1}, Lcom/miui/gallery/storage/StorageSolutionProvider;->init(Landroid/content/Context;)V
+diff --git a/smali_classes2/com/miui/gallery/settingssync/GallerySettingsSyncHelper.smali b/smali_classes2/com/miui/gallery/settingssync/GallerySettingsSyncHelper.smali
+--- a/smali_classes2/com/miui/gallery/settingssync/GallerySettingsSyncHelper.smali
++++ b/smali_classes2/com/miui/gallery/settingssync/GallerySettingsSyncHelper.smali
+@@ -5,45 +5,13 @@
+ 
+ # direct methods
+ .method public static doDownload(Landroid/content/Context;)V
+-    .locals 1
+-
+-    .line 15
+-    invoke-static {}, Lcom/miui/gallery/settingssync/GallerySettingsSyncHelper;->getRepository()Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Repository;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/miui/gallery/settingssync/GallerySettingsSyncHelper;->getModel(Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Repository;)Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Model;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, v0}, Lcom/miui/gallery/settingssync/GallerySettingsSyncHelper;->getSyncAdapter(Landroid/content/Context;Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Model;)Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$SyncAdapter;
+-
+-    move-result-object p0
+-
+-    .line 16
+-    invoke-interface {p0}, Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$SyncAdapter;->performDownload()V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static doUpload(Landroid/content/Context;)V
+-    .locals 1
+-
+-    .line 9
+-    invoke-static {}, Lcom/miui/gallery/settingssync/GallerySettingsSyncHelper;->getRepository()Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Repository;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/miui/gallery/settingssync/GallerySettingsSyncHelper;->getModel(Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Repository;)Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Model;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, v0}, Lcom/miui/gallery/settingssync/GallerySettingsSyncHelper;->getSyncAdapter(Landroid/content/Context;Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$Model;)Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$SyncAdapter;
+-
+-    move-result-object p0
+-
+-    .line 10
+-    invoke-interface {p0}, Lcom/miui/gallery/settingssync/GallerySettingsSyncContract$SyncAdapter;->performUpload()V
++    .locals 0
+ 
+     return-void
+ .end method
+diff --git a/smali_classes2/com/miui/gallery/push/GalleryPushManager.smali b/smali_classes2/com/miui/gallery/push/GalleryPushManager.smali
+--- a/smali_classes2/com/miui/gallery/push/GalleryPushManager.smali
++++ b/smali_classes2/com/miui/gallery/push/GalleryPushManager.smali
+@@ -203,432 +203,31 @@
+ .end method
+ 
+ .method public onAddAccount(Landroid/content/Context;Landroid/accounts/Account;)V
+-    .locals 2
+-
+-    if-nez p1, :cond_0
+-
+-    return-void
+-
+-    :cond_0
+-    const/4 v0, 0x1
+-
+-    if-eqz p2, :cond_1
+-
+-    .line 98
+-    iget-object v1, p2, Landroid/accounts/Account;->name:Ljava/lang/String;
+-
+-    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v1
+-
+-    if-nez v1, :cond_1
+-
+-    .line 99
+-    iget-object p2, p2, Landroid/accounts/Account;->name:Ljava/lang/String;
+-
+-    invoke-virtual {p0, p1, p2, v0}, Lcom/miui/gallery/push/GalleryPushManager;->setUserAccount(Landroid/content/Context;Ljava/lang/String;Z)V
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    const/4 p2, 0x0
+-
+-    .line 101
+-    invoke-virtual {p0, p1, p2, v0}, Lcom/miui/gallery/push/GalleryPushManager;->setUserAccount(Landroid/content/Context;Ljava/lang/String;Z)V
+-
+-    .line 103
+-    :goto_0
+-    invoke-static {}, Lcom/miui/gallery/push/MessageHandlerFactory;->getAllMessageHandlers()Ljava/util/List;
+-
+-    move-result-object p0
+-
+-    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p0
+-
+-    :goto_1
+-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result p1
+-
+-    if-eqz p1, :cond_2
+-
+-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object p1
+-
+-    check-cast p1, Lcom/miui/gallery/push/messagehandler/MessageHandler;
+-
+-    .line 104
+-    invoke-virtual {p1}, Lcom/miui/gallery/push/messagehandler/MessageHandler;->onAddAccount()V
+-
+-    goto :goto_1
+-
+-    :cond_2
++    .locals 0
++
+     return-void
+ .end method
+ 
+ .method public onDeleteAccount(Landroid/content/Context;)V
+-    .locals 3
+-
+-    if-nez p1, :cond_0
+-
+-    return-void
+-
+-    :cond_0
+-    const/4 v0, 0x1
+-
+-    const/4 v1, 0x0
+-
+-    .line 111
+-    invoke-virtual {p0, p1, v1, v0}, Lcom/miui/gallery/push/GalleryPushManager;->setUserAccount(Landroid/content/Context;Ljava/lang/String;Z)V
+-
+-    .line 112
+-    invoke-static {}, Lcom/miui/gallery/push/MessageHandlerFactory;->getAllMessageHandlers()Ljava/util/List;
+-
+-    move-result-object v0
+-
+-    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object v0
+-
+-    :goto_0
+-    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v2
+-
+-    if-eqz v2, :cond_1
+-
+-    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v2
+-
+-    check-cast v2, Lcom/miui/gallery/push/messagehandler/MessageHandler;
+-
+-    .line 113
+-    invoke-virtual {v2}, Lcom/miui/gallery/push/messagehandler/MessageHandler;->onDeleteAccount()V
+-
+-    goto :goto_0
+-
+-    .line 115
+-    :cond_1
+-    invoke-virtual {p0, p1}, Lcom/miui/gallery/push/GalleryPushManager;->unsubscribeAccountTopic(Landroid/content/Context;)V
+-
+-    .line 116
+-    invoke-virtual {p0, v1}, Lcom/miui/gallery/push/GalleryPushManager;->getAccountTopic(Landroid/accounts/Account;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    filled-new-array {v0}, [Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x0
+-
+-    invoke-virtual {p0, p1, v1, v0}, Lcom/miui/gallery/push/GalleryPushManager;->subscribeTopics(Landroid/content/Context;Z[Ljava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public registerPush(Landroid/content/Context;)V
+-    .locals 2
+-
+-    .line 216
+-    invoke-static {p1}, Lcom/miui/gallery/util/PrivacyAgreementUtils;->isGalleryAgreementEnable(Landroid/content/Context;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    .line 217
+-    const-string v0, "GalleryPushManager"
+-
+-    const-string v1, "Register push failed: privacy agreement disabled"
+-
+-    invoke-static {v0, v1}, Lcom/miui/gallery/util/logger/DefaultLogger;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 218
+-    invoke-virtual {p0, p1}, Lcom/miui/gallery/push/GalleryPushManager;->unregisterPush(Landroid/content/Context;)V
+-
+-    return-void
+-
+-    .line 221
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/agreement/AgreementsUtils;->isNetworkingAgreementAccepted()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    invoke-virtual {p0, p1}, Lcom/miui/gallery/push/GalleryPushManager;->shouldInit(Landroid/content/Context;)Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_1
+-
+-    .line 222
+-    const-string p0, "2882303761517492012"
+-
+-    const-string v0, "5601749292012"
+-
+-    invoke-static {p1, p0, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->registerPush(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    :cond_1
++    .locals 0
++
+     return-void
+ .end method
+ 
+ .method public final setUserAccount(Landroid/content/Context;Ljava/lang/String;Z)V
+-    .locals 4
+-
+-    .line 75
+-    invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result p0
+-
+-    const/4 v0, 0x0
+-
+-    if-nez p0, :cond_0
+-
+-    invoke-virtual {p2}, Ljava/lang/String;->getBytes()[B
+-
+-    move-result-object p0
+-
+-    invoke-static {p0}, Lcom/miui/gallery/util/Encode;->SHA1Encode([B)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    move-object p0, v0
+-
+-    .line 76
+-    :goto_0
+-    invoke-static {p1}, Lcom/xiaomi/mipush/sdk/MiPushClient;->getAllUserAccount(Landroid/content/Context;)Ljava/util/List;
+-
+-    move-result-object p2
+-
+-    .line 77
+-    invoke-static {p2}, Lcom/miui/gallery/util/BaseMiscUtil;->isValid(Ljava/util/Collection;)Z
+-
+-    move-result v1
+-
+-    const/4 v2, 0x0
+-
+-    if-eqz v1, :cond_4
+-
+-    .line 78
+-    invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p2
+-
+-    :cond_1
+-    :goto_1
+-    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v1
+-
+-    if-eqz v1, :cond_4
+-
+-    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v1
+-
+-    check-cast v1, Ljava/lang/String;
+-
+-    .line 79
+-    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v3
+-
+-    if-eqz v3, :cond_2
+-
+-    goto :goto_1
+-
+-    .line 80
+-    :cond_2
+-    invoke-static {v1, p0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+-
+-    move-result v3
+-
+-    if-eqz v3, :cond_3
+-
+-    const/4 v1, 0x1
+-
+-    move v2, v1
+-
+-    goto :goto_1
+-
+-    :cond_3
+-    if-eqz p3, :cond_1
+-
+-    .line 83
+-    invoke-static {p1, v1, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->unsetUserAccount(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    goto :goto_1
+-
+-    :cond_4
+-    if-nez v2, :cond_5
+-
+-    if-eqz p0, :cond_5
+-
+-    .line 89
+-    invoke-static {p1, p0, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->setUserAccount(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 91
+-    new-instance p2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {}, Lcom/miui/gallery/util/StaticContext;->sGetAndroidContext()Landroid/content/Context;
+-
+-    move-result-object p0
+-
+-    invoke-static {p0}, Lcom/miui/security/id/IdentifierManager;->getOAID(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Ljava/lang/String;->getBytes()[B
+-
+-    move-result-object p0
+-
+-    invoke-static {p0}, Lcom/miui/gallery/util/Encode;->SHA1Encode([B)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-static {p1, p0, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->setAlias(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    :cond_5
++    .locals 0
++
+     return-void
+ .end method
+ 
+ .method public setUserAccountAndTopics(Landroid/content/Context;)V
+-    .locals 5
+-
+-    if-nez p1, :cond_0
+-
+-    return-void
+-
+-    .line 122
+-    :cond_0
+-    invoke-static {}, Lcom/miui/gallery/cloud/account/AccountCache;->getAccount()Landroid/accounts/Account;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    if-eqz v0, :cond_1
+-
+-    .line 123
+-    iget-object v2, v0, Landroid/accounts/Account;->name:Ljava/lang/String;
+-
+-    invoke-static {v2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v2
+-
+-    if-nez v2, :cond_1
+-
+-    .line 124
+-    iget-object v2, v0, Landroid/accounts/Account;->name:Ljava/lang/String;
+-
+-    invoke-virtual {p0, p1, v2, v1}, Lcom/miui/gallery/push/GalleryPushManager;->setUserAccount(Landroid/content/Context;Ljava/lang/String;Z)V
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    const/4 v2, 0x0
+-
+-    .line 126
+-    invoke-virtual {p0, p1, v2, v1}, Lcom/miui/gallery/push/GalleryPushManager;->setUserAccount(Landroid/content/Context;Ljava/lang/String;Z)V
+-
+-    .line 129
+-    :goto_0
+-    new-instance v2, Ljava/util/ArrayList;
+-
+-    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+-
+-    .line 130
+-    const-string v3, "cloud_control"
+-
+-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 131
+-    invoke-virtual {p0}, Lcom/miui/gallery/push/GalleryPushManager;->getPrintTopic()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 132
+-    invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v4
+-
+-    if-nez v4, :cond_2
+-
+-    .line 133
+-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 135
+-    :cond_2
+-    invoke-virtual {p0}, Lcom/miui/gallery/push/GalleryPushManager;->getStoryTopic()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 136
+-    invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v4
+-
+-    if-nez v4, :cond_3
+-
+-    .line 137
+-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 139
+-    :cond_3
+-    invoke-virtual {p0}, Lcom/miui/gallery/push/GalleryPushManager;->getMiuiVersionTopic()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 140
+-    invoke-static {v3}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result v4
+-
+-    if-nez v4, :cond_4
+-
+-    .line 141
+-    invoke-virtual {v2, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 143
+-    :cond_4
+-    invoke-virtual {p0, v0}, Lcom/miui/gallery/push/GalleryPushManager;->getAccountTopic(Landroid/accounts/Account;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+-
+-    .line 144
+-    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
+-
+-    move-result v0
+-
+-    new-array v0, v0, [Ljava/lang/String;
+-
+-    invoke-virtual {v2, v0}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+-
+-    move-result-object v0
+-
+-    check-cast v0, [Ljava/lang/String;
+-
+-    invoke-virtual {p0, p1, v1, v0}, Lcom/miui/gallery/push/GalleryPushManager;->subscribeTopics(Landroid/content/Context;Z[Ljava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+@@ -715,191 +314,52 @@
+ .end method
+ 
+ .method public final varargs subscribeTopics(Landroid/content/Context;Z[Ljava/lang/String;)V
+-    .locals 3
+-
+-    if-nez p1, :cond_0
+-
+-    return-void
+-
+-    .line 46
+-    :cond_0
++    .locals 0
++
++    return-void
++.end method
++
++.method public final unregisterPush(Landroid/content/Context;)V
++    .locals 0
++
++    .line 227
++    invoke-virtual {p0, p1}, Lcom/miui/gallery/push/GalleryPushManager;->shouldInit(Landroid/content/Context;)Z
++
++    move-result p0
++
++    if-eqz p0, :cond_0
++
++    .line 228
++    invoke-static {p1}, Lcom/xiaomi/mipush/sdk/MiPushClient;->unregisterPush(Landroid/content/Context;)V
++
++    :cond_0
++    return-void
++.end method
++
++.method public final unsubscribeAccountTopic(Landroid/content/Context;)V
++    .locals 2
++
++    .line 186
+     invoke-static {p1}, Lcom/xiaomi/mipush/sdk/MiPushClient;->getAllTopic(Landroid/content/Context;)Ljava/util/List;
+ 
+     move-result-object p0
+ 
+-    const/4 v0, 0x0
+-
+-    if-eqz p3, :cond_6
+-
+-    .line 48
+-    array-length v1, p3
+-
+-    if-nez v1, :cond_1
+-
+-    goto :goto_2
+-
+-    .line 57
+-    :cond_1
+-    new-instance v1, Ljava/util/ArrayList;
+-
+-    invoke-static {p3}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+-
+-    move-result-object p3
+-
+-    invoke-direct {v1, p3}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+-
+-    .line 58
++    .line 187
+     invoke-static {p0}, Lcom/miui/gallery/util/BaseMiscUtil;->isValid(Ljava/util/Collection;)Z
+ 
+-    move-result p3
+-
+-    if-eqz p3, :cond_4
+-
+-    .line 59
++    move-result v0
++
++    if-eqz v0, :cond_1
++
++    .line 188
+     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+ 
+     move-result-object p0
+ 
+-    :cond_2
++    :cond_0
+     :goto_0
+     invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+ 
+-    move-result p3
+-
+-    if-eqz p3, :cond_4
+-
+-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object p3
+-
+-    check-cast p3, Ljava/lang/String;
+-
+-    .line 60
+-    invoke-virtual {v1, p3}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+-
+-    move-result v2
+-
+-    if-eqz v2, :cond_3
+-
+-    .line 61
+-    invoke-virtual {v1, p3}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+-
+-    goto :goto_0
+-
+-    :cond_3
+-    if-eqz p2, :cond_2
+-
+-    .line 63
+-    invoke-static {p1, p3, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->unsubscribe(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    goto :goto_0
+-
+-    .line 68
+-    :cond_4
+-    invoke-virtual {v1}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p0
+-
+-    :goto_1
+-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result p2
+-
+-    if-eqz p2, :cond_5
+-
+-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object p2
+-
+-    check-cast p2, Ljava/lang/String;
+-
+-    .line 69
+-    invoke-static {p1, p2, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->subscribe(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    goto :goto_1
+-
+-    :cond_5
+-    return-void
+-
+-    :cond_6
+-    :goto_2
+-    if-eqz p2, :cond_7
+-
+-    .line 49
+-    invoke-static {p0}, Lcom/miui/gallery/util/BaseMiscUtil;->isValid(Ljava/util/Collection;)Z
+-
+-    move-result p2
+-
+-    if-eqz p2, :cond_7
+-
+-    .line 50
+-    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p0
+-
+-    :goto_3
+-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result p2
+-
+-    if-eqz p2, :cond_7
+-
+-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object p2
+-
+-    check-cast p2, Ljava/lang/String;
+-
+-    .line 51
+-    invoke-static {p1, p2, v0}, Lcom/xiaomi/mipush/sdk/MiPushClient;->unsubscribe(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    goto :goto_3
+-
+-    :cond_7
+-    return-void
+-.end method
+-
+-.method public final unregisterPush(Landroid/content/Context;)V
+-    .locals 0
+-
+-    .line 227
+-    invoke-virtual {p0, p1}, Lcom/miui/gallery/push/GalleryPushManager;->shouldInit(Landroid/content/Context;)Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_0
+-
+-    .line 228
+-    invoke-static {p1}, Lcom/xiaomi/mipush/sdk/MiPushClient;->unregisterPush(Landroid/content/Context;)V
+-
+-    :cond_0
+-    return-void
+-.end method
+-
+-.method public final unsubscribeAccountTopic(Landroid/content/Context;)V
+-    .locals 2
+-
+-    .line 186
+-    invoke-static {p1}, Lcom/xiaomi/mipush/sdk/MiPushClient;->getAllTopic(Landroid/content/Context;)Ljava/util/List;
+-
+-    move-result-object p0
+-
+-    .line 187
+-    invoke-static {p0}, Lcom/miui/gallery/util/BaseMiscUtil;->isValid(Ljava/util/Collection;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    .line 188
+-    invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p0
+-
+-    :cond_0
+-    :goto_0
+-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+-
+     move-result v0
+ 
+     if-eqz v0, :cond_1
+diff --git a/smali_classes3/com/xiaomi/micloudsdk/request/utils/Request.smali b/smali_classes3/com/xiaomi/micloudsdk/request/utils/Request.smali
+--- a/smali_classes3/com/xiaomi/micloudsdk/request/utils/Request.smali
++++ b/smali_classes3/com/xiaomi/micloudsdk/request/utils/Request.smali
+@@ -745,648 +745,14 @@
+ .end method
+ 
+ .method public static execute(Ljava/lang/String;Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/xiaomi/micloudsdk/data/IAuthToken;)Ljava/lang/String;
+-    .locals 19
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/lang/String;",
+-            "Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;",
+-            "Lcom/xiaomi/micloudsdk/data/IAuthToken;",
+-            ")",
+-            "Ljava/lang/String;"
+-        }
+-    .end annotation
+-
+-    .annotation system Ldalvik/annotation/Throws;
+-        value = {
+-            Ljava/io/IOException;,
+-            Lcom/xiaomi/micloudsdk/exception/CloudServerException;,
+-            Ljavax/crypto/IllegalBlockSizeException;,
+-            Ljavax/crypto/BadPaddingException;
+-        }
+-    .end annotation
+-
+-    move-object/from16 v1, p1
+-
+-    .line 287
+-    const-string v2, "Micloud"
+-
+-    if-nez p2, :cond_0
+-
+-    .line 288
+-    new-instance v0, Ljava/util/HashMap;
+-
+-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+-
+-    move-object v3, v0
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    move-object/from16 v3, p2
+-
+-    :goto_0
+-    if-nez p3, :cond_1
+-
+-    .line 291
+-    new-instance v0, Ljava/util/HashMap;
+-
+-    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+-
+-    move-object v4, v0
+-
+-    goto :goto_1
+-
+-    :cond_1
+-    move-object/from16 v4, p3
+-
+-    .line 293
+-    :goto_1
+-    invoke-static {v3}, Lcom/xiaomi/micloudsdk/request/utils/Request;->addE2EEHeaderInfo(Ljava/util/Map;)V
+-
+-    .line 294
+-    invoke-static {v3, v4}, Lcom/xiaomi/micloudsdk/request/utils/Request;->addApkVersionWithinParams(Ljava/util/Map;Ljava/util/Map;)V
+-
+-    .line 295
+-    invoke-static {v3, v4}, Lcom/xiaomi/micloudsdk/request/utils/SyncRequestParam;->addParam(Ljava/util/Map;Ljava/util/Map;)V
+-
+-    .line 299
+-    :try_start_0
+-    invoke-static/range {p0 .. p0}, Lcom/xiaomi/micloudsdk/request/utils/Request;->checkHostLocation(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v6
+-
+-    .line 300
+-    const-string v7, ""
+-
+-    .line 301
+-    invoke-static {v6}, Lcom/xiaomi/micloudsdk/request/utils/CloudRequestHelper;->isV4Url(Ljava/lang/String;)Z
+-
+-    move-result v8
+-
+-    const/4 v9, 0x0
+-
+-    :goto_2
+-    const/4 v0, 0x2
+-
+-    if-ge v9, v0, :cond_d
+-
+-    if-nez p5, :cond_2
+-
+-    .line 306
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/Request;->getAuthTokenOrThrow()Lcom/xiaomi/micloudsdk/data/IAuthToken;
+-
+-    move-result-object v0
+-
+-    goto :goto_3
+-
+-    :catch_0
+-    move-exception v0
+-
+-    goto/16 :goto_b
+-
+-    :cond_2
+-    move-object/from16 v0, p5
+-
+-    .line 310
+-    :goto_3
+-    invoke-interface {v0}, Lcom/xiaomi/micloudsdk/data/IAuthToken;->getBuilderForCloudRequest()Lcom/xiaomi/micloudsdk/data/IAuthToken$HttpRequestBuilder;
+-
+-    move-result-object v0
+-
+-    .line 311
+-    invoke-interface {v0, v6}, Lcom/xiaomi/micloudsdk/data/IAuthToken$HttpRequestBuilder;->getCryptCoder(Ljava/lang/String;)Lcom/xiaomi/micloudsdk/utils/CryptCoder;
+-
+-    move-result-object v11
+-
+-    if-eqz v8, :cond_3
+-
+-    .line 312
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/utils/CloudCoder;->generateNonce()Ljava/lang/String;
+-
+-    move-result-object v12
+-    :try_end_0
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_4
+-
+-    :cond_3
+-    const/4 v12, 0x0
+-
+-    .line 315
+-    :goto_4
+-    :try_start_1
+-    invoke-static {v11, v12, v4}, Lcom/xiaomi/micloudsdk/request/utils/Request;->encodeParameters(Lcom/xiaomi/micloudsdk/utils/CryptCoder;Ljava/lang/String;Ljava/util/Map;)Ljava/util/ArrayList;
+-
+-    move-result-object v12
+-    :try_end_1
+-    .catch Lcom/xiaomi/micloudsdk/exception/CipherException; {:try_start_1 .. :try_end_1} :catch_3
+-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    .line 321
+-    :try_start_2
+-    invoke-interface {v0, v12}, Lcom/xiaomi/micloudsdk/data/IAuthToken$HttpRequestBuilder;->addParams(Ljava/util/ArrayList;)V
+-
+-    .line 322
+-    invoke-interface {v0, v1, v6, v12}, Lcom/xiaomi/micloudsdk/data/IAuthToken$HttpRequestBuilder;->signParams(Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;Ljava/lang/String;Ljava/util/ArrayList;)V
+-
+-    .line 325
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext;->getRequestEnv()Lcom/xiaomi/micloudsdk/request/utils/RequestContext$RequestEnv;
+-
+-    move-result-object v13
+-
+-    invoke-interface {v13}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext$RequestEnv;->queryEncryptedAccountName()Ljava/lang/String;
+-
+-    move-result-object v13
+-
+-    .line 326
+-    invoke-interface {v0}, Lcom/xiaomi/micloudsdk/data/IAuthToken$HttpRequestBuilder;->getServiceToken()Ljava/lang/String;
+-
+-    move-result-object v14
+-
+-    move-object/from16 v15, p4
+-
+-    .line 325
+-    invoke-static {v13, v14, v15}, Lcom/xiaomi/micloudsdk/request/utils/Request;->getCookies(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lorg/apache/http/Header;
+-
+-    move-result-object v13
+-
+-    .line 328
+-    new-instance v14, Ljava/util/ArrayList;
+-
+-    invoke-direct {v14}, Ljava/util/ArrayList;-><init>()V
+-
+-    .line 329
+-    invoke-interface {v3}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+-
+-    move-result-object v16
+-
+-    invoke-interface/range {v16 .. v16}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object v16
+-
+-    :goto_5
+-    invoke-interface/range {v16 .. v16}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v17
+-
+-    if-eqz v17, :cond_4
+-
+-    invoke-interface/range {v16 .. v16}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v17
+-
+-    check-cast v17, Ljava/util/Map$Entry;
+-
+-    .line 330
+-    new-instance v10, Lorg/apache/http/message/BasicHeader;
+-
+-    invoke-interface/range {v17 .. v17}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+-
+-    move-result-object v18
+-
+-    move-object/from16 v5, v18
+-
+-    check-cast v5, Ljava/lang/String;
+-
+-    invoke-interface/range {v17 .. v17}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+-
+-    move-result-object v17
+-
+-    move-object/from16 v18, v3
+-
+-    move-object/from16 v3, v17
+-
+-    check-cast v3, Ljava/lang/String;
+-
+-    invoke-direct {v10, v5, v3}, Lorg/apache/http/message/BasicHeader;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    invoke-interface {v14, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+-
+-    move-object/from16 v3, v18
+-
+-    goto :goto_5
+-
+-    :cond_4
+-    move-object/from16 v18, v3
+-
+-    .line 332
+-    invoke-interface {v0, v14}, Lcom/xiaomi/micloudsdk/data/IAuthToken$HttpRequestBuilder;->addAdditionalHeaders(Ljava/util/List;)V
+-    :try_end_2
+-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
+-
+-    .line 335
+-    :try_start_3
+-    sget-object v0, Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;->GET:Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_5
+-
+-    .line 337
+-    invoke-static {v6, v12}, Lcom/xiaomi/micloudsdk/request/utils/HttpUtils;->appendUrl(Ljava/lang/String;Ljava/util/List;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 339
+-    invoke-static {v0, v13, v14, v11}, Lcom/xiaomi/micloudsdk/request/utils/CloudRequestHelper;->httpGetRequestWithDecodeData(Ljava/lang/String;Lorg/apache/http/Header;Ljava/util/List;Lcom/xiaomi/micloudsdk/utils/CryptCoder;)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    goto/16 :goto_a
+-
+-    :catch_1
+-    move-exception v0
+-
+-    goto :goto_8
+-
+-    .line 341
+-    :cond_5
+-    sget-object v0, Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;->POST:Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_6
+-
+-    .line 343
+-    new-instance v0, Lorg/apache/http/client/entity/UrlEncodedFormEntity;
+-
+-    const-string v3, "UTF-8"
+-
+-    invoke-direct {v0, v12, v3}, Lorg/apache/http/client/entity/UrlEncodedFormEntity;-><init>(Ljava/util/List;Ljava/lang/String;)V
+-
+-    .line 345
+-    invoke-static {v6, v0, v13, v14, v11}, Lcom/xiaomi/micloudsdk/request/utils/CloudRequestHelper;->httpPostRequestWithDecodeData(Ljava/lang/String;Lorg/apache/http/client/entity/UrlEncodedFormEntity;Lorg/apache/http/Header;Ljava/util/List;Lcom/xiaomi/micloudsdk/utils/CryptCoder;)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    goto/16 :goto_a
+-
+-    .line 347
+-    :cond_6
+-    sget-object v0, Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;->POST_JSON:Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_8
+-
+-    .line 348
+-    new-instance v0, Lorg/json/JSONObject;
+-
+-    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+-    :try_end_3
+-    .catch Lcom/xiaomi/micloudsdk/exception/CloudServerException; {:try_start_3 .. :try_end_3} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_0
+-
+-    const/4 v3, 0x0
+-
+-    .line 350
+-    :goto_6
+-    :try_start_4
+-    invoke-virtual {v12}, Ljava/util/ArrayList;->size()I
+-
+-    move-result v5
+-
+-    if-ge v3, v5, :cond_7
+-
+-    .line 351
+-    invoke-virtual {v12, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+-
+-    move-result-object v5
+-
+-    check-cast v5, Lorg/apache/http/NameValuePair;
+-
+-    invoke-interface {v5}, Lorg/apache/http/NameValuePair;->getName()Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v12, v3}, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;
+-
+-    move-result-object v10
+-
+-    check-cast v10, Lorg/apache/http/NameValuePair;
+-
+-    invoke-interface {v10}, Lorg/apache/http/NameValuePair;->getValue()Ljava/lang/String;
+-
+-    move-result-object v10
+-
+-    invoke-virtual {v0, v5, v10}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-    :try_end_4
+-    .catch Lorg/json/JSONException; {:try_start_4 .. :try_end_4} :catch_2
+-    .catch Lcom/xiaomi/micloudsdk/exception/CloudServerException; {:try_start_4 .. :try_end_4} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+-
+-    add-int/lit8 v3, v3, 0x1
+-
+-    goto :goto_6
+-
+-    :catch_2
+-    move-exception v0
+-
+-    goto :goto_7
+-
+-    .line 356
+-    :cond_7
+-    :try_start_5
+-    new-instance v3, Lorg/apache/http/entity/StringEntity;
+-
+-    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string/jumbo v5, "utf-8"
+-
+-    invoke-direct {v3, v0, v5}, Lorg/apache/http/entity/StringEntity;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 358
+-    invoke-static {v6, v3, v13, v14, v11}, Lcom/xiaomi/micloudsdk/request/utils/CloudRequestHelper;->httpPostJSONRequestWithDecodeData(Ljava/lang/String;Lorg/apache/http/entity/StringEntity;Lorg/apache/http/Header;Ljava/util/List;Lcom/xiaomi/micloudsdk/utils/CryptCoder;)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    goto/16 :goto_a
+-
+-    .line 354
+-    :goto_7
+-    new-instance v3, Lcom/xiaomi/micloudsdk/exception/CloudServerException;
+-
+-    invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const/4 v5, 0x0
+-
+-    invoke-direct {v3, v5, v0}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;-><init>(ILjava/lang/String;)V
+-
+-    throw v3
+-
+-    .line 361
+-    :cond_8
+-    new-instance v0, Ljava/lang/IllegalArgumentException;
+-
+-    const-string v3, "http method not supported."
+-
+-    invoke-direct {v0, v3}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+-
+-    throw v0
+-    :try_end_5
+-    .catch Lcom/xiaomi/micloudsdk/exception/CloudServerException; {:try_start_5 .. :try_end_5} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_0
+-
+-    .line 364
+-    :goto_8
+-    :try_start_6
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v5, "CloudServer Exception: "
+-
+-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    .line 365
+-    invoke-static {v0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    invoke-static {v5}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 364
+-    invoke-static {v2, v3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 366
+-    invoke-virtual {v0}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->getStatusCode()I
+-
+-    move-result v3
+-    :try_end_6
+-    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_0
+-
+-    const/16 v5, 0x191
+-
+-    if-ne v3, v5, :cond_c
+-
+-    if-nez p5, :cond_b
+-
+-    .line 371
+-    const-string v3, "CloudServer 401 Exception: retry="
+-
+-    if-nez v9, :cond_9
+-
+-    .line 372
+-    :try_start_7
+-    new-instance v5, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    .line 373
+-    invoke-static {v0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-static {v3}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 372
+-    invoke-static {v2, v3}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 374
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext;->getRequestEnv()Lcom/xiaomi/micloudsdk/request/utils/RequestContext$RequestEnv;
+-
+-    move-result-object v3
+-
+-    invoke-interface {v3}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext$RequestEnv;->invalidateAuthToken()V
+-
+-    .line 375
+-    iget-wide v10, v0, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->serverDate:J
+-
+-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+-
+-    move-result-wide v12
+-
+-    sub-long/2addr v10, v12
+-
+-    .line 376
+-    invoke-static {v10, v11}, Lcom/xiaomi/micloudsdk/utils/CloudCoder;->setServerDateOffset(J)V
+-
+-    goto :goto_9
+-
+-    :cond_9
+-    const/4 v5, 0x1
+-
+-    if-eq v9, v5, :cond_a
+-
+-    :goto_9
+-    add-int/lit8 v9, v9, 0x1
+-
+-    move-object/from16 v3, v18
+-
+-    goto/16 :goto_2
+-
+-    .line 378
+-    :cond_a
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v9}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    .line 379
+-    invoke-static {v0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-static {v3}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 378
+-    invoke-static {v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 380
+-    throw v0
+-
+-    .line 368
+-    :cond_b
+-    const-string v1, "CloudServer 401 Exception: customize token is not null, throw exception"
+-
+-    invoke-static {v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 369
+-    throw v0
+-
+-    .line 383
+-    :cond_c
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext;->getContext()Landroid/content/Context;
+-
+-    move-result-object v1
+-
+-    invoke-static {v1, v0}, Lmicloud/compat/independent/request/RequestInjectorCompat;->handleCloudServerException(Landroid/content/Context;Lcom/xiaomi/micloudsdk/exception/CloudServerException;)V
+-
+-    .line 384
+-    throw v0
+-
+-    :catch_3
+-    move-exception v0
+-
+-    move-object v1, v0
+-
+-    .line 317
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v3, "CipherException: "
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    .line 318
+-    invoke-static {v1}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-static {v3}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 317
+-    invoke-static {v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 319
+-    new-instance v0, Lcom/xiaomi/micloudsdk/exception/CloudServerException;
+-
+-    invoke-virtual {v1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    const/4 v2, 0x0
+-
+-    invoke-direct {v0, v2, v1}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;-><init>(ILjava/lang/String;)V
+-
+-    throw v0
+-
+-    .line 388
+-    :cond_d
+-    :goto_a
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext;->getContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0, v7}, Lmicloud/compat/independent/request/RequestInjectorCompat;->checkResponse(Landroid/content/Context;Ljava/lang/String;)V
+-
+-    .line 389
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext;->getContext()Landroid/content/Context;
+-
+-    move-result-object v0
+-
+-    const/4 v1, 0x1
+-
+-    invoke-static {v0, v1}, Lmicloud/compat/independent/request/NetworkAvailabilityManagerCompat;->setAvailability(Landroid/content/Context;Z)V
+-    :try_end_7
+-    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_0
+-
+-    return-object v7
+-
+-    .line 392
+-    :goto_b
+-    invoke-static {}, Lcom/xiaomi/micloudsdk/request/utils/RequestContext;->getContext()Landroid/content/Context;
+-
+-    move-result-object v1
+-
+-    const/4 v2, 0x0
+-
+-    invoke-static {v1, v2}, Lmicloud/compat/independent/request/NetworkAvailabilityManagerCompat;->setAvailability(Landroid/content/Context;Z)V
+-
+-    .line 393
++    .locals 2
++
++    new-instance v0, Ljava/io/IOException;
++
++    const-string v1, "MiCloud is disabled"
++
++    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
+     throw v0
+ .end method
+ 
+@@ -1623,447 +989,27 @@
+ .end method
+ 
+ .method public static requestServer(Ljava/lang/String;Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;Ljava/util/Map;Ljava/util/Map;)Lorg/json/JSONObject;
+-    .locals 1
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/lang/String;",
+-            "Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;)",
+-            "Lorg/json/JSONObject;"
+-        }
+-    .end annotation
+-
+-    .annotation system Ldalvik/annotation/Throws;
+-        value = {
+-            Lcom/xiaomi/opensdk/exception/UnretriableException;,
+-            Lcom/xiaomi/opensdk/exception/RetriableException;,
+-            Lcom/xiaomi/opensdk/exception/AuthenticationException;
+-        }
+-    .end annotation
+-
+-    const/4 v0, 0x0
+-
+-    .line 228
+-    invoke-static {p0, p1, v0, p2, p3}, Lcom/xiaomi/micloudsdk/request/utils/Request;->requestServer(Ljava/lang/String;Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)Lorg/json/JSONObject;
+-
+-    move-result-object p0
+-
+-    return-object p0
++    .locals 2
++
++    new-instance v0, Ljava/io/IOException;
++
++    const-string v1, "MiCloud is disabled"
++
++    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw v0
+ .end method
+ 
+ .method public static requestServer(Ljava/lang/String;Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;)Lorg/json/JSONObject;
+-    .locals 10
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/lang/String;",
+-            "Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;)",
+-            "Lorg/json/JSONObject;"
+-        }
+-    .end annotation
+-
+-    .annotation system Ldalvik/annotation/Throws;
+-        value = {
+-            Lcom/xiaomi/opensdk/exception/UnretriableException;,
+-            Lcom/xiaomi/opensdk/exception/RetriableException;,
+-            Lcom/xiaomi/opensdk/exception/AuthenticationException;
+-        }
+-    .end annotation
+-
+-    .line 238
+-    const-string/jumbo v0, "requestServer error:"
+-
+-    const-string v1, "Request"
+-
+-    const/4 v7, 0x0
+-
+-    const-wide/32 v8, 0x493e0
+-
+-    move-object v2, p0
+-
+-    move-object v3, p1
+-
+-    move-object v4, p2
+-
+-    move-object v5, p3
+-
+-    move-object v6, p4
+-
+-    :try_start_0
+-    invoke-static/range {v2 .. v7}, Lcom/xiaomi/micloudsdk/request/utils/Request;->execute(Ljava/lang/String;Lcom/xiaomi/micloudsdk/request/utils/HttpUtils$HttpMethod;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Lcom/xiaomi/micloudsdk/data/IAuthToken;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 239
+-    new-instance p1, Lorg/json/JSONObject;
+-
+-    invoke-direct {p1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+-    :try_end_0
+-    .catch Ljava/io/UnsupportedEncodingException; {:try_start_0 .. :try_end_0} :catch_6
+-    .catch Ljavax/crypto/IllegalBlockSizeException; {:try_start_0 .. :try_end_0} :catch_5
+-    .catch Ljavax/crypto/BadPaddingException; {:try_start_0 .. :try_end_0} :catch_4
+-    .catch Lorg/apache/http/client/ClientProtocolException; {:try_start_0 .. :try_end_0} :catch_3
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_2
+-    .catch Lcom/xiaomi/micloudsdk/exception/CloudServerException; {:try_start_0 .. :try_end_0} :catch_1
+-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    return-object p1
+-
+-    :catch_0
+-    move-exception p0
+-
+-    goto :goto_0
+-
+-    :catch_1
+-    move-exception p0
+-
+-    goto :goto_1
+-
+-    :catch_2
+-    move-exception p0
+-
+-    goto/16 :goto_2
+-
+-    :catch_3
+-    move-exception p0
+-
+-    goto/16 :goto_3
+-
+-    :catch_4
+-    move-exception p0
+-
+-    goto/16 :goto_4
+-
+-    :catch_5
+-    move-exception p0
+-
+-    goto/16 :goto_5
+-
+-    :catch_6
+-    move-exception p0
+-
+-    goto/16 :goto_6
+-
+-    .line 274
+-    :goto_0
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 275
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
+-
+-    .line 260
+-    :goto_1
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->getStatusCode()I
+-
+-    move-result p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    .line 261
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    .line 260
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 262
+-    invoke-virtual {p0}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->getStatusCode()I
+-
+-    move-result p1
+-
+-    const/16 p2, 0x191
+-
+-    if-eq p1, p2, :cond_2
+-
+-    const/16 p2, 0x193
+-
+-    if-eq p1, p2, :cond_2
+-
+-    const/16 p2, 0x1f4
+-
+-    if-eq p1, p2, :cond_1
+-
+-    const/16 p2, 0x1f7
+-
+-    if-eq p1, p2, :cond_0
+-
+-    .line 271
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
+-
+-    .line 269
+-    :cond_0
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/RetriableException;
+-
+-    invoke-virtual {p0}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->getMessage()Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    iget p0, p0, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->retryTime:I
+-
+-    int-to-long p3, p0
+-
+-    invoke-direct {p1, p2, p3, p4}, Lcom/xiaomi/opensdk/exception/RetriableException;-><init>(Ljava/lang/String;J)V
+-
+-    throw p1
+-
+-    .line 267
+-    :cond_1
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/RetriableException;
+-
+-    invoke-virtual {p0}, Lcom/xiaomi/micloudsdk/exception/CloudServerException;->getMessage()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-direct {p1, p0, v8, v9}, Lcom/xiaomi/opensdk/exception/RetriableException;-><init>(Ljava/lang/String;J)V
+-
+-    throw p1
+-
+-    .line 265
+-    :cond_2
+-    new-instance p0, Lcom/xiaomi/opensdk/exception/AuthenticationException;
+-
+-    invoke-direct {p0}, Lcom/xiaomi/opensdk/exception/AuthenticationException;-><init>()V
+-
+-    throw p0
+-
+-    .line 254
+-    :goto_2
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 255
+-    invoke-static {p0}, Lcom/xiaomi/opensdk/exception/RetriableException;->isRetriableException(Ljava/lang/Throwable;)Z
+-
+-    move-result p1
+-
+-    if-eqz p1, :cond_3
+-
+-    .line 256
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/RetriableException;
+-
+-    invoke-virtual {p0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-direct {p1, p0, v8, v9}, Lcom/xiaomi/opensdk/exception/RetriableException;-><init>(Ljava/lang/String;J)V
+-
+-    throw p1
+-
+-    .line 258
+-    :cond_3
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
+-
+-    .line 251
+-    :goto_3
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 252
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
+-
+-    .line 248
+-    :goto_4
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 249
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
+-
+-    .line 245
+-    :goto_5
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 246
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
+-
+-    .line 242
+-    :goto_6
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-static {p0}, Landroid/util/Log;->getStackTraceString(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-static {p2}, Lmiui/cloud/log/PrivacyFilter;->filterPrivacyLog(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 243
+-    new-instance p1, Lcom/xiaomi/opensdk/exception/UnretriableException;
+-
+-    invoke-direct {p1, p0}, Lcom/xiaomi/opensdk/exception/UnretriableException;-><init>(Ljava/lang/Throwable;)V
+-
+-    throw p1
++    .locals 2
++
++    new-instance v0, Ljava/io/IOException;
++
++    const-string v1, "MiCloud is disabled"
++
++    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw v0
+ .end method
+ 
+ .method public static secureGet(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
