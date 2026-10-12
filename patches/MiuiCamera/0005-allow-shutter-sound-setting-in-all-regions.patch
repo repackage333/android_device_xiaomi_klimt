@@ -1,0 +1,62 @@
+Subject: [PATCH] Allow shutter sound selection in every region
+
+Remove the regional forced-sound predicate used by both the settings UI
+and playback. Keep the existing preference and its enabled default.
+
+SPDX-FileCopyrightText: WitAqua
+SPDX-License-Identifier: Apache-2.0
+
+--- a/smali_classes3/ra/b.smali
++++ b/smali_classes3/ra/b.smali
+@@ -685,49 +685,8 @@
+ .end method
+ 
+ .method public final B()Z
+-    .locals 1
+-
+-    invoke-virtual {p0}, Lra/b;->A()Z
+-
+-    move-result p0
+-
+-    if-nez p0, :cond_1
+-
+-    sget-object p0, Li9/b;->d0:Ljava/lang/String;
+-
+-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+-
+-    move-result p0
+-
+-    if-nez p0, :cond_0
+-
+-    sget-object p0, Li9/b;->d0:Ljava/lang/String;
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Ljava/util/Locale;->getCountry()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    :goto_0
+-    sget-object v0, Li9/b;->c0:Ljava/util/List;
+-
+-    invoke-interface {v0, p0}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_1
+-
+-    const/4 p0, 0x1
+-
+-    return p0
+-
+-    :cond_1
++    .locals 0
++
+     const/4 p0, 0x0
+ 
+     return p0
