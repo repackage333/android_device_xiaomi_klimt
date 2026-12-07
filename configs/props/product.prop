@@ -44,7 +44,6 @@ persist.sys.gps.support_gnss_config=true
 
 # Miscellaneous
 dalvik.vm.heapstartsize=8m
-dalvik.vm.ps-min-first-save-ms=8000
 debug.config.media.video.dolby_vision_suports=true
 persist.berserk.mode.support=true
 persist.em.high_flush_level=3

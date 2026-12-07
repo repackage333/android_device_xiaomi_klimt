@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+ * SPDX-FileCopyrightText: Lunaris AOSP
+ * SPDX-License-Identifier: Apache-2.0
+ */
+-->
+<resources>
+    <string name="edgego_action">Eylem</string>
+    <string name="edgego_action_unavailable">Bu eylem geçerli ekranda kullanılamıyor.</string>
+    <string name="edgego_actions">Eylemler</string>
+    <string name="edgego_add_drawing">Çizim hareketi ekle</string>
+    <string name="edgego_add_group">Grup ekle</string>
+    <string name="edgego_add_item">Öğe ekle</string>
+    <string name="edgego_add_macro">Makro ekle</string>
+    <string name="edgego_add_note">Not ekle</string>
+    <string name="edgego_add_pause_rule">Uygulama duraklatma kuralı ekle</string>
+    <string name="edgego_add_step">Adım ekle</string>
+    <string name="edgego_app_shortcut">Uygulama kısayolu</string>
+    <string name="edgego_apply">Uygula</string>
+    <string name="edgego_backup_error">Yedek okunamadı veya yazılamadı.</string>
+    <string name="edgego_blackout_hint">Ekran karartmadan çıkmak için dokunun</string>
+    <string name="edgego_both">Dikey ve yatay</string>
+    <string name="edgego_bottom">Alt kenar</string>
+    <string name="edgego_choose_action">Eylem seç</string>
+    <string name="edgego_choose_app">Uygulama seç</string>
+    <string name="edgego_clear_history">Pano geçmişini temizle</string>
+    <string name="edgego_clipboard">Pano</string>
+    <string name="edgego_close">Kapat</string>
+    <string name="edgego_color_error">#FF6750A4 gibi geçerli bir renk girin.</string>
+    <string name="edgego_copy">Kopyala</string>
+    <string name="edgego_copy_actions">Eylemleri başka bir bölgeye kopyala</string>
+    <string name="edgego_cursor_double_action">Özel imleç çift dokunma eylemi</string>
+    <string name="edgego_cursor_hold_action">Özel imleç basılı tutma eylemi</string>
+    <string name="edgego_cursor_top_action">İmleç üst kenar eylemi</string>
+    <string name="edgego_delete">Sil</string>
+    <string name="edgego_dismiss">Kapat</string>
+    <string name="edgego_draw_hint">Bir hareket çizin. Kapatmak için dokunun.</string>
+    <string name="edgego_draw_no_match">Eşleşen hareket yok</string>
+    <string name="edgego_drawing">Çizim hareketi</string>
+    <string name="edgego_drawings">Çizim hareketleri</string>
+    <string name="edgego_enable_first">Makro kaydetmeden veya çalıştırmadan önce EdgeGo Hareketleri\'ni açın.</string>
+    <string name="edgego_export">Yedeği dışa aktar</string>
+    <string name="edgego_exported">Yedek kaydedildi.</string>
+    <string name="edgego_faster">Daha hızlı</string>
+    <string name="edgego_gestures">Hareket eylemleri</string>
+    <string name="edgego_global_size">Genel kenar boyutu</string>
+    <string name="edgego_group_items">Grup öğeleri</string>
+    <string name="edgego_haptic_test">Titreşimi dene</string>
+    <string name="edgego_help">Hareket rehberi</string>
+    <string name="edgego_help_body">Etkin bir bölgenin içinden başlayın. Eylemi çalıştırmak için içeriye, çapraz veya kenar boyunca kaydırıp bırakın. Basılı tutma eylemi için kaydırdıktan sonra parmağınızı sabit tutun. Daha uzun bir kaydırma genişletilmiş eylemi seçer. İptal etmek için başlangıç kenarına dönün. Çift veya üçlü dokunma eylemleri atandığında dokunmalar kısa süre bekler. Çizim hareketleri bölgenin içinden başlar ve tek hamlede çizilir. Alt kısayollar sistem gezinme alanının üzerinde yer alır. Oyun Alanı koruması varsayılan olarak etkindir. Kaydırıcılar parmağınızı takip eder; pasta kontrolü kaydırarak ve dokunarak seçimi destekler. Kilit ekranı kısayolları normal sistem kilit açma akışını kullanır.</string>
+    <string name="edgego_hold_action">Basılı tutma eylemi</string>
+    <string name="edgego_home_edges">Ana ekranda duraklatılan kenarlar</string>
+    <string name="edgego_icon_pack">Simge paketi</string>
+    <string name="edgego_import">Yedeği içe aktar</string>
+    <string name="edgego_imported">Yedek içe aktarıldı.</string>
+    <string name="edgego_item_count">%1$d öğe</string>
+    <string name="edgego_items">Uygulamalar, kısayollar ve eylemler</string>
+    <string name="edgego_landscape">Yalnızca yatay</string>
+    <string name="edgego_landscape_length">Yatay uzunluk</string>
+    <string name="edgego_launch_app">Uygulamayı başlat</string>
+    <string name="edgego_launcher_pins">Sabitlenen uygulamalar ve kısayollar</string>
+    <string name="edgego_left">Sol kenar</string>
+    <string name="edgego_length">Uzunluk</string>
+    <string name="edgego_lock_edges">Kilit ekranında duraklatılan kenarlar</string>
+    <string name="edgego_macro">Makro</string>
+    <string name="edgego_macro_progress">%1$d / %2$d %3$s</string>
+    <string name="edgego_module">Kontrol modülü</string>
+    <string name="edgego_move_down">Aşağı taşı</string>
+    <string name="edgego_move_up">Yukarı taşı</string>
+    <string name="edgego_name">Ad</string>
+    <string name="edgego_next">Sonraki</string>
+    <string name="edgego_no_media">Etkin medya yok</string>
+    <string name="edgego_no_notifications">Bildirim yok</string>
+    <string name="edgego_notch_set_one">Çentik uygulamaları · set 1</string>
+    <string name="edgego_notch_set_two">Çentik uygulamaları · set 2</string>
+    <string name="edgego_notes">Notlar</string>
+    <string name="edgego_notification_hidden">Bildirim içeriği gizli</string>
+    <string name="edgego_orientation">Yönlendirme</string>
+    <string name="edgego_pause_edges">Duraklatılan kenarları seç</string>
+    <string name="edgego_pause_resume">Duraklat / sürdür</string>
+    <string name="edgego_paused">Duraklatıldı</string>
+    <string name="edgego_paused_gamespace">Oyun Alanında duraklatıldı</string>
+    <string name="edgego_pie_drawer">Pasta uygulama çekmecesi öğeleri</string>
+    <string name="edgego_pie_set_one">Pasta kontrolü · set 1</string>
+    <string name="edgego_pie_set_two">Pasta kontrolü · set 2</string>
+    <string name="edgego_play_pause">Oynat / duraklat</string>
+    <string name="edgego_play">Oynat</string>
+    <string name="edgego_pause">Duraklat</string>
+    <string name="edgego_resume">Sürdür</string>
+    <string name="edgego_seek">Parça içinde sar</string>
+    <string name="edgego_media_details_hidden">Medya ayrıntıları gizli</string>
+    <string name="edgego_recording">Kaydediliyor</string>
+    <string name="edgego_playing">Oynatılıyor</string>
+    <string name="edgego_recording_status">%1$d adım · %2$s</string>
+    <string name="edgego_back_15_short">−15 sn</string>
+    <string name="edgego_forward_15_short">+15 sn</string>
+    <string name="edgego_notification">Bildirim</string>
+    <string name="edgego_notification_position">%1$d / %2$d</string>
+    <string name="edgego_open">Aç</string>
+    <string name="edgego_cancel">İptal</string>
+    <string name="edgego_text_picker_hint">Seçmek için görünür metin üzerinde sürükleyin, ardından metin eylemleri için bırakın.</string>
+    <string name="edgego_portrait">Yalnızca dikey</string>
+    <string name="edgego_position">Konum</string>
+    <string name="edgego_preview_hint">Bölgeyi taşımak için önizleme içinde sürükleyin</string>
+    <string name="edgego_previous">Önceki</string>
+    <string name="edgego_record">Dokunma ve kaydırmaları kaydet</string>
+    <string name="edgego_redraw">Tekrar kaydet</string>
+    <string name="edgego_rename">Yeniden adlandır</string>
+    <string name="edgego_reply">Yanıtla</string>
+    <string name="edgego_reset">Sıfırla</string>
+    <string name="edgego_reset_positions">Panel konumlarını sıfırla</string>
+    <string name="edgego_reverse">Yönü tersine çevir</string>
+    <string name="edgego_right">Sağ kenar</string>
+    <string name="edgego_run">Makroyu çalıştır</string>
+    <string name="edgego_save">Kaydet</string>
+    <string name="edgego_save_failed">Ayar kaydedilemedi.</string>
+    <string name="edgego_save_preset">Geçerli önayarı kaydet</string>
+    <string name="edgego_scroll_speed">Kaydırma hızı %1$d / 7</string>
+    <string name="edgego_search">Ara</string>
+    <string name="edgego_search_apps">Uygulamalarda ara</string>
+    <string name="edgego_sector_hint">Çekme bölgelerini ayarlamak için noktaları sürükleyin</string>
+    <string name="edgego_send">Gönder</string>
+    <string name="edgego_set_two">Set 2</string>
+    <string name="edgego_share">Paylaş</string>
+    <string name="edgego_shortcut">Kısayol</string>
+    <string name="edgego_show_zone">Bu göstergeyi göster</string>
+    <string name="edgego_side_items">Yan panel eylemleri</string>
+    <string name="edgego_slower">Daha yavaş</string>
+    <string name="edgego_snooze">Ertele</string>
+    <string name="edgego_start">Başlat</string>
+    <string name="edgego_step_error">Geçerli koordinatlar ve süre girin.</string>
+    <string name="edgego_steps">Makro adımları</string>
+    <string name="edgego_stop">Durdur</string>
+    <string name="edgego_swipe">Kaydır</string>
+    <string name="edgego_swipe_hint">Başlangıç X, başlangıç Y, bitiş X, bitiş Y, süre (ms)</string>
+    <string name="edgego_system_icons">Sistem simgeleri</string>
+    <string name="edgego_tap">Dokun</string>
+    <string name="edgego_tap_hint">X yüzdesi, Y yüzdesi, süre (ms)</string>
+    <string name="edgego_target_app">Hedef uygulama</string>
+    <string name="edgego_text_tools">Metin araçları</string>
+    <string name="edgego_thickness">Kalınlık</string>
+    <string name="edgego_timer">EdgeGo zamanlayıcı</string>
+    <string name="edgego_timer_finished">Zamanlayıcı sona erdi</string>
+    <string name="edgego_timer_minutes">Dakika</string>
+    <string name="edgego_title">EdgeGo Hareketleri</string>
+    <string name="edgego_tools_items">Hızlı araçlar eylemleri</string>
+    <string name="edgego_tools_order">Hızlı araçlar bölüm sırası</string>
+    <string name="edgego_top">Üst kenar</string>
+    <string name="edgego_training_collision">Bu şekil mevcut bir çizime çok benziyor.</string>
+    <string name="edgego_training_fingers">İlk örnekle aynı sayıda parmak kullanın.</string>
+    <string name="edgego_training_hint">Aynı şekli üç kez çizin. Çizim alanı için bir ila üç parmak, kenar çizimi için tek parmak kullanın.</string>
+    <string name="edgego_training_inconsistent">Bu örnek farklı göründü. Aynı şekli tekrar deneyin.</string>
+    <string name="edgego_training_progress">3 örnekten %1$d tanesi kaydedildi</string>
+    <string name="edgego_training_too_simple">Dönüşlü daha büyük bir şekil çizin. İki veya üç parmakla düz çizgiler kullanabilirsiniz.</string>
+    <string name="edgego_translate">Çevir</string>
+    <string name="edgego_update">Geçerli ayarlarla güncelle</string>
+    <string name="edgego_wait">Bekle</string>
+    <string name="edgego_wait_hint">Gecikme (milisaniye)</string>
+    <string name="edgego_zone_enabled">Bu bölgeyi etkinleştir</string>
+    <string name="edgego_zone_off">Devre dışı</string>
+    <string name="edgego_zone_on">Etkin</string>
+    <string name="edgego_zone_vibrate">Bu bölge için titret</string>
+    <string-array name="edgego_action_labels">
+        <item>Yok</item>
+        <item>Geri</item>
+        <item>Ana ekran</item>
+        <item>Son uygulamalar</item>
+        <item>Önceki uygulama</item>
+        <item>Bildirimler</item>
+        <item>Hızlı Ayarlar</item>
+        <item>Bildirim panelini kapat</item>
+        <item>Güç menüsü</item>
+        <item>Ekranı kilitle</item>
+        <item>Ekran görüntüsü</item>
+        <item>Kısmi ekran görüntüsü</item>
+        <item>Tek el modu</item>
+        <item>Sesli asistan</item>
+        <item>El feneri</item>
+        <item>Wi-Fi</item>
+        <item>Bluetooth</item>
+        <item>Mobil veri</item>
+        <item>Konum</item>
+        <item>Otomatik döndür</item>
+        <item>Rahatsız Etme</item>
+        <item>İnternet paneli</item>
+        <item>NFC ayarları</item>
+        <item>Erişilebilirlik ayarları</item>
+        <item>Mevcut uygulama bilgisi</item>
+        <item>Ses paneli</item>
+        <item>Medya sesini artır</item>
+        <item>Medya sesini azalt</item>
+        <item>Zil sesini artır</item>
+        <item>Zil sesini azalt</item>
+        <item>Bildirim sesini artır</item>
+        <item>Bildirim sesini azalt</item>
+        <item>Sesi kapat / geri yükle</item>
+        <item>Medyayı sessize al / aç</item>
+        <item>Zil sesini kapat / aç</item>
+        <item>Bildirimleri sessize al / aç</item>
+        <item>Tüm sesleri kapat / aç</item>
+        <item>Ses kaydırıcısı</item>
+        <item>Parlaklığı artır</item>
+        <item>Parlaklığı azalt</item>
+        <item>Parlaklık kaydırıcısı</item>
+        <item>Otomatik parlaklık</item>
+        <item>Ekran zaman aşımını değiştir</item>
+        <item>Ekstra karart</item>
+        <item>Ekranı karart</item>
+        <item>Oynat / duraklat</item>
+        <item>Sonraki parça</item>
+        <item>Önceki parça</item>
+        <item>Medyayı durdur</item>
+        <item>Medyada sar</item>
+        <item>Medya denetleyici</item>
+        <item>Çentik medyası</item>
+        <item>Şarkı ara</item>
+        <item>Uygulama başlatıcı</item>
+        <item>Pasta kontrolü</item>
+        <item>Hızlı araçlar</item>
+        <item>Yan panel</item>
+        <item>Çentik uygulamaları</item>
+        <item>Bildirim akışı</item>
+        <item>Önayar seçici</item>
+        <item>Dokunmatik yüzey</item>
+        <item>Uzak imleç</item>
+        <item>Çizim alanı</item>
+        <item>Sayfa kaydırma</item>
+        <item>En üste kaydır</item>
+        <item>En alta kaydır</item>
+        <item>Seçili metni kopyala</item>
+        <item>Panoyu yapıştır</item>
+        <item>Alanın metnini seç</item>
+        <item>Metin seçici</item>
+        <item>Arkadan dokun</item>
+        <item>Çentik zamanlayıcı</item>
+        <item>Kamera</item>
+        <item>Pil tasarrufu</item>
+        <item>Ekran kaydı</item>
+        <item>Bölünmüş ekran</item>
+        <item>Paneli kapat</item>
+        <item>EdgeGo\'yu duraklat</item>
+    </string-array>
+    <string name="edgego_app_drawer">Uygulama çekmecesi</string>
+    <string name="edgego_brightness">Parlaklık</string>
+    <string name="edgego_clear_all">Tümünü temizle</string>
+    <string name="edgego_copy_set_one">Set 1\'i kopyala</string>
+    <string name="edgego_draw_hold_hint">Eylemi çalıştırmak için bu çizimin sonunda basılı tutun.</string>
+    <string name="edgego_drawing_details">%1$d parmak · %2$s</string>
+    <string name="edgego_drawing_hold_off">Bırakınca çalıştır</string>
+    <string name="edgego_drawing_hold_on">Çizim sonrası basılı tutma gerektir</string>
+    <string name="edgego_edit">Düzenle</string>
+    <string name="edgego_expand">Daha fazla veya daha az göster</string>
+    <string name="edgego_filter_all">Tüm uygulamalar</string>
+    <string name="edgego_forward_15">15 saniye ileri</string>
+    <string name="edgego_minutes_value">%1$d dk</string>
+    <string name="edgego_move_ring">Halkaya taşı</string>
+    <string name="edgego_no_apps">Aramanızla eşleşen uygulama yok.</string>
+    <string name="edgego_no_items">Henüz öğe yok. EdgeGo Hareketleri ayarlarından öğe ekleyin.</string>
+    <string name="edgego_no_presets">Henüz önayar yok. EdgeGo Hareketleri ayarlarından bir önayar kaydedin.</string>
+    <string name="edgego_recent_apps">Son uygulamalar</string>
+    <string name="edgego_rewind_15">15 saniye geri</string>
+    <string name="edgego_ring_one">Halka 1</string>
+    <string name="edgego_ring_three">Halka 3</string>
+    <string name="edgego_ring_two">Halka 2</string>
+    <string name="edgego_scroll_drag_hint">Kaydırmak için buradan sürükleyin</string>
+    <string name="edgego_scroll_up">Yukarı kaydır</string>
+    <string name="edgego_volume">Ses düzeyi</string>
+</resources>

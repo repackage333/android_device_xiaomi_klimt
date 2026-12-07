@@ -12,3 +12,6 @@ vendor_internal_prop(vendor_esim_state_prop)
 
 # Camera capability advertised to photo applications.
 vendor_restricted_prop(vendor_camera_dsac_prop)
+
+# Composer idle kick property (stock label; overrides system_mtk_debug_sf_prop)
+vendor_restricted_prop(vendor_mtk_debug_sf_kickidle_prop)

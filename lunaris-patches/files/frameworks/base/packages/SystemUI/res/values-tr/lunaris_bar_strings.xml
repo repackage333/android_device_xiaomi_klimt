@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP -->
+<resources>
+    <string name="lunaris_bar_auto_brightness">Uyarlanabilir parlaklık</string>
+    <string name="lunaris_bar_barcode_error">Bu içerik seçili biçimde kodlanamıyor.</string>
+    <string name="lunaris_bar_charging">Şarj oluyor</string>
+    <string name="lunaris_bar_minutes_value">%1$d dk</string>
+    <string name="lunaris_bar_no_shortcuts">LunarisBar ayarlarından uygulama, kişi veya eylem ekleyin.</string>
+    <string name="lunaris_bar_off">Kapalı</string>
+    <string name="lunaris_bar_on">Açık</string>
+    <string name="lunaris_bar_on_battery">Pilde</string>
+    <string name="lunaris_bar_open">Aç</string>
+    <string name="lunaris_bar_start_timer">Zamanlayıcıyı başlat</string>
+    <string name="lunaris_bar_title">LunarisBar</string>
+    <string name="lunaris_bar_widget_unavailable">Bu widget kullanılamıyor. LunarisBar ayarlarından tekrar ekleyin.</string>
+    <string name="lunaris_bar_screen_sharing">Ekran paylaşımı</string>
+    <string name="lunaris_bar_privacy">Kamera ve mikrofon</string>
+    <string name="lunaris_bar_privacy_settings">Gizlilik ayarları</string>
+    <string name="lunaris_bar_battery_settings">Pil ayarları</string>
+    <string name="lunaris_bar_settings">Ayarlar</string>
+    <string name="lunaris_bar_answer">Yanıtla</string>
+    <string name="lunaris_bar_end_call">Aramayı sonlandır</string>
+    <string name="lunaris_bar_reply">Yanıtla</string>
+    <string name="lunaris_bar_send_reply">Yanıt gönder</string>
+    <plurals name="lunaris_bar_notification_count_a11y">
+        <item quantity="one">%1$d bildirim</item>
+        <item quantity="other">%1$d bildirim</item>
+    </plurals>
+    <string name="lunaris_bar_swipe_dismiss">Kapatmak için kaydırın</string>
+    <string name="lunaris_bar_night_colors">Koyu tema renklerini düzenle</string>
+    <string name="lunaris_bar_palette_day">Açık tema paleti</string>
+    <string name="lunaris_bar_palette_night">Koyu tema paleti</string>
+    <string name="lunaris_bar_media_favorite">Favori</string>
+    <string name="lunaris_bar_media_output">Ses çıkışı</string>
+</resources>

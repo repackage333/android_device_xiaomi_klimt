@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fingerprint_ql_guide_glide_message">Başlatmak için bir simgeye kaydırıp bırakın</string>
+    <string name="fingerprint_ql_guide_down_to_edit_message">Menüyü düzenlemek için aşağı kaydırın</string>
+    <string name="fingerprint_ql_edit_message">Menüyü düzenlemek için bırakın</string>
+    <string name="fingerprint_ql_recommend_message">İşlevleri veya uygulamaları hızla başlatın</string>
+    <string name="fingerprint_ql_recommend_sub_message">Hızlı başlatma için bir işlev veya uygulama eklemek üzere boş bir simgeye kaydırıp bırakın.</string>
+    <string name="fingerprint_ql_setting_edit_title">Hızlı başlatma menüsünü düzenle</string>
+</resources>

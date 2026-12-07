@@ -4,11 +4,13 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# WitAqua
-WITAQUA_MAINTAINER := Misaka (@misakazip)
-PROCESSOR_INFO := MediaTek Dimensity 9400+
-CAMERA_REAR_INFO := 50,50,12
-CAMERA_FRONT_INFO := 32
+# Lunaris AOSP flags (MUST be set BEFORE inheriting common_full_phone.mk)
+WITH_GMS := true
+TARGET_CUSTOM_UDFPS := true
+SURFACE_FLINGER_BOOST := true
+USE_REALITY_ENGINE := false
+TARGET_SUPPORTED_REFRESH_RATES := 60,90,120,144
+TARGET_BOOT_ANIMATION_RES := 1080
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
@@ -17,7 +19,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from klimt device
 $(call inherit-product, device/xiaomi/klimt/device.mk)
 
-# Inherit some common Lineage stuff.
+# Inherit some common Lineage / Lunaris stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 PRODUCT_DEVICE := klimt
@@ -28,7 +30,10 @@ PRODUCT_MANUFACTURER := Xiaomi
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
+# Lunaris maintainer prop
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.lunaris.maintainer=crossxxkernel
+
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="klimt_global-user 15 AP3A.240905.015.A2 OS3.0.335.0.XOSMIXM release-keys" \
-    BuildFingerprint=Xiaomi/klimt_global/klimt:15/AP3A.240905.015.A2/OS3.0.335.0.XOSMI:user/release-keys \
     DeviceProduct=klimt_global

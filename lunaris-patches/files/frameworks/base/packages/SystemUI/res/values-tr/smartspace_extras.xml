@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="smartspace_extras_weather_forecast">Hava tahmini</string>
+    <string name="smartspace_extras_bluetooth_device">Bluetooth cihazı</string>
+    <string name="smartspace_extras_bluetooth_connected">Bağlandı</string>
+    <string name="smartspace_extras_bluetooth_battery">%%%1$d</string>
+    <string name="smartspace_extras_bluetooth_left_battery">Sol %%%1$d</string>
+    <string name="smartspace_extras_bluetooth_right_battery">Sağ %%%1$d</string>
+    <string name="smartspace_extras_bluetooth_case_battery">Kutu %%%1$d</string>
+    <string name="smartspace_extras_bluetooth_charging">%1$s (şarj oluyor)</string>
+    <string name="smartspace_extras_morning">Günaydın</string>
+    <string name="smartspace_extras_afternoon">İyi günler</string>
+    <string name="smartspace_extras_evening">İyi akşamlar</string>
+    <string name="smartspace_extras_night">İyi geceler</string>
+    <string name="smartspace_extras_torch_on">El feneri açık</string>
+    <string name="smartspace_extras_torch_off_action">Kapatmak için dokunun</string>
+    <string name="smartspace_extras_next_alarm">Yaklaşan alarm</string>
+    <string name="smartspace_extras_charging">Şarj oluyor</string>
+    <string name="smartspace_extras_low_battery">Düşük pil</string>
+    <string name="smartspace_extras_event_now">Şimdi gerçekleşiyor</string>
+    <string name="smartspace_extras_event_untitled">Takvim etkinliği</string>
+
+    <string-array name="smartspace_extras_messages_morning">
+        <item>Yeni bir gün, yeni fırsatlar.</item>
+        <item>Erken ışık, büyük potansiyel.</item>
+        <item>Uyan ve güne odaklan.</item>
+        <item>Harika bir güne başla.</item>
+        <item>Yeni gün, taze başlangıç.</item>
+        <item>Enerjik bir gün seni bekliyor.</item>
+    </string-array>
+    <string-array name="smartspace_extras_messages_afternoon">
+        <item>Her dakikanın bir değeri var.</item>
+        <item>Keyif aldığın bir gün inşa et.</item>
+        <item>Büyük düşün, akıllıca ilerle.</item>
+        <item>Hedefe odaklan, gürültüye değil.</item>
+        <item>Temponu koru, stres yapma.</item>
+        <item>Günün geri kalanı da güzel geçsin.</item>
+    </string-array>
+    <string-array name="smartspace_extras_messages_evening">
+        <item>Sadece sonucun değil, yolun da tadını çıkar.</item>
+        <item>Meraklı kal, keyfini çıkar.</item>
+        <item>Küçük anlar büyük fark yaratır.</item>
+        <item>Dinlenme ve enerji toplama zamanı.</item>
+        <item>Sakinlikte zihin berraklaşır.</item>
+        <item>Günün yorgunluğunu geride bırak.</item>
+    </string-array>
+    <string-array name="smartspace_extras_messages_night">
+        <item>İlerleme, kusursuzluktan değerlidir.</item>
+        <item>Sessizliğin huzurunu bul.</item>
+        <item>Güzel hayaller kur.</item>
+        <item>Yarına umutla bak.</item>
+        <item>Huzurlu ve sakin bir gece.</item>
+        <item>İyi dinlenmeler.</item>
+    </string-array>
+</resources>

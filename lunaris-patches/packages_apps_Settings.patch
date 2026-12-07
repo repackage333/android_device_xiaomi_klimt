@@ -1,0 +1,398 @@
+diff --git a/res/layout/about_phone_info.xml b/res/layout/about_phone_info.xml
+index 044290a..9fdc178 100644
+--- a/res/layout/about_phone_info.xml
++++ b/res/layout/about_phone_info.xml
+@@ -32,14 +32,12 @@
+         app:strokeColor="?android:attr/textColorPrimary"
+         app:strokeWidth="3dp">
+ 
+-    <org.lunaris.settings.utils.WallpaperView
++    <ImageView
+         android:layout_width="match_parent"
+         android:layout_height="match_parent"
+         android:scaleType="centerCrop"
+-        android:gravity="center"
+-        android:elevation="0dp"
+-        android:contentDescription="@null"
+-        android:orientation="vertical" />
++        android:src="@drawable/lunaris_about_device_card"
++        android:contentDescription="@string/lunaris_device_message" />
+ 
+     </com.google.android.material.card.MaterialCardView>
+ 
+diff --git a/res/values-tr/cm_strings.xml b/res/values-tr/cm_strings.xml
+index 49861b8..cb1d26b 100644
+--- a/res/values-tr/cm_strings.xml
++++ b/res/values-tr/cm_strings.xml
+@@ -103,4 +103,8 @@
+     <string name="battery_design_capacity_summary">%1$d mAh</string>
+     <string name="battery_maximum_capacity">Maksimum kapasite</string>
+     <string name="battery_maximum_capacity_summary">%1$d mAh (%2$d%%)</string>
++    <string name="tethering_allow_vpn_upstreams_title">Bağlı cihazlar için VPN kullan</string>
++    <string name="tethering_allow_vpn_upstreams_summary">Bu cihaz VPN kullanırken erişim noktasına bağlı tüm cihazlar aynı VPN\'i kullanır</string>
++    <string name="gms_enabled_title">Google hizmetleri</string>
++    <string name="wellbeing_title">Dijital Denge</string>
+ </resources>
+diff --git a/res/values-tr/strings.xml b/res/values-tr/strings.xml
+index 25a1b38..e7c7f6b 100644
+--- a/res/values-tr/strings.xml
++++ b/res/values-tr/strings.xml
+@@ -5998,4 +5998,11 @@
+     <string name="safety_center_account_security_search_terms" msgid="3950829613581775913"></string>
+     <string name="safety_center_device_finder_search_terms" msgid="452013643838126923"></string>
+     <string name="safety_center_system_component_update_search_terms" msgid="3110390275537109543"></string>
++    <string name="dark_ui_auto_mode_ambient">"Ortam ışığına göre"</string>
++    <string name="dark_ui_summary_auto_mode_ambient">"Ekran açıkken çevre ışığına göre ayarlanır"</string>
++    <string name="testing_sim_toolkit">"SIM araç takımı"</string>
++    <string name="ringtone1_title">"Telefon zil sesi - SIM 1"</string>
++    <string name="ringtone2_title">"Telefon zil sesi - SIM 2"</string>
++    <string name="platform_compat_target_sdk_title">"targetSdkVersion &gt;= <xliff:g id="NUMBER" example="29">%d</xliff:g> için etkin"</string>
++    <string name="security_settings_face_enroll_finish_description_with_bp">"Artık telefonunuzun kilidini açmak veya uygulamalarda oturum açarken ya da satın alma onaylarken kimliğinizi doğrulamak için yüzünüzü kullanabilirsiniz"</string>
+ </resources>
+diff --git a/src/com/android/settings/deviceinfo/StorageCategoryFragment.java b/src/com/android/settings/deviceinfo/StorageCategoryFragment.java
+index 1280057..12d2924 100644
+--- a/src/com/android/settings/deviceinfo/StorageCategoryFragment.java
++++ b/src/com/android/settings/deviceinfo/StorageCategoryFragment.java
+@@ -44,6 +44,7 @@ import com.android.settings.deviceinfo.storage.StorageAsyncLoader;
+ import com.android.settings.deviceinfo.storage.StorageCacheHelper;
+ import com.android.settings.deviceinfo.storage.StorageEntry;
+ import com.android.settings.deviceinfo.storage.StorageItemPreferenceController;
++import com.android.settings.deviceinfo.storage.StorageUtils;
+ import com.android.settings.deviceinfo.storage.UserIconLoader;
+ import com.android.settings.deviceinfo.storage.VolumeSizesLoader;
+ import com.android.settingslib.applications.StorageStatsSource;
+@@ -212,7 +213,9 @@ public class StorageCategoryFragment extends DashboardFragment
+ 
+         setLoading(false /* loading */, false /* animate */);
+ 
+-        final long privateUsedBytes = mStorageInfo.totalBytes - mStorageInfo.freeBytes;
++        final long privateUsedBytes = mSelectedStorageEntry.isDefaultInternalStorage()
++                ? StorageUtils.computeUsedBytes(mStorageInfo.totalBytes, mStorageInfo.freeBytes)
++                : Math.max(0L, mStorageInfo.totalBytes - mStorageInfo.freeBytes);
+         mPreferenceController.setVolume(mSelectedStorageEntry.getVolumeInfo());
+         mPreferenceController.setUsedSize(privateUsedBytes);
+         mPreferenceController.setTotalSize(mStorageInfo.totalBytes);
+diff --git a/src/com/android/settings/deviceinfo/StorageDashboardFragment.java b/src/com/android/settings/deviceinfo/StorageDashboardFragment.java
+index 0da3667..d9affdb 100644
+--- a/src/com/android/settings/deviceinfo/StorageDashboardFragment.java
++++ b/src/com/android/settings/deviceinfo/StorageDashboardFragment.java
+@@ -386,7 +386,9 @@ public class StorageDashboardFragment extends DashboardFragment
+ 
+         setLoading(false /* loading */, false /* animate */);
+ 
+-        final long privateUsedBytes = mStorageInfo.totalBytes - mStorageInfo.freeBytes;
++        final long privateUsedBytes = mSelectedStorageEntry.isDefaultInternalStorage()
++                ? StorageUtils.computeUsedBytes(mStorageInfo.totalBytes, mStorageInfo.freeBytes)
++                : Math.max(0L, mStorageInfo.totalBytes - mStorageInfo.freeBytes);
+         mPreferenceController.setVolume(mSelectedStorageEntry.getVolumeInfo());
+         mPreferenceController.setUsedSize(privateUsedBytes);
+         mPreferenceController.setTotalSize(mStorageInfo.totalBytes);
+diff --git a/src/com/android/settings/deviceinfo/TopLevelStoragePreferenceController.java b/src/com/android/settings/deviceinfo/TopLevelStoragePreferenceController.java
+index 05e4f25..85a4c3a 100644
+--- a/src/com/android/settings/deviceinfo/TopLevelStoragePreferenceController.java
++++ b/src/com/android/settings/deviceinfo/TopLevelStoragePreferenceController.java
+@@ -76,7 +76,8 @@ public class TopLevelStoragePreferenceController extends BasePreferenceControlle
+             final PrivateStorageInfo info = PrivateStorageInfo.getPrivateStorageInfo(
+                     getStorageManagerVolumeProvider());
+ 
+-            long usedBytes = info.totalBytes - info.freeBytes;
++            long usedBytes = com.android.settings.deviceinfo.storage.StorageUtils.computeUsedBytes(
++                    info.totalBytes, info.freeBytes);
+             storageCacheHelper.cacheUsedSize(usedBytes);
+             ThreadUtils.postOnMainThread(() -> {
+                 preference.setSummary(
+diff --git a/src/com/android/settings/deviceinfo/storage/StorageAsyncLoader.java b/src/com/android/settings/deviceinfo/storage/StorageAsyncLoader.java
+index 8a6cef4..17f55c2 100644
+--- a/src/com/android/settings/deviceinfo/storage/StorageAsyncLoader.java
++++ b/src/com/android/settings/deviceinfo/storage/StorageAsyncLoader.java
+@@ -157,8 +157,8 @@ public class StorageAsyncLoader
+ 
+     private long getSystemSize() {
+         try {
+-            return mStatsManager.getTotalBytes(StorageManager.UUID_DEFAULT)
+-                    - Environment.getDataDirectory().getTotalSpace();
++            return StorageUtils.computeSystemSize(
++                    mStatsManager.getTotalBytes(StorageManager.UUID_DEFAULT));
+         } catch (IOException e) {
+             Log.e(TAG, "Exception in calculating System category size", e);
+             return 0;
+diff --git a/src/com/android/settings/deviceinfo/storage/StoragePreferenceScreen.kt b/src/com/android/settings/deviceinfo/storage/StoragePreferenceScreen.kt
+index 611fd36..a22417a 100644
+--- a/src/com/android/settings/deviceinfo/storage/StoragePreferenceScreen.kt
++++ b/src/com/android/settings/deviceinfo/storage/StoragePreferenceScreen.kt
+@@ -267,7 +267,10 @@ open class StoragePreferenceScreen(private val context: Context) :
+         if (privateStorageInfo != null) {
+             with(cache) {
+                 totalSize = privateStorageInfo.totalBytes
+-                totalUsedSize = privateStorageInfo.totalBytes - privateStorageInfo.freeBytes
++                totalUsedSize = StorageUtils.computeUsedBytes(
++                    privateStorageInfo.totalBytes,
++                    privateStorageInfo.freeBytes,
++                )
+             }
+             cacheHelper.cacheTotalSizeAndTotalUsedSize(cache.totalSize, cache.totalUsedSize)
+         }
+diff --git a/src/com/android/settings/deviceinfo/storage/StorageUsageProgressBarPreferenceController.java b/src/com/android/settings/deviceinfo/storage/StorageUsageProgressBarPreferenceController.java
+index be2a64a..42c06e0 100644
+--- a/src/com/android/settings/deviceinfo/storage/StorageUsageProgressBarPreferenceController.java
++++ b/src/com/android/settings/deviceinfo/storage/StorageUsageProgressBarPreferenceController.java
+@@ -92,8 +92,11 @@ public class StorageUsageProgressBarPreferenceController extends BasePreferenceC
+                 if (mStorageEntry.isPrivate()) {
+                     // StorageStatsManager can only query private storages.
+                     mTotalBytes = mStorageStatsManager.getTotalBytes(mStorageEntry.getFsUuid());
+-                    mUsedBytes = mTotalBytes
+-                            - mStorageStatsManager.getFreeBytes(mStorageEntry.getFsUuid());
++                    final long freeBytes =
++                            mStorageStatsManager.getFreeBytes(mStorageEntry.getFsUuid());
++                    mUsedBytes = mStorageEntry.isDefaultInternalStorage()
++                            ? StorageUtils.computeUsedBytes(mTotalBytes, freeBytes)
++                            : Math.max(0L, mTotalBytes - freeBytes);
+                 } else {
+                     final File rootFile = mStorageEntry.getPath();
+                     if (rootFile == null) {
+diff --git a/src/com/android/settings/deviceinfo/storage/StorageUtils.java b/src/com/android/settings/deviceinfo/storage/StorageUtils.java
+index 5bf66a6..3f348a3 100644
+--- a/src/com/android/settings/deviceinfo/storage/StorageUtils.java
++++ b/src/com/android/settings/deviceinfo/storage/StorageUtils.java
+@@ -24,6 +24,7 @@ import android.content.pm.ResolveInfo;
+ import android.graphics.drawable.Drawable;
+ import android.os.AsyncTask;
+ import android.os.Bundle;
++import android.os.Environment;
+ import android.os.storage.DiskInfo;
+ import android.os.storage.StorageManager;
+ import android.os.storage.VolumeInfo;
+@@ -46,6 +47,7 @@ import com.android.settings.core.SubSettingLauncher;
+ import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
+ import com.android.settings.deviceinfo.PrivateVolumeForget;
+ 
++import java.io.File;
+ import java.util.ArrayList;
+ import java.util.List;
+ import java.util.stream.Collectors;
+@@ -285,4 +287,40 @@ public class StorageUtils {
+ 
+         return Utils.getBadgedIcon(context, resolveInfo.activityInfo.applicationInfo);
+     }
++
++    /**
++     * Returns the System category size in bytes. On binary-sized flash (e.g. 512 GiB = 549.76 GB)
++     * where rounded SI totalBytes (512 GB) is smaller than /data, falls back to the total size of
++     * mounted OS partitions instead of returning a negative value.
++     */
++    public static long computeSystemSize(long totalBytes) {
++        final long dataTotalBytes = Environment.getDataDirectory().getTotalSpace();
++        final long systemSize = totalBytes - dataTotalBytes;
++        if (systemSize > 0) {
++            return systemSize;
++        }
++        long osSize = 0L;
++        final String[] osDirs = {"/", "/system_ext", "/product", "/vendor", "/odm"};
++        for (String dir : osDirs) {
++            final File f = new File(dir);
++            if (f.exists()) {
++                osSize += f.getTotalSpace();
++            }
++        }
++        return Math.max(osSize, 0L);
++    }
++
++    /**
++     * Returns the used bytes for internal private storage without going negative when rounded SI
++     * totalBytes is smaller than /data on binary-sized flash.
++     */
++    public static long computeUsedBytes(long totalBytes, long freeBytes) {
++        final long dataTotalBytes = Environment.getDataDirectory().getTotalSpace();
++        if (totalBytes > dataTotalBytes) {
++            return Math.max(0L, totalBytes - freeBytes);
++        }
++        final long dataUsed = Math.max(0L, dataTotalBytes - freeBytes);
++        final long osSize = computeSystemSize(totalBytes);
++        return Math.min(totalBytes, dataUsed + osSize);
++    }
+ }
+diff --git a/src/com/android/settings/homepage/ComposeHomepageController.kt b/src/com/android/settings/homepage/ComposeHomepageController.kt
+index db80617..aedd3b6 100644
+--- a/src/com/android/settings/homepage/ComposeHomepageController.kt
++++ b/src/com/android/settings/homepage/ComposeHomepageController.kt
+@@ -231,10 +231,11 @@ class ComposeHomepageController(private val activity: SettingsHomepageActivity)
+     }
+ 
+     private fun getUserName(): String {
++        val fallback = activity.getString(R.string.homepage_default_user)
+         return try {
+-            activity.getSystemService(UserManager::class.java)?.userName ?: "User"
++            activity.getSystemService(UserManager::class.java)?.userName ?: fallback
+         } catch (e: Exception) {
+-            "User"
++            fallback
+         }
+     }
+ 
+diff --git a/src/com/android/settings/homepage/HomepageItems.kt b/src/com/android/settings/homepage/HomepageItems.kt
+index 6ded11b..b4a3bb4 100644
+--- a/src/com/android/settings/homepage/HomepageItems.kt
++++ b/src/com/android/settings/homepage/HomepageItems.kt
+@@ -142,7 +142,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_google",
+             title = "Google",
+-            summary = "Google services and preferences",
++            summary = stringResource(R.string.homepage_google_summary),
+             iconRes = R.drawable.ic_google,
+             monoIcon = Icons.Outlined.AccountCircle,
+             tintIcon = false,
+@@ -153,8 +153,8 @@ fun rememberHomepageCatalog(
+     builder.add(
+         HomepageItem(
+             key = "top_level_connected_devices",
+-            title = "Connectivity",
+-            summary = "Bluetooth, pairing",
++            title = stringResource(R.string.homepage_connectivity_title),
++            summary = stringResource(R.string.homepage_connectivity_summary),
+             icon = Icons.Outlined.Devices,
+             defaultSize = TileSize.SMALL,
+         )
+@@ -162,8 +162,8 @@ fun rememberHomepageCatalog(
+     builder.add(
+         HomepageItem(
+             key = "top_level_network",
+-            title = "Network",
+-            summary = "Network & connectivity",
++            title = stringResource(R.string.homepage_network_title),
++            summary = stringResource(R.string.homepage_network_summary),
+             icon = Icons.Outlined.Wifi,
+             defaultSize = TileSize.SMALL,
+         )
+@@ -171,7 +171,7 @@ fun rememberHomepageCatalog(
+     builder.add(
+         HomepageItem(
+             key = KEY_WIFI_TOGGLE,
+-            title = "Wi-Fi",
++            title = stringResource(R.string.homepage_wifi_title),
+             summary = wifiSummary,
+             icon = Icons.Outlined.Wifi,
+             kind = ItemKind.TOGGLE,
+@@ -181,7 +181,7 @@ fun rememberHomepageCatalog(
+     builder.add(
+         HomepageItem(
+             key = KEY_AIRPLANE_TOGGLE,
+-            title = "Airplane mode",
++            title = stringResource(R.string.airplane_mode),
+             summary = airplaneSummary,
+             icon = Icons.Outlined.AirplanemodeActive,
+             kind = ItemKind.TOGGLE,
+@@ -202,7 +202,7 @@ fun rememberHomepageCatalog(
+     builder.add(
+         HomepageItem(
+             key = "top_level_wallpaper",
+-            title = "Wallpaper & styles",
++            title = stringResource(R.string.homepage_wallpaper_title),
+             summary = stringResource(R.string.wallpaper_dashboard_summary),
+             icon = Icons.Outlined.Wallpaper,
+         )
+@@ -246,7 +246,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_priority_modes",
+             title = stringResource(R.string.zen_modes_list_title),
+-            summary = "Do Not Disturb, custom modes",
++            summary = stringResource(R.string.homepage_modes_summary),
+             icon = Icons.Outlined.DoNotDisturb,
+         )
+     )
+@@ -264,7 +264,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_battery",
+             title = stringResource(R.string.power_usage_summary_title),
+-            summary = "Battery usage, Battery Saver",
++            summary = stringResource(R.string.homepage_battery_summary),
+             icon = Icons.Outlined.BatteryStd,
+         )
+     )
+@@ -272,7 +272,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_storage",
+             title = stringResource(R.string.storage_settings),
+-            summary = "Used and free space",
++            summary = stringResource(R.string.homepage_storage_summary),
+             icon = Icons.Outlined.Storage,
+         )
+     )
+@@ -317,7 +317,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_location",
+             title = stringResource(R.string.location_settings_title),
+-            summary = "App access to location",
++            summary = stringResource(R.string.homepage_location_summary),
+             icon = Icons.Outlined.LocationOn,
+         )
+     )
+@@ -334,7 +334,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_accounts",
+             title = stringResource(R.string.account_dashboard_title_with_passkeys),
+-            summary = "Accounts, passkeys, sync",
++            summary = stringResource(R.string.homepage_accounts_summary),
+             icon = Icons.Outlined.AccountCircle,
+         )
+     )
+@@ -343,7 +343,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_wellbeing",
+             title = stringResource(R.string.wellbeing_title),
+-            summary = "Screen time, app timers",
++            summary = stringResource(R.string.homepage_wellbeing_summary),
+             icon = Icons.Outlined.SelfImprovement,
+         ),
+     )
+@@ -370,7 +370,7 @@ fun rememberHomepageCatalog(
+         HomepageItem(
+             key = "top_level_about_device",
+             title = stringResource(R.string.about_settings),
+-            summary = "Model, Android version, legal info",
++            summary = stringResource(R.string.homepage_about_summary),
+             icon = Icons.Outlined.Info,
+         )
+     )
+@@ -378,7 +378,7 @@ fun rememberHomepageCatalog(
+     builder.add(
+         HomepageItem(
+             key = SEARCH_BAR_KEY,
+-            title = "Search",
++            title = stringResource(R.string.search_settings),
+             icon = Icons.Outlined.Search,
+             kind = ItemKind.SEARCH_BAR,
+         )
+diff --git a/src/com/android/settings/homepage/SettingsHomepageCompose.kt b/src/com/android/settings/homepage/SettingsHomepageCompose.kt
+index c43d531..3d45c17 100644
+--- a/src/com/android/settings/homepage/SettingsHomepageCompose.kt
++++ b/src/com/android/settings/homepage/SettingsHomepageCompose.kt
+@@ -59,6 +59,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+ import androidx.compose.ui.platform.ComposeView
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalHapticFeedback
++import androidx.compose.ui.res.stringArrayResource
+ import androidx.compose.ui.res.stringResource
+ import androidx.compose.ui.unit.dp
+ import com.android.axion.compose.theme.AxionTheme
+@@ -230,7 +231,8 @@ fun SettingsHomepageScreen(
+ 
+     val editing = snapshot != null
+     val style = layout.tileStyle()
+-    val searchHint = remember { SEARCH_HINTS.random() }
++    val searchHints = stringArrayResource(R.array.homepage_search_hints)
++    val searchHint = remember(searchHints) { searchHints.random() }
+     val wallpaperBackdrop = rememberWallpaperBackdrop(layout.wallpaperCards.isNotEmpty())
+ 
+     val checkedOf: (HomepageItem) -> Boolean = { item ->
+@@ -623,7 +625,9 @@ private fun ChromeContent(
+         ChromeKind.HEADER -> HomepageHeader(
+             config = layout.header,
+             title = layout.header.customTitle ?: defaultTitle,
+-            greeting = userName?.takeIf { layout.header.showGreeting }?.let { "Hi, $it" },
++            greeting = userName?.takeIf { layout.header.showGreeting }?.let {
++                stringResource(R.string.homepage_greeting, it)
++            },
+             avatarBitmap = avatarBitmap,
+             onAvatarClick = { if (!editing) onAvatarClick() },
+             modifier = modifier,

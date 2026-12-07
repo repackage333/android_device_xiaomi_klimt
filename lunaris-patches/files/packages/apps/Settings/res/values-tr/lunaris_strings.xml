@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Low Battery Dialogs -->
+    <string name="low_battery_dialogs_title">Düşük pil uyarıları</string>
+    <string name="low_battery_dialogs_summary">Düşük pil uyarısı ve kapanma pencerelerini göster</string>
+    <string name="battery_saver_refresh_rate_title">Yenileme hızını düşür</string>
+    <string name="battery_saver_refresh_rate_summary">Pil Tasarrufu açıkken güç tasarrufu için 60 Hz ekran yenileme hızını kullan</string>
+    <string name="battery_saver_refresh_rate_disabled_summary">Yüksek yenileme hızı zorlaması açık</string>
+
+    <!-- HBM -->
+    <string name="auto_hbm_enabled_title">Otomatik Yüksek Parlaklık Modu</string>
+    <string name="auto_hbm_enabled_summary">Güçlü güneş ışığında yüksek parlaklık modunu otomatik etkinleştir. Pil kullanımını artırır.</string>
+    <string name="auto_hbm_lux_on_title">HBM Etkinleştirme Eşiği</string>
+    <string name="auto_hbm_lux_on_summary">Yüksek parlaklık modunun açılacağı ortam ışığı düzeyi</string>
+    <string name="auto_hbm_lux_off_title">HBM Devre Dışı Bırakma Eşiği</string>
+    <string name="auto_hbm_lux_off_summary">Yüksek parlaklık modunun kapanacağı ortam ışığı düzeyi</string>
+
+    <string name="show_back_gesture_background_title">Geri hareketi arka planını göster</string>
+    <string name="show_back_gesture_background_summary">Geri hareketi yaparken bir arka plan göster</string>
+
+    <!-- Battery Saver -->
+    <string name="adaptive_battery_switch_title">Uyarlanabilir Pil\'i kullan</string>
+    <string name="basic_battery_saver_title">Standart Pil Tasarrufu</string>
+    <string name="basic_battery_saver_summary">Görsel efektleri ve arka plan etkinliklerini sınırlar. Henüz açık değilse Koyu temayı açar.</string>
+    <string name="battery_saver_reminder_category">Hatırlatıcılar</string>
+    <string name="battery_saver_reminder_switch_title">Pil Tasarrufu hatırlatıcıları</string>
+    <string name="battery_saver_reminder_switch_summary">Pil azaldığında hatırlatma al</string>
+    <string name="battery_saver_schedule_category">Zamanlama</string>
+    <string name="battery_saver_schedule_switch_title">Pil düzeyine göre aç</string>
+    <string name="battery_saver_schedule_switch_summary">Pil belirlediğiniz düzeye düştüğünde Pil Tasarrufu açılır</string>
+    <string name="battery_schedule_title">Zamanlama ve hatırlatıcılar</string>
+    <string name="battery_schedule_summary">Pil Tasarrufu\'nun ne zaman açılacağını yönetin</string>
+    <string name="extreme_battery_saver_title">Üst Düzey Pil Tasarrufu</string>
+    <string name="extreme_battery_saver_summary">Yukarıdaki tüm değişiklikleri içerir. Ayrıca temel olmayan uygulamaları ve bildirimlerini duraklatır.</string>
+    <string name="smart_battery_a11y_expand_label">Genişlet, Uyarlanabilir Pil</string>
+    <string name="smart_battery_a11y_collapse_label">Daralt, Uyarlanabilir Pil</string>
+    <string name="smart_battery_title">Uyarlanabilir Pil</string>
+    <string name="unified_battery_saver_page_intro">Şarjlar arasında pilinizin daha uzun süre dayanması için güç tasarrufu yapın</string>
+
+    <!-- Ambient wake toggles -->
+    <string name="doze_gesture_ambient_title">Ortam Ekranını Göster</string>
+    <string name="doze_gesture_ambient_summary">Ekranı tamamen uyandırmak yerine Ortam Ekranını göster</string>
+    <string name="gesture_wake_ambient">Ortam Ekranını Göster</string>
+    <string name="gesture_wake">Tamamen uyandır</string>
+
+    <!-- Lock screen display timeout -->
+    <string name="lockscreen_display_timeout_title">Kilit ekranı zaman aşımı</string>
+    <string name="lockscreen_display_timeout_10s">10 saniye (varsayılan)</string>
+    <string name="lockscreen_display_timeout_15s">15 saniye</string>
+    <string name="lockscreen_display_timeout_30s">30 saniye</string>
+    <string name="lockscreen_display_timeout_1m">1 dakika</string>
+    <string name="lockscreen_display_timeout_2m">2 dakika</string>
+    <string name="lockscreen_display_timeout_5m">5 dakika</string>
+    <string name="lockscreen_display_timeout_10m">10 dakika</string>
+    <string name="lockscreen_display_timeout_30m">30 dakika</string>
+
+    <!-- Wake gestures haptics -->
+    <string name="doze_gesture_vibrate_title">Dokunsal geri bildirim</string>
+    <string name="doze_gesture_vibrate_summary">Bu hareket tetiklendiğinde titreşim ver</string>
+
+    <!-- Reality Display Engine -->
+    <string name="display_engine_category">Ekran motoru</string>
+    <string name="display_engine_mode_title">Reality ekran motoru</string>
+    <string name="x_reality_engine_mode_title">X-Reality motoru</string>
+    <string name="vivid_engine_mode_title">Canlı ekran</string>
+    <string name="triluminos_engine_mode_title">Triluminos ekran</string>
+    <string name="natural_engine_mode_title">Doğal ekran</string>
+    <string name="cinema_engine_mode_title">Sinema ekranı</string>
+    <string name="reading_engine_mode_title">Konfor ekranı (Okuma modu)</string>
+    <string name="display_engine_default">Varsayılan</string>
+    <string name="display_engine_mode_footer_text">Sony\'nin Bravia/X-Reality motorundan esinlenen Ekran Motoru; daha yüksek parlaklık ve renk doygunluğu için Canlı modu, gelişmiş detay ve renk doğruluğu için X-Reality modunu ve Triluminos modunu sunar.</string>
+
+    <!-- Long press navbar to search -->
+    <string name="navbar_long_press_gesture_title">Aramak için basılı tut</string>
+    <string name="navbar_long_press_gesture_summary">Ekrandaki içerikle arama yapmak için Ana ekran tuşuna veya gezinme çubuğuna basılı tutun</string>
+
+    <!-- Circle to search -->
+    <string name="search_all_entrypoints_enabled_title">Daire İçine Alarak Ara</string>
+    <string name="search_all_entrypoints_enabled_summary">Gezinme çubuğuna basılı tutulduğunda Google Lens yerine Daire İçine Alarak Ara\'yı kullan</string>
+
+    <!-- Wifi Display settings -->
+    <string name="mirroring_confirmation_disable_menu_item">Yansıtma onayını devre dışı bırak</string>
+
+    <!-- Per-app volume -->
+    <string name="app_volume">Uygulama sesi</string>
+    <string name="app_volume_title">Uygulama bazlı ses kontrolü</string>
+    <string name="app_volume_summary">Ses iletişim kutusunda uygulama bazlı ses düğmesini göster</string>
+
+    <!-- Volume steps -->
+    <string name="volume_steps_title">Ses kademeleri</string>
+    <string name="volume_steps_summary">Her ses akışının hassasiyetini kontrol edin</string>
+    <string name="max_music_volume_title">Medya</string>
+    <string name="max_call_volume_title">Aramalar</string>
+    <string name="max_alarm_volume_title">Alarmlar</string>
+    <string name="steps_unit">kademe</string>
+
+    <!-- Doze on double tap -->
+    <string name="double_tap_title">Çift dokunma</string>
+    <string name="doze_double_tap_title">Telefonu kontrol etmek için çift dokun</string>
+    <string name="doze_double_tap_summary">Çift dokunarak bildirimleri göster</string>
+
+    <!-- Multi Audio Focus -->
+    <string name="multi_audio_focus_title">Çoklu ses odağı</string>
+    <string name="multi_audio_focus_summary">Birden fazla uygulamanın aynı anda ses çalmasına izin ver</string>
+
+    <!-- Override Mock Location restriction -->
+    <string name="override_mock_location_title">Sahte konum kısıtlamasını aş</string>
+    <string name="override_mock_location_summary">Etkinleştirildiğinde uygulamalar sahte konumları algılayamaz</string>
+
+    <!-- WiFi Hotspot -->
+    <string name="wifi_hotspot_hidden_ssid_title">Gizli ağ</string>
+    <string name="wifi_hotspot_hidden_ssid_summary">Mobil erişim noktanızın adı kullanılabilir Wi-Fi ağları listesinde görünmez.</string>
+    <string name="wifi_hotspot_client_manager_title">Bağlı cihazlar</string>
+    <string name="wifi_hotspot_client_manager_summary">Erişim noktasına bağlı cihazları listele ve yönet</string>
+    <string name="wifi_hotspot_client_manager_list_only_summary">Erişim noktasına bağlı cihazları listele</string>
+    <string name="wifi_hotspot_client_limit_title">Bağlı cihaz sınırı</string>
+    <string name="wifi_hotspot_blocked_clients_list_title">Engellenen Cihazlar</string>
+    <string name="wifi_hotspot_connected_clients_list_title">Bağlı Cihazlar</string>
+    <string name="wifi_hotspot_block_client_dialog_title">Cihazı engelle</string>
+    <string name="wifi_hotspot_block_client_dialog_text">Bu işlem \"<xliff:g id="device_name">%1$s</xliff:g>\" cihazının bağlantısını kesecek ve engellenenler listesine ekleyecek</string>
+    <string name="wifi_hotspot_unblock_client_dialog_title">Cihazın engelini kaldır</string>
+    <string name="wifi_hotspot_unblock_client_dialog_text">\"<xliff:g id="device_name">%1$s</xliff:g>\" cihazı bu erişim noktasına bağlanabilecek</string>
+    <string name="wifi_hotspot_client_manager_footer_text">Şu anda bağlı cihaz yok. Bağlı ve engellenen cihazlar burada listelenecektir.</string>
+    <plurals name="wifi_hotspot_client_limit_summary">
+        <item quantity="other">Bu erişim noktasına en fazla <xliff:g id="device_num">%1$d</xliff:g> cihaz bağlanabilir</item>
+        <item quantity="one">Bu erişim noktasına en fazla <xliff:g id="device_num">%1$d</xliff:g> cihaz bağlanabilir</item>
+    </plurals>
+
+    <!-- Hide apps - App info screen -->
+    <string name="hide">Gizle</string>
+    <string name="hidden">Gizli</string>
+    <string name="unhide">Görünür yap</string>
+    <string name="hide_app">Uygulamayı gizle</string>
+    <string name="unhide_app">Uygulamayı görünür yap</string>
+    <string name="unhide_app_desc">Bu uygulamayı görünür yaparsanız Android ve diğer uygulamalar tarafından yeniden görülebilir olur.</string>
+    <string name="hide_app_desc">Bu uygulamayı gizlerseniz Android ve diğer uygulamalar tarafından görülemez ve beklendiği gibi çalışmayabilir. Uygulamayı gizlemek verilerini korur; yalnızca uygulamayı cihazınızda kapatıp gizler.</string>
+    <string name="filter_hidden_apps">Gizli uygulamalar</string>
+
+    <!-- Locale Picker -->
+    <string name="clear_search_query_description">Sorguyu temizle</string>
+    <string name="language_picker_page">Dil seçici sayfası</string>
+    <string name="search_region">Bölge ara</string>
+    <string name="search_region_page">Bölge arama sayfası</string>
+
+    <!-- Enforce DNS for VPN -->
+    <string name="vpn_enforce_dns_title">VPN için devre dışı bırak</string>
+    <string name="vpn_enforce_dns_summary">VPN bağlıyken özel DNS\'i devre dışı bırak\nBağlantı kesildiğinde geri yüklenir</string>
+
+    <!-- Model and Hardware -->
+    <string name="lunaris_version">Lunaris-AOSP Sürümü</string>
+    <string name="lunaris_device_title">Cihaz</string>
+    <string name="lunaris_processor_code_title">İşlemci</string>
+    <string name="lunaris_battery_type_title">Pil</string>
+    <string name="lunaris_screen_title">Ekran</string>
+    <string name="lunaris_build_type">Yapı Paket Türü</string>
+
+    <!-- Data Usage Cycle -->
+    <string name="billing_cycle_type_title">Mobil veri kullanım döngüsü türü</string>
+    <string name="billing_cycle_type_monthly">Aylık</string>
+    <string name="billing_cycle_type_weekly">Haftalık</string>
+    <string name="billing_cycle_type_daily">Günlük</string>
+    <string name="billing_cycle_less_than_one_hour_left">1 saatten az kaldı</string>
+    <string name="billing_cycle_hours_left">{count, plural,
+        =1      {# saat kaldı}
+        other   {# saat kaldı}
+        }</string>
+    <string name="cycle_type_weekly_title">Kullanım döngüsü sıfırlama günü</string>
+    <string name="cycle_type_weekly_sub">Haftanın günü:\n1 = Pazartesi</string>
+    <string name="cycle_type_daily_title">Kullanım döngüsü sıfırlama saati</string>
+    <string name="cycle_type_daily_sub">Günün saati:</string>
+
+    <!-- Smart 5G -->
+    <string name="smart_5g_title">Akıllı 5G</string>
+    <string name="smart_5g_summary">Pil tüketimini azaltmak için 5G ve 4G arasında otomatik geçiş yap</string>
+
+    <!-- Sleep Mode -->
+    <string name="sleep_mode_title">Uyku Modu</string>
+    <string name="sleep_mode_summary_on">Açık / <xliff:g name="auto_mode_summary" example="Never turn off automatically">%1$s</xliff:g></string>
+    <string name="sleep_mode_summary_off">Kapalı / <xliff:g name="auto_mode_summary" example="Never turn on automatically">%1$s</xliff:g></string>
+    <string name="sleep_mode_ringer_title">Zil modu</string>
+    <string name="sleep_mode_ringer_off_title">Değiştirme</string>
+    <string name="sleep_mode_ringer_vibrate_title">Titreşim</string>
+    <string name="sleep_mode_ringer_dnd_title">Rahatsız Etme</string>
+    <string name="sleep_mode_ringer_silent_title">Sessiz</string>
+    <string name="sleep_mode_schedule_sunset">Gün batımı</string>
+    <string name="sleep_mode_schedule_sunrise">Gün doğumu</string>
+    <string name="sleep_mode_schedule_mixed_sunset">Gün batımından özel saate kadar açılır</string>
+    <string name="sleep_mode_schedule_mixed_sunrise">Özel saatten gün doğumuna kadar açılır</string>
+    <string name="sleep_mode_toggles_title">Anahtarlar</string>
+    <string name="sleep_mode_wifi_toggle_title">Wi-Fi\'ı kapat</string>
+    <string name="sleep_mode_wifi_toggle_summary">Uyku modu açıldığında Wi-Fi\'ı devre dışı bırak</string>
+    <string name="sleep_mode_bluetooth_toggle_title">Bluetooth\'u kapat</string>
+    <string name="sleep_mode_bluetooth_toggle_summary">Uyku modu açıldığında Bluetooth\'u devre dışı bırak</string>
+    <string name="sleep_mode_cellular_toggle_title">Mobil veriyi kapat</string>
+    <string name="sleep_mode_cellular_toggle_summary">Uyku modu açıldığında mobil veriyi devre dışı bırak</string>
+    <string name="sleep_mode_location_toggle_title">Konumu kapat</string>
+    <string name="sleep_mode_location_toggle_summary">Uyku modu açıldığında konumu devre dışı bırak</string>
+    <string name="sleep_mode_sensors_toggle_title">Sensörleri kapat</string>
+    <string name="sleep_mode_sensors_toggle_summary">Uyku modu açıldığında sensörleri devre dışı bırak</string>
+    <string name="sleep_mode_display_text">Uyku modu, uyurken pil tasarrufu sağlamak ve telefonunuzu sessize almak için belirli hizmetleri devre dışı bırakmanıza olanak tanır.</string>
+    <string name="night_display_activation_on_manual">Şimdi aç</string>
+    <string name="night_display_activation_off_manual">Şimdi kapat</string>
+    <string name="night_display_activation_on_twilight">Gün doğumuna kadar aç</string>
+    <string name="night_display_activation_off_twilight">Gün batımına kadar kapat</string>
+    <string name="night_display_activation_on_custom"><xliff:g name="time" example="6 AM">%1$s</xliff:g> saatine kadar aç</string>
+    <string name="night_display_activation_off_custom"><xliff:g name="time" example="10 PM">%1$s</xliff:g> saatine kadar kapat</string>
+
+    <string name="double_tap_power_torch_action_title">El feneri</string>
+
+    <string name="gesture_navbar_auto_hide_title">Gezinme ipucunu otomatik gizle</string>
+    <string name="gesture_navbar_auto_hide_summary">Kısa süreli hareketsizlikten sonra gezinme çubuğunu otomatik gizle</string>
+
+    <!-- Per-app configs -->
+    <string name="per_app_config_empty_text">Mevcut ayarları destekleyen yüklü uygulama yok</string>
+
+    <!-- Per-app refresh rate -->
+    <string name="per_app_refresh_rate_title">Uygulama bazlı yenileme hızı</string>
+    <string name="per_app_refresh_rate_summary">Her uygulama için yenileme hızını ayrı ayrı yapılandırın</string>
+    <string name="per_app_refresh_rate_default">Sistemi izle</string>
+
+    <!-- Screen refresh rate -->
+    <string name="screen_refresh_rate_title">Ekran yenileme hızı</string>
+    <string name="min_refresh_rate_title">Minimum yenileme hızı</string>
+    <string name="max_refresh_rate_title">Maksimum yenileme hızı</string>
+
+    <!-- Extreme refresh rate -->
+    <string name="extreme_refresh_rate_title">En yüksek yenileme hızı</string>
+    <string name="extreme_refresh_rate_summary">Tüm uygulamalar için en yüksek yenileme hızını zorla</string>
+    <string name="extreme_refresh_rate_warning">Bu seçenek, kullanıcı ve uygulama tercihlerini yoksayarak sistemin en yüksek yenileme hızını kullanmasını sağlar. Belirli yenileme hızı gerektiren uygulamalar anormal çalışabilir.</string>
+
+    <!-- Confirm dialog -->
+    <string name="confirm_before_enable_title">Etkinleştirmeye devam edilsin mi?</string>
+
+    <!-- Per-app GPU composition -->
+    <string name="use_gpu_for_screen_composition_title">Ekran bileşimi için GPU kullan</string>
+    <string name="use_gpu_for_screen_composition_summary">Kullanım sırasında donanım katmanlarını devre dışı bırakacak uygulamaları seçin</string>
+
+    <!-- Expanded Dark theme exceptions -->
+    <string name="dark_theme_per_app_title">Genişletilmiş mod istisnaları</string>
+    <string name="dark_theme_per_app_summary">Genişletilmiş Koyu tema yerine kendi görünümünü koruyacak uygulamaları seçin</string>
+
+    <!-- App list fragment -->
+    <string name="app_list_search">Ara</string>
+    <string name="app_list_search_apps">Uygulama ara</string>
+    <string name="app_list_loading">Uygulamalar yükleniyor\u2026</string>
+
+    <!-- Color balance -->
+    <string name="color_mode_advanced_category">Gelişmiş kontroller</string>
+    <string name="color_mode_balance_red">Kırmızı yoğunluğu</string>
+    <string name="color_mode_balance_green">Yeşil yoğunluğu</string>
+    <string name="color_mode_balance_blue">Mavi yoğunluğu</string>
+    <string name="keywords_color_balance">renk, renk dengesi, renk düzeltme, kırmızı, yeşil, mavi, LiveDisplay</string>
+
+    <!-- Color temperature -->
+    <string name="color_temperature_title">Renk sıcaklığı</string>
+    <string name="color_temperature_start_label">Sıcak</string>
+    <string name="color_temperature_end_label">Soğuk</string>
+    <string name="keywords_color_temperature">renk, renk sıcaklığı, sıcak, soğuk, LiveDisplay</string>
+    <string name="color_hue_title">Ton</string>
+    <string name="color_contrast_title">Kontrast</string>
+    <string name="color_picture_brightness_title">Görüntü parlaklığı</string>
+
+    <!-- Color saturation -->
+    <string name="color_saturation_title">Doygunluk</string>
+    <string name="keywords_color_saturation">renk, renk sıcaklığı, sıcak, soğuk, LiveDisplay</string>
+
+    <!-- Hotspot data limit -->
+    <string name="one_time_data_limit_title">Tek seferlik veri sınırı</string>
+    <string name="one_time_data_limit_size">Boyut</string>
+    <string name="one_time_data_limit_when_exceeded">Aşıldığında</string>
+    <string name="one_time_data_limit_turn_off_notify">Kapat ve bildir</string>
+    <string name="one_time_data_limit_notify_only">Yalnızca bildir</string>
+
+    <!-- PowerInsight -->
+    <string name="power_insight_title">PowerInsight</string>
+    <string name="power_insight_summary">Gelişmiş pil analizi ve gerçek zamanlı izleme</string>
+    <string name="power_insight_tab_live">Canlı</string>
+    <string name="power_insight_tab_history">Geçmiş</string>
+    <string name="power_insight_tab_apps">Uygulamalar</string>
+    <string name="power_insight_tab_settings">Ayarlar</string>
+    <string name="power_insight_session_details">Oturum ayrıntıları</string>
+    <string name="power_insight_navigate_up">Yukarı git</string>
+    <string name="power_insight_status_service_unavailable">Hizmet kullanılamıyor</string>
+    <string name="power_insight_status_paused">İzleme duraklatıldı</string>
+    <string name="power_insight_status_charging">Şarj oluyor · izleniyor</string>
+    <string name="power_insight_status_active">İzleme etkin</string>
+    <string name="power_insight_service_unavailable_title">PowerInsight hizmeti kullanılamıyor</string>
+    <string name="power_insight_service_unavailable_body">power_insight sistem hizmeti çalışmadığı için veri okunamıyor. Hizmet başladığında otomatik yeniden bağlanacaktır.</string>
+    <string name="power_insight_mode_charging">Şarj oluyor</string>
+    <string name="power_insight_mode_discharging">Deşarj oluyor</string>
+    <string name="power_insight_samples_none">örnek yok</string>
+    <string name="power_insight_samples_count"><xliff:g id="count" example="60">%1$d</xliff:g> örnek</string>
+    <string name="power_insight_chart_empty_charging">Bu aralıkta şarj verisi yok</string>
+    <string name="power_insight_chart_empty_discharging">Bu aralıkta deşarj verisi yok</string>
+    <string name="power_insight_stat_average">Ortalama</string>
+    <string name="power_insight_stat_minimum">Minimum</string>
+    <string name="power_insight_stat_maximum">Maksimum</string>
+    <string name="power_insight_axis_oldest">en eski</string>
+    <string name="power_insight_axis_now">şimdi</string>
+    <string name="power_insight_chart_a11y_charging"><xliff:g id="samples" example="60">%1$d</xliff:g> örnek üzerinden şarj akımı grafiği. Ortalama <xliff:g id="average" example="420">%2$d</xliff:g> mA, minimum <xliff:g id="minimum" example="80">%3$d</xliff:g>, maksimum <xliff:g id="maximum" example="1200">%4$d</xliff:g>.</string>
+    <string name="power_insight_chart_a11y_discharging"><xliff:g id="samples" example="60">%1$d</xliff:g> örnek üzerinden deşarj akımı grafiği. Ortalama <xliff:g id="average" example="420">%2$d</xliff:g> mA, minimum <xliff:g id="minimum" example="80">%3$d</xliff:g>, maksimum <xliff:g id="maximum" example="1200">%4$d</xliff:g>.</string>
+    <string name="power_insight_battery_health">Pil sağlığı</string>
+    <string name="power_insight_cycles"><xliff:g id="count" example="412">%1$d</xliff:g> döngü</string>
+    <string name="power_insight_session">Oturum</string>
+    <string name="power_insight_session_value">Ayrıntılar</string>
+    <string name="power_insight_session_sub">Şarj ve deşarj</string>
+    <string name="power_insight_active_drain">Aktif tüketim</string>
+    <string name="power_insight_idle_drain">Boşta tüketim</string>
+    <string name="power_insight_screen_on_lower">ekran açık</string>
+    <string name="power_insight_screen_off_lower">ekran kapalı</string>
+    <string name="power_insight_screen_on">Ekran açık</string>
+    <string name="power_insight_screen_off">Ekran kapalı</string>
+    <string name="power_insight_deep_sleep">Derin uyku</string>
+    <string name="power_insight_held_awake">Uyanık tutulan</string>
+    <string name="power_insight_total_time">Toplam süre</string>
+    <string name="power_insight_history_empty_title">Henüz geçmiş yok</string>
+    <string name="power_insight_history_empty_body">İzleme bir tam saat çalıştıktan sonra saatlik dökümler burada görünür.</string>
+    <string name="power_insight_drain_by_hour">Saatlik tüketim</string>
+    <string name="power_insight_screen_on_duration">Ekran açık <xliff:g id="duration" example="42m 10s">%1$s</xliff:g></string>
+    <string name="power_insight_drain_percent">−<xliff:g id="percent" example="4">%1$d</xliff:g>%%</string>
+    <string name="power_insight_peak_percent">en yüksek <xliff:g id="percent" example="9">%1$d</xliff:g>%%</string>
+    <string name="power_insight_hourly_a11y"><xliff:g id="hours" example="24">%1$d</xliff:g> saatlik pil tüketimi. En yüksek tüketim <xliff:g id="hour" example="14:00">%3$s</xliff:g> saatinde yüzde <xliff:g id="percent" example="9">%2$d</xliff:g>.</string>
+    <string name="power_insight_apps_empty_title">Henüz uygulama kullanımı yok</string>
+    <string name="power_insight_apps_empty_body">Şarj sonrası cihaz pilde çalışırken uygulama bazlı veriler birikir.</string>
+    <string name="power_insight_since_last_charge">Son şarjdan beri</string>
+    <string name="power_insight_apps_summary"><xliff:g id="count" example="18">%1$d</xliff:g> uygulama · toplam <xliff:g id="total" example="840.5 mAh">%2$s</xliff:g></string>
+    <string name="power_insight_app_row_detail"><xliff:g id="share" example="12">%1$d</xliff:g>%% · ön plan <xliff:g id="foreground" example="12m 04s">%2$s</xliff:g> · arka plan <xliff:g id="background" example="3h 20m">%3$s</xliff:g></string>
+    <string name="power_insight_unknown_app">Bilinmeyen</string>
+    <string name="power_insight_session_window"><xliff:g id="start" example="9:14 AM, 3 Sep">%1$s</xliff:g>  →  <xliff:g id="end" example="10:02 AM, 3 Sep">%2$s</xliff:g></string>
+    <string name="power_insight_ongoing">devam ediyor</string>
+    <string name="power_insight_charged">Şarj edildi</string>
+    <string name="power_insight_used">Kullanıldı</string>
+    <string name="power_insight_charging_rate">Şarj hızı</string>
+    <string name="power_insight_discharge_rate">Deşarj hızı</string>
+    <string name="power_insight_approx">≈ <xliff:g id="value" example="480 mA">%1$s</xliff:g></string>
+    <string name="power_insight_mah_percent"><xliff:g id="mah" example="120 mAh">%1$s</xliff:g> · <xliff:g id="percent" example="2.4%">%2$s</xliff:g></string>
+    <string name="power_insight_split_estimate_note">Ekran kapalı tüketim, derin uyku ve uyanık süre arasında 1:5 ağırlıkla tahmini olarak paylaştırılır.</string>
+    <string name="power_insight_design_capacity">Tasarım kapasitesi</string>
+    <string name="power_insight_full_charge_capacity">Tam şarj kapasitesi</string>
+    <string name="power_insight_reported_status">Bildirilen durum</string>
+    <string name="power_insight_unknown">Bilinmiyor</string>
+    <string name="power_insight_capacity_health">Kapasite sağlığı</string>
+    <string name="power_insight_cycle_count">Döngü sayısı</string>
+    <string name="power_insight_cycle_health">Döngü sağlığı</string>
+    <string name="power_insight_health_weighting_note">%%70 kapasite + %%30 döngü olarak ağırlıklandırılır.</string>
+    <string name="power_insight_overall">Genel</string>
+    <string name="power_insight_health_a11y">Genel pil sağlığı yüzde <xliff:g id="percent" example="87">%1$d</xliff:g></string>
+    <string name="power_insight_group_general">Genel</string>
+    <string name="power_insight_group_auto_reset">Otomatik sıfırlama</string>
+    <string name="power_insight_group_alarms">Alarmlar</string>
+    <string name="power_insight_notif_interval">Güncelleme aralığı</string>
+    <string name="power_insight_notif_interval_summary">Her <xliff:g id="seconds" example="10">%1$d</xliff:g> saniyede bir</string>
+    <string name="power_insight_notif_toggle">Bildirimi göster</string>
+    <string name="power_insight_notif_toggle_summary">Anlık akımı ve pil düzeyini durum çubuğunda göster</string>
+    <string name="power_insight_interval_5s">5 saniye</string>
+    <string name="power_insight_interval_10s">10 saniye</string>
+    <string name="power_insight_interval_15s">15 saniye</string>
+    <string name="power_insight_interval_30s">30 saniye</string>
+    <string name="power_insight_interval_60s">60 saniye</string>
+    <string name="power_insight_auto_reset_level_title">Pil düzeyinde sıfırla</string>
+    <string name="power_insight_auto_reset_level_summary">Şarj aşağıdaki düzeye ulaştığında istatistikleri temizle</string>
+    <string name="power_insight_auto_reset_level_percent">Sıfırlama düzeyi</string>
+    <string name="power_insight_reset_plugged">Şarja takıldığında sıfırla</string>
+    <string name="power_insight_reset_plugged_summary">Her şarj cihazı bağlandığında yeni oturum başlat</string>
+    <string name="power_insight_reset_reboot">Yeniden başlatmada sıfırla</string>
+    <string name="power_insight_reset_reboot_summary">Cihaz yeniden başlatıldığında istatistikleri temizle</string>
+    <string name="power_insight_battery_alarm_title">Pil düzeyi alarmı</string>
+    <string name="power_insight_battery_alarm_summary">Pil aşağıdaki düzeyleri geçtiğinde uyar</string>
+    <string name="power_insight_alarm_frequency">Tekrarlama</string>
+    <string name="power_insight_alarm_sound">Alarm sesi</string>
+    <string name="power_insight_alarm_vibrate">Titreşim</string>
+    <string name="power_insight_alarm_vibrate_summary">Alarm sesiyle birlikte titreşim de ver</string>
+    <string name="power_insight_full_charge_alarm">Tam şarj alarmı</string>
+    <string name="power_insight_full_charge_alarm_summary">Pil %%100\'e ulaştığında uyar</string>
+    <string name="power_insight_manual_reset">İstatistikleri sıfırla</string>
+    <string name="power_insight_manual_reset_summary">Tüm kullanım, uygulama ve geçmiş verilerini temizle</string>
+    <string name="power_insight_alarm_freq_once">Yalnızca bir kez</string>
+    <string name="power_insight_alarm_freq_1">Her %%1 değişimde</string>
+    <string name="power_insight_alarm_freq_5">Her %%5 değişimde</string>
+    <string name="power_insight_alarm_freq_10">Her %%10 değişimde</string>
+    <string name="power_insight_alarm_freq_5min">Her 5 dakikada bir</string>
+    <string name="power_insight_threshold_low">Düşük <xliff:g id="percent" example="20">%1$d</xliff:g>%%</string>
+    <string name="power_insight_threshold_high">Yüksek <xliff:g id="percent" example="80">%1$d</xliff:g>%%</string>
+    <string name="power_insight_reset_confirm_title">İstatistikler sıfırlansın mı?</string>
+    <string name="power_insight_reset_confirm_body">Bu işlem izlenen tüm pil kullanımını, uygulama dökümlerini ve geçmişi temizler. Geri alınamaz.</string>
+    <string name="power_insight_reset">Sıfırla</string>
+    <string name="power_insight_cancel">İptal</string>
+    <string name="power_insight_confirm">Onayla</string>
+    <string name="power_insight_close">Kapat</string>
+    <string name="power_insight_none">Yok</string>
+    <string name="power_insight_percent_value"><xliff:g id="percent" example="80">%1$d</xliff:g>%%</string>
+    <string name="power_insight_placeholder_dash">—</string>
+
+    <!-- Reading Mode per-app settings -->
+    <string name="reading_mode_apps_settings_title">Okuma modu</string>
+    <string name="reading_mode_enable_title">Okuma modu</string>
+    <string name="reading_mode_enable_summary">Desteklenen uygulamalarda gri tonlama modunu etkinleştir</string>
+    <string name="reading_mode_apps_settings_summary">Okuma modunu kullanacak uygulamaları seçin</string>
+    <string name="reading_mode_override_title">Tüm uygulamalara uygula</string>
+    <string name="reading_mode_override_summary">Açıkken okuma modu her yerde kullanılır ve aşağıdaki uygulama listesi yoksayılır</string>
+    <string name="reading_mode_apps_title">Uygulamalar</string>
+    <string name="reading_mode_apps_loading">Uygulamalar yükleniyor…</string>
+
+    <!-- Backup -->
+    <string name="local_app_backup_restore_title">Yerel uygulama yedekleme ve geri yükleme</string>
+    <string name="local_app_backup_restore_summary">APK\'ları ve uygulama verilerini dahili depolamaya tar arşivi olarak kaydet</string>
+</resources>

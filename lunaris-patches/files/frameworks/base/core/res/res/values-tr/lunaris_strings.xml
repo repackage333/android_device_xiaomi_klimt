@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <!-- Pocket Lock -->
+     <string name="pocket_mode_title">Cep modu etkin</string>
+     <string name="pocket_mode_illustration_description">Cepteki telefon görseli</string>
+     <string name="pocket_mode_instructions_header">Telefonunuzu kullanmak için:</string>
+     <string name="pocket_mode_instruction_step1">1. Yukarıda gösterilen mavi alanın (yakınlık sensörü) önünün açık ve temiz olduğundan emin olun.</string>
+     <string name="pocket_mode_instruction_step2">2. Cep modundan çıkmak için güç tuşuna basılı tutun.</string>
+
+     <!-- Cycle through ringer modes -->
+     <string name="volume_dialog_ringer_guidance_normal">Aramalar ve bildirimler sesli çalacak</string>
+
+     <!-- Settings Restart -->
+    <string name="settings_restart_title">Ayarlar yeniden başlatılmalı</string>
+    <string name="settings_restart_message">Tüm değişikliklerin geçerli olması için Ayarlar uygulamasının yeniden başlatılması gerekiyor. Şimdi yeniden başlatılsın mı?</string>
+
+    <!-- System Reboot -->
+    <string name="system_restart_title">Sistem yeniden başlatılmalı</string>
+    <string name="system_restart_message">Tüm değişikliklerin geçerli olması için sistemin yeniden başlatılması gerekiyor. Şimdi yeniden başlatılsın mı?</string>
+
+    <!-- SystemUI Restart -->
+    <string name="systemui_restart_title">Sistem Arayüzü yeniden başlatılmalı</string>
+    <string name="systemui_restart_message">Tüm değişikliklerin geçerli olması için Sistem Arayüzü yeniden başlatılmalı. Şimdi yeniden başlatılsın mı?</string>
+
+    <!-- Launcher Restart -->
+    <string name="launcher_restart_title">Başlatıcı yeniden başlatılmalı</string>
+    <string name="launcher_restart_message">Tüm değişikliklerin geçerli olması için Başlatıcı uygulamasının yeniden başlatılması gerekiyor. Şimdi yeniden başlatılsın mı?</string>
+
+    <!-- Sleep Mode -->
+    <string name="notification_channel_sleep">Uyku Modu</string>
+    <string name="sleep_mode_notification_title">Uyku modu etkinleştirildi</string>
+    <string name="sleep_mode_notification_content">Uyku modunu kapatmak için dokunun</string>
+    <string name="sleep_mode_enabled_toast">Uyku modu açıldı</string>
+    <string name="sleep_mode_disabled_toast">Uyku modu kapatıldı</string>
+
+    <!-- PowerInsight Notification -->
+    <string name="power_insight_notif_active">Aktif: %1$s%%/sa</string>
+    <string name="power_insight_notif_idle">Boşta: %1$s%%/sa</string>
+    <string name="power_insight_notif_screen_on">Ekran açık: %1$s • %2$s%%</string>
+    <string name="power_insight_notif_screen_off">Ekran kapalı: %1$s • %2$s%%</string>
+    <string name="power_insight_notif_awake">Uyanık: %1$s (%2$s%%)</string>
+    <string name="power_insight_notif_deep_sleep">Derin uyku: %1$s (%2$s%%)</string>
+    <string name="power_insight_notif_charging">Şarj oluyor</string>
+    <string name="power_insight_notif_discharging">Deşarj oluyor</string>
+</resources>

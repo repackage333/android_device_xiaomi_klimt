@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="homepage_google_summary">Google hizmetleri ve tercihleri</string>
+    <string name="homepage_connectivity_title">Bağlantı</string>
+    <string name="homepage_connectivity_summary">Bluetooth, eşleştirme</string>
+    <string name="homepage_network_title">Ağ</string>
+    <string name="homepage_network_summary">Ağ ve internet</string>
+    <string name="homepage_wifi_title">Wi-Fi</string>
+    <string name="homepage_wallpaper_title">Duvar kağıdı ve stil</string>
+    <string name="homepage_modes_summary">Rahatsız Etme, özel modlar</string>
+    <string name="homepage_battery_summary">Pil kullanımı, Pil Tasarrufu</string>
+    <string name="homepage_storage_summary">Kullanılan ve boş alan</string>
+    <string name="homepage_location_summary">Uygulamaların konum erişimi</string>
+    <string name="homepage_accounts_summary">Hesaplar, geçiş anahtarları, senkronizasyon</string>
+    <string name="homepage_wellbeing_summary">Ekran süresi, uygulama zamanlayıcıları</string>
+    <string name="homepage_about_summary">Model, Android sürümü, yasal bilgiler</string>
+    <string name="homepage_greeting">Merhaba, %1$s</string>
+    <string name="homepage_default_user">Kullanıcı</string>
+
+    <string-array name="homepage_search_hints">
+        <item>Bir şey mi arıyorsun?</item>
+        <item>Aramak için buraya dokun</item>
+        <item>Kayboldun mu? Aramak için dokun</item>
+        <item>Bugün ne arıyoruz?</item>
+        <item>Ayarlarda ara…</item>
+    </string-array>
+</resources>

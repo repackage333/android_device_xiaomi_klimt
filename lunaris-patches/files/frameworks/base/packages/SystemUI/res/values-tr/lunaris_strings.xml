@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+
+    <string name="lunaris_qs_brightness_slider">Parlaklık</string>
+    <string name="lunaris_qs_volume_slider">Ses</string>
+    <string name="lunaris_qs_brightness_tile">Parlaklık kontrolleri (2×2)</string>
+    <string name="lunaris_qs_volume_tile">Ses kontrolleri (2×2)</string>
+    <string name="lunaris_qs_flashlight_slider">El feneri kaydırıcısı</string>
+    <string name="lunaris_qs_flashlight_slider_hint">Açıp kapatmak için dokunun. Parlaklığı ayarlamak için basılı tutup sürükleyin.</string>
+    <string name="lunaris_qs_slider_rotate_horizontal">Kaydırıcıyı yatay yap</string>
+    <string name="lunaris_qs_slider_rotate_vertical">Kaydırıcıyı dikey yap</string>
+    <string name="lunaris_qs_slider_manual_brightness">Manuel parlaklığa geç</string>
+    <string name="lunaris_qs_slider_auto_brightness">Otomatik parlaklığa geç</string>
+    <string name="lunaris_qs_slider_ringer_mode">Zil modunu değiştir</string>
+    <string name="lunaris_qs_ringer_slider_hint">Ses modunu değiştirmek için dokunun. Rahatsız Etme için basılı tutun.</string>
+    <string name="lunaris_qs_ringer_dnd_on">Rahatsız Etme\'yi aç</string>
+    <string name="lunaris_qs_ringer_dnd_off">Rahatsız Etme\'yi kapat</string>
+    <string name="lunaris_qs_media_not_playing">Çalan medya yok</string>
+    <string name="lunaris_qs_media_no_history">Oynatma geçmişi yok</string>
+    <string name="lunaris_qs_tile_stack">Kare yığını</string>
+    <string name="lunaris_qs_stack_edit">Kare yığınını düzenle</string>
+    <string name="lunaris_qs_stack_hint">Kareler arasında geçiş yapmak için yukarı veya aşağı kaydırın. Gruplamak için bir kareyi 2×2 karenin veya yığının üzerine sürükleyin.</string>
+    <string name="lunaris_qs_stack_page">%2$d kareden %1$d.</string>
+    <string name="lunaris_qs_stack_previous">Önceki kare</string>
+    <string name="lunaris_qs_stack_next">Sonraki kare</string>
+    <string name="lunaris_qs_stack_unavailable_tile">Kullanılamayan kare</string>
+    <string name="lunaris_qs_stack_move_up">%1$s ögesini öne taşı</string>
+    <string name="lunaris_qs_stack_move_down">%1$s ögesini arkaya taşı</string>
+
+    <string name="empty_shade_all_clear">Hepsi temiz</string>
+    <string name="empty_shade_breathe">Bir nefes al</string>
+    <string name="empty_shade_break">Kısa bir mola zamanı</string>
+    <string name="empty_shade_enjoy_day">Günün tadını çıkar</string>
+    <string name="empty_shade_quiet_moment">Biraz sessizlik anı</string>
+    <string name="empty_shade_nothing_waiting">Seni bekleyen bir şey yok</string>
+    <string name="empty_shade_nice_and_clear">Tertemiz</string>
+
+    <!-- Statusbar Icons -->
+    <string name="status_bar_nfc">NFC</string>
+    <string name="status_bar_data_saver">Veri tasarrufu</string>
+    <string name="status_bar_call_strength">Arama sinyal gücü</string>
+
+    <!-- Name of the roaming status bar icon. -->
+    <string name="status_bar_roaming">Dolaşım göstergesi</string>
+
+    <!-- Data disabled icon -->
+    <string name="data_disabled_icon_title">Veri kapalı simgesi</string>
+
+    <!-- Disable stacked mobile icons -->
+    <string name="disable_stacked_mobile_icons_title">Birleşik veri simgesini devre dışı bırak</string>
+
+    <string name="status_bar_small_network_type_title">Küçük ağ türü simgesi</string>
+
+    <!-- 4G icon instead LTE -->
+    <string name="fourg_icon_title">4G simgesi</string>
+
+    <string name="fiveg_for_fourg_icon_title">4G yerine 5G göster</string>
+
+    <!-- 5G SA icon -->
+    <string name="status_bar_fiveg_sa_icon_title">5G göstergesi</string>
+    <string name="status_bar_fiveg_sa_icon_default">Varsayılan (5G SA)</string>
+    <string name="status_bar_fiveg_sa_icon_plus">5G+</string>
+    <string name="status_bar_fiveg_sa_icon_only">5G</string>
+
+    <!-- Weather -->
+    <string name="weather_condition_clouds">Bulutlu</string>
+    <string name="weather_condition_rain">Yağmurlu</string>
+    <string name="weather_condition_clear">Açık Hava</string>
+    <string name="weather_condition_storm">Fırtınalı</string>
+    <string name="weather_condition_snow">Karlı</string>
+    <string name="weather_condition_wind">Rüzgarlı</string>
+    <string name="weather_condition_mist">Sisli</string>
+
+    <!-- Charging indications -->
+    <string name="keyguard_indication_dash_charging_time"><xliff:g id="percentage">%2$s</xliff:g> • Dash Şarj (Dolmasına <xliff:g id="charging_time_left" example="4 hours and 2 minutes">%1$s</xliff:g>)</string>
+    <string name="keyguard_plugged_in_dash_charging"><xliff:g id="percentage">%s</xliff:g> • Dash Şarj</string>
+    <string name="keyguard_indication_warp_charging_time"><xliff:g id="percentage">%2$s</xliff:g> • Warp Şarj (Dolmasına <xliff:g id="charging_time_left" example="4 hours and 2 minutes">%1$s</xliff:g>)</string>
+    <string name="keyguard_plugged_in_warp_charging"><xliff:g id="percentage">%s</xliff:g> • Warp Şarj</string>
+    <string name="keyguard_indication_vooc_charging_time"><xliff:g id="percentage">%2$s</xliff:g> • VOOC Şarj (Dolmasına <xliff:g id="charging_time_left" example="4 hours and 2 minutes">%1$s</xliff:g>)</string>
+    <string name="keyguard_plugged_in_vooc_charging"><xliff:g id="percentage">%s</xliff:g> • VOOC Şarj</string>
+    <string name="keyguard_indication_turbo_power_time"><xliff:g id="percentage">%2$s</xliff:g> • Turbo Şarj (Dolmasına <xliff:g id="charging_time_left" example="4 hours and 2 minutes">%1$s</xliff:g>)</string>
+    <string name="keyguard_plugged_in_turbo_charging"><xliff:g id="percentage">%s</xliff:g> • Turbo Şarj</string>
+
+    <!-- Smartspace -->
+    <string name="accessibility_next_alarm">Sonraki alarm %s</string>
+    <string name="accessibility_smartspace_page">Sayfa %1$d / %2$d</string>
+    <string name="active_mode_content_description">%1$s açık</string>
+    <string name="music_controls_no_title">Başlık yok</string>
+    <string name="smartspace_content_desc">Bir Bakışta</string>
+    <string name="smartspace_flight_qr_code">QR kodu</string>
+    <string name="smartspace_role_desc">Görünüm</string>
+
+    <!-- Button to restart SystemUI -->
+    <string name="global_action_restart_systemui">Sistem Arayüzü</string>
+
+    <!-- On The Go -->
+    <string name="onthego_notif_ticker">Hareket Halinde etkinleştirildi</string>
+    <string name="onthego_notif_title">Hareket Halinde etkin</string>
+    <string name="onthego_notif_stop">Durdur</string>
+    <string name="onthego_notif_options">Seçenekler</string>
+    <string name="onthego_notif_error">Hareket Halinde başlatılamadı</string>
+    <string name="onthego_notif_restart">Hareket Halinde\'yi yeniden başlat</string>
+    <string name="onthego_notif_camera_changed">Kamera modu değişti</string>
+    <string name="onthego_service_toggle">Hizmeti otomatik yeniden başlat</string>
+    <string name="onthego_channel_name">Ana</string>
+    <string name="global_action_onthego">Hareket Halinde</string>
+    <string name="onthego_dialog_title">Hareket Halinde</string>
+    <string name="onthego_opacity_title">Kamera opaklığı</string>
+    <string name="onthego_opacity_default">%50</string>
+    <string name="onthego_restart_title">Kamera değişiminde yeniden başlat</string>
+    <string name="onthego_restart_summary">Kamera değiştiğinde önizlemeyi kısaca yeniden başlat</string>
+    <string name="onthego_front_camera_title">Ön kamera</string>
+    <string name="onthego_front_camera_summary">Arka yerine ön kamerayı kullan</string>
+
+    <!-- Data usage info in QS footer -->
+    <string name="usage_data">kullanıldı</string>
+    <string name="usage_data_weekly">bu hafta kullanıldı</string>
+    <string name="usage_data_default_suffix">Veri</string>
+    <string name="usage_wifi_default_suffix">Wi-Fi</string>
+
+    <!-- Kill button in notification guts -->
+    <string name="force_stop_dlg_title">Zorla durdurulsun mu?</string>
+    <string name="force_stop_dlg_text">Bir uygulamayı zorla durdurursanız hatalı çalışabilir.</string>
+
+    <string name="screenshot_lens_label">Lens</string>
+    <string name="screenshot_save_to_storage_label">Depolamaya kaydet</string>
+
+    <!-- Sound QS Tile -->
+    <string name="quick_settings_sound_label">Ses</string>
+    <string name="quick_settings_sound_ring">Zil</string>
+    <string name="quick_settings_sound_vibrate">Titreşim</string>
+    <string name="quick_settings_sound_silent">Sessiz</string>
+
+    <!-- CPUInfo / FPS Info tiles -->
+    <string name="quick_settings_cpuinfo_label">CPU Bilgisi</string>
+    <string name="quick_settings_fpsinfo_label">FPS Bilgisi</string>
+    <string name="fps_text_placeholder">FPS: <xliff:g id="fps" example="90">%1$d</xliff:g></string>
+
+    <!-- Compass QS Tile -->
+    <string name="quick_settings_compass_label">Pusula</string>
+    <string name="quick_settings_compass_value"><xliff:g id="degrees">%1$.0f</xliff:g>\u00b0 <xliff:g id="direction">%2$s</xliff:g></string>
+    <string name="quick_settings_compass_init">Başlatılıyor\u2026</string>
+    <string name="quick_settings_compass_N">K</string>
+    <string name="quick_settings_compass_NE">KD</string>
+    <string name="quick_settings_compass_E">D</string>
+    <string name="quick_settings_compass_SE">GD</string>
+    <string name="quick_settings_compass_S">G</string>
+    <string name="quick_settings_compass_SW">GB</string>
+    <string name="quick_settings_compass_W">B</string>
+    <string name="quick_settings_compass_NW">KB</string>
+
+    <!-- DataSwitch / Volume panel / Weather / Refresh Rate / Screenshot / Locale tiles -->
+    <string name="qs_data_switch_label">Veri kartını değiştir</string>
+    <string name="quick_settings_volume_panel_label">Ses paneli</string>
+    <string name="omnijaws_service_error">Hava durumu yüklenemedi</string>
+    <string name="omnijaws_service_unknown">Hava durumu verisi yok</string>
+    <string name="omnijaws_label_default">Hava Durumu</string>
+    <string name="refresh_rate_tile_label">Yenileme hızı</string>
+    <string name="refresh_rate_unknown">Bilinmiyor</string>
+    <string name="auto_mode_label">Otomatik</string>
+    <string name="screenshot_long_press">Uzun basma - seçili alan</string>
+    <string name="quick_settings_locale_label">Dil</string>
+    <string name="quick_settings_locale_more_locales_toast">Önce birden fazla dil ekleyin</string>
+    <string name="accessibility_assistant_button">Yapay Zeka Asistanı</string>
+
+    <!-- Preferred network tile -->
+    <string name="qs_preferred_network_label">Tercih edilen ağ</string>
+    <string name="qs_preferred_network_lte">4G / LTE</string>
+    <string name="qs_preferred_network_nr">5G / NR</string>
+    <string name="qs_preferred_network_unsupported">Desteklenmiyor</string>
+
+    <!-- Face unlock -->
+    <string name="face_unlock_recognizing">Yüz tanınıyor...</string>
+
+    <plurals name="quick_settings_internet_hotspot_summary_num_devices">
+        <item quantity="one">%d cihaz bağlı</item>
+        <item quantity="other">%d cihaz bağlı</item>
+    </plurals>
+
+    <string name="enable_fiveg">5G\'yi etkinleştir</string>
+    <string name="screenrecord_delete_label">Sil</string>
+    <string name="screenrecord_delete_description">Ekran kaydı silindi</string>
+    <string name="status_bar_settings_network_speed">İnternet hızı</string>
+    <string name="reevaluating_system_theme">Sistem teması yeniden değerlendiriliyor.. Lütfen birkaç saniye bekleyin</string>
+    <string name="default_user_name">Lunaris AOSP</string>
+
+    <!-- VPN tethering QS tile -->
+    <string name="vpn_tethering_label">VPN paylaşımı</string>
+    <string name="vpn_tethering_changed_off">VPN paylaşımı kapatıldı.</string>
+    <string name="vpn_tethering_changed_on">VPN paylaşımı açıldı.</string>
+
+    <string name="clock_ide_weather_data_unavailable">null</string>
+
+    <!-- AxDynamicBar strings -->
+    <string name="ax_dynamic_bar_timer">Zamanlayıcı</string>
+    <string name="ax_dynamic_bar_stopwatch">Kronometre</string>
+    <string name="ax_dynamic_bar_alarm">Alarm</string>
+    <string name="ax_dynamic_bar_flashlight">El feneri</string>
+    <string name="ax_dynamic_bar_hotspot">Erişim noktası</string>
+    <string name="ax_dynamic_bar_hotspot_active">Erişim Noktası Etkin</string>
+    <string name="ax_dynamic_bar_vpn_active">VPN Etkin</string>
+    <string name="ax_dynamic_bar_screen_recording">Ekran Kaydı</string>
+    <string name="ax_dynamic_bar_now_playing">Şimdi Çalıyor</string>
+    <string name="ax_dynamic_bar_media_output">Medya çıkışı</string>
+    <string name="ax_dynamic_bar_sound_mode">Ses Modu</string>
+    <string name="ax_dynamic_bar_silent">Sessiz</string>
+    <string name="ax_dynamic_bar_vibrate">Titreşim</string>
+    <string name="ax_dynamic_bar_ring">Zil</string>
+    <string name="ax_dynamic_bar_charging">Şarj oluyor</string>
+    <string name="ax_dynamic_bar_wireless">Kablosuz</string>
+    <string name="ax_dynamic_bar_saver">Tasarruf</string>
+    <string name="ax_dynamic_bar_music">Müzik</string>
+    <string name="ax_dynamic_bar_copied">Kopyalandı</string>
+    <string name="ax_dynamic_bar_copied_feedback">Kopyalandı!</string>
+    <string name="ax_dynamic_bar_image_copied">Görsel kopyalandı</string>
+    <string name="ax_dynamic_bar_copy_image">Görseli Kopyala</string>
+    <string name="ax_dynamic_bar_clipboard_image_desc">Pano görseli</string>
+    <string name="ax_dynamic_bar_image">Görsel</string>
+    <string name="ax_dynamic_bar_url">URL</string>
+    <string name="ax_dynamic_bar_dismiss">Kapat</string>
+    <string name="ax_dynamic_bar_open">Aç</string>
+    <string name="ax_dynamic_bar_stop">Durdur</string>
+    <string name="ax_dynamic_bar_stop_recording">Kaydı Durdur</string>
+    <string name="ax_dynamic_bar_reset">Sıfırla</string>
+    <string name="ax_dynamic_bar_clear_all">Tümünü Temizle</string>
+    <string name="ax_dynamic_bar_show_more">Daha fazla göster</string>
+    <string name="ax_dynamic_bar_show_less">Daha az göster</string>
+    <string name="ax_dynamic_bar_play">Oynat</string>
+    <string name="ax_dynamic_bar_pause">Duraklat</string>
+    <string name="ax_dynamic_bar_paused">Duraklatıldı</string>
+    <string name="ax_dynamic_bar_saved">Kaydedildi</string>
+    <string name="ax_dynamic_bar_recording">Kaydediliyor</string>
+    <string name="ax_dynamic_bar_done">Bitti</string>
+    <string name="ax_dynamic_bar_ringing">Çalıyor</string>
+    <string name="ax_dynamic_bar_running">Çalışıyor</string>
+    <string name="ax_dynamic_bar_on">AÇIK</string>
+    <string name="ax_dynamic_bar_recents">Son uygulamalar</string>
+    <string name="ax_dynamic_bar_kill_app">Uygulamayı kapat</string>
+    <string name="ax_dynamic_bar_unlocked">Kilit açıldı</string>
+    <string name="ax_dynamic_bar_device_unlocked">Cihaz Kilidi Açıldı</string>
+    <string name="ax_dynamic_bar_progress">İlerleme</string>
+    <string name="ax_dynamic_bar_casting_to">Yansıtılıyor:</string>
+    <string name="ax_dynamic_bar_camera_mic">Kamera ve Mikrofon</string>
+    <string name="ax_dynamic_bar_camera">Kamera</string>
+    <string name="ax_dynamic_bar_microphone">Mikrofon</string>
+    <string name="ax_dynamic_bar_camera_mic_short">Kamera ve Mik.</string>
+    <string name="ax_dynamic_bar_hotspot_devices"><xliff:g id="count" example="3">%d</xliff:g> cihaz</string>
+    <string name="ax_dynamic_bar_wireless_charging">Kablosuz Şarj</string>
+    <string name="ax_dynamic_bar_until_full">tam doluma</string>
+    <string name="ax_dynamic_bar_battery_saver">Pil Tasarrufu</string>
+    <string name="ax_dynamic_bar_call">Arama</string>
+    <string name="ax_dynamic_bar_incoming_call">Gelen Arama</string>
+    <string name="ax_dynamic_bar_connected">Bağlandı</string>
+    <string name="ax_dynamic_bar_disconnect">Bağlantıyı kes</string>
+    <string name="ax_dynamic_bar_no_devices">Cihaz yok</string>
+    <string name="ax_dynamic_bar_one_device_connected">1 cihaz bağlı</string>
+    <string name="ax_dynamic_bar_devices_connected"><xliff:g id="count" example="3">%d</xliff:g> cihaz bağlı</string>
+    <string name="ax_dynamic_bar_vpn_connected">VPN Bağlı</string>
+    <string name="ax_dynamic_bar_secured">Güvenli</string>
+    <string name="ax_dynamic_bar_connecting">Bağlanıyor\u2026</string>
+    <string name="ax_dynamic_bar_one_device">1 cihaz</string>
+    <string name="ax_dynamic_bar_bluetooth_device">Bluetooth cihazı</string>
+    <string name="ax_dynamic_bar_left_earbud">Sol kulaklık</string>
+    <string name="ax_dynamic_bar_right_earbud">Sağ kulaklık</string>
+    <string name="ax_dynamic_bar_earbuds_case">Kutu</string>
+    <string name="ax_dynamic_bar_apps_count"><xliff:g id="count" example="2">%d</xliff:g> uygulama</string>
+    <string name="ax_dynamic_bar_just_now">Az önce</string>
+    <string name="ax_dynamic_bar_mins_ago"><xliff:g id="count" example="5">%d</xliff:g> dk önce</string>
+    <string name="ax_dynamic_bar_hours_ago"><xliff:g id="count" example="2">%d</xliff:g> sa önce</string>
+    <string name="ax_dynamic_bar_days_ago"><xliff:g id="count" example="3">%d</xliff:g> gün önce</string>
+    <string name="ax_dynamic_bar_weeks_ago"><xliff:g id="count" example="1">%d</xliff:g> hafta önce</string>
+    <string name="ax_dynamic_bar_resume">Devam et</string>
+    <string name="ax_dynamic_bar_clipboard">Pano</string>
+    <string name="ax_dynamic_bar_previous">Önceki</string>
+    <string name="ax_dynamic_bar_next">Sonraki</string>
+    <string name="ax_dynamic_bar_shuffle">Karıştır</string>
+    <string name="ax_dynamic_bar_output">Çıkış</string>
+    <string name="ax_dynamic_bar_rec_short">Kayıt</string>
+    <string name="ax_dynamic_bar_cast_short">Yansıt</string>
+    <string name="ax_dynamic_bar_active">Etkin</string>
+    <string name="ax_dynamic_bar_biometric">Biyometrik</string>
+    <string name="ax_dynamic_bar_trust">Güven</string>
+    <string name="ax_dynamic_bar_alignment">Hizalama</string>
+    <string name="ax_dynamic_bar_cam_short">Kam.</string>
+    <string name="ax_dynamic_bar_mic_short">Mik.</string>
+    <string name="ax_dynamic_bar_recent_apps">Son Uygulamalar</string>
+    <string name="ax_dynamic_bar_count_running"><xliff:g id="count" example="3">%d</xliff:g> çalışıyor</string>
+    <string name="ax_dynamic_bar_sports_vs">vs</string>
+    <string name="ax_dynamic_bar_sports_live">CANLI</string>
+    <string name="ax_dynamic_bar_sports_final">Bitti</string>
+    <string name="ax_dynamic_bar_sports_halftime">Devre Arası</string>
+    <string name="ax_dynamic_bar_sports_upcoming">Yakında</string>
+    <string name="ax_dynamic_bar_notification">Bildirim</string>
+    <string name="ax_dynamic_bar_sensitive_content">Hassas içerik</string>
+
+    <string name="quick_settings_screenshot_label">Ekran görüntüsü</string>
+    <string name="quick_settings_sleep_mode_label">Uyku Modu</string>
+    <string name="status_bar_wifi_standard">Wi-Fi Standardı</string>
+    <string name="essential_notifications_title">Önemliler</string>
+    <string name="essential_notifications_summary">Önemli mesajlar ve uyarılar</string>
+
+    <!-- Smart Pixels -->
+    <string name="quick_settings_smart_pixels_label">Akıllı Pikseller</string>
+    <string name="quick_settings_smart_pixels_on">Açık</string>
+    <string name="quick_settings_smart_pixels_off">Kapalı</string>
+    <string name="smart_pixels_percent_label">Piksel yüzdesi</string>
+    <string name="smart_pixels_percent_format"><xliff:g id="percent" example="25">%d</xliff:g>%%</string>
+
+    <string name="quick_settings_autobrightness_label">Otomatik parlaklık</string>
+
+    <!-- USB Mode Picker -->
+    <string name="usb_mode_picker_title">USB modunu seçin</string>
+    <string name="usb_mode_file_transfer">Dosya aktarımı</string>
+    <string name="usb_mode_tethering">USB internet paylaşımı</string>
+    <string name="usb_mode_midi">MIDI</string>
+    <string name="usb_mode_photo_transfer">Fotoğraf ve video aktarımı</string>
+    <string name="usb_mode_webcam">USB Web Kamerası</string>
+    <string name="usb_mode_charging_only">Yalnızca şarj</string>
+    <string name="usb_charging_status">USB şarjı açık</string>
+
+    <string name="quick_settings_memory_cleaned_toast">Bellek temizlendi</string>
+
+    <!-- Dynamic island -->
+    <string name="dynamic_island_event_open">Aç</string>
+    <string name="dynamic_island_event_charging">Şarj oluyor</string>
+    <string name="dynamic_island_event_wireless_charging">Kablosuz şarj</string>
+    <string name="dynamic_island_charging_current">Akım</string>
+    <string name="dynamic_island_charging_power">Güç</string>
+    <string name="dynamic_island_charging_voltage">Voltaj</string>
+    <string name="dynamic_island_charging_temperature">Sıcaklık</string>
+    <string name="dynamic_island_event_battery_saver">Pil tasarrufu</string>
+    <string name="dynamic_island_event_unlocked">Kilit açıldı</string>
+    <string name="dynamic_island_event_disconnect">Bağlantıyı kes</string>
+    <string name="dynamic_island_bluetooth_left_earbud">Sol kulaklık</string>
+    <string name="dynamic_island_bluetooth_right_earbud">Sağ kulaklık</string>
+    <string name="dynamic_island_bluetooth_case">Kutu</string>
+    <string name="dynamic_island_event_hotspot">Erişim noktası</string>
+    <string name="dynamic_island_event_connected_devices">Bağlı cihazlar: %1$d</string>
+    <string name="dynamic_island_event_vpn">VPN</string>
+    <string name="dynamic_island_event_connected">Bağlandı</string>
+    <string name="dynamic_island_event_connecting">Bağlanıyor</string>
+    <string name="dynamic_island_event_sound">Ses modu</string>
+    <string name="dynamic_island_event_ring">Zil</string>
+    <string name="dynamic_island_event_vibrate">Titreşim</string>
+    <string name="dynamic_island_event_silent">Sessiz</string>
+    <string name="dynamic_island_event_call">Arama</string>
+    <string name="dynamic_island_incoming_call">Gelen arama</string>
+    <string name="dynamic_island_open_call">Aramayı aç</string>
+    <string name="dynamic_island_event_timer">Zamanlayıcı</string>
+    <string name="dynamic_island_event_recording">Ses kaydı</string>
+    <string name="dynamic_island_event_paused">Duraklatıldı</string>
+    <string name="dynamic_island_event_saved">Kaydedildi</string>
+    <string name="lunaris_qs_tile_folder">Kare klasörü</string>
+    <string name="lunaris_qs_folder_open">Kare klasörünü aç</string>
+    <string name="lunaris_qs_folder_edit">Kare klasörünü düzenle</string>
+    <string name="lunaris_qs_folder_rotate_horizontal">Klasörü yatay yap</string>
+    <string name="lunaris_qs_folder_rotate_vertical">Klasörü dikey yap</string>
+    <string name="lunaris_qs_folder_hint">En fazla 8 kare seçin. Büyük kareler doğrudan klasör önizlemesinden kullanılabilir.</string>
+    <string name="lunaris_qs_folder_count">%1$d / %2$d kare</string>
+    <string name="lunaris_qs_folder_limit">Panel başına en fazla 2 klasör</string>
+    <string name="lunaris_qs_folder_empty">Hızlı Ayarlar düzenleyiciden kare ekleyin</string>
+    <string name="lunaris_qs_folder_shape_panel">Panel şeklini kullan</string>
+    <string name="lunaris_qs_folder_resize_hint">Boyutlandırmak için bir kare seçip köşesinden sürükleyin. Genişliğini değiştirmek için köşeye dokunun.</string>
+</resources>

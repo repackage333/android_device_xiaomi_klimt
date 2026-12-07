@@ -15,3 +15,4 @@ persist.vendor.camera.skynet.   u:object_r:vendor_camera_skynet_prop:s0
 vendor.esim.state u:object_r:vendor_esim_state_prop:s0 exact enum enabled disabled
 
 vendor.camera.dsac.supported u:object_r:vendor_camera_dsac_prop:s0 exact int
+vendor.debug.sf.kickidle. u:object_r:vendor_mtk_debug_sf_kickidle_prop:s0

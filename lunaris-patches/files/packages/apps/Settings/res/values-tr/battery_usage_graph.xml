@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="battery_graph_last_day">Son 24 saat</string>
+    <string name="battery_graph_last_week">Son 7 gün</string>
+    <string name="battery_graph_screen_usage">Ekran Kullanımı</string>
+    <string name="battery_graph_screen_on">Ekran açık (aktif)</string>
+    <string name="battery_graph_screen_off">Ekran kapalı (aktif)</string>
+    <string name="battery_graph_since_reset">Son sıfırlamadan beri kullanılan</string>
+    <string name="battery_usage_breakdown_title_since_last_reset">Son sıfırlamadan beri pil kullanımı</string>
+    <string name="battery_graph_charging_hours">Şarj süreleri</string>
+    <string name="battery_graph_hourly_screen_time">Saatlik Ekran Süresi</string>
+    <string name="battery_graph_daily_screen_time">Günlük Ekran Süresi</string>
+    <string name="battery_graph_legend_on">Açık</string>
+    <string name="battery_graph_legend_off">Kapalı</string>
+    <string name="battery_graph_now">Şimdi</string>
+    <string name="battery_graph_loading">Pil geçmişi yükleniyor…</string>
+    <string name="battery_graph_empty">Pil geçmişi yok</string>
+    <string name="battery_graph_unavailable">—</string>
+    <string name="battery_graph_info_description">Aktif pil kullanımı hakkında</string>
+    <string name="battery_graph_level_description">%1$s: %2$s</string>
+    <string name="battery_graph_activity_description">%1$s: ekran açık %2$s, ekran kapalı aktif %3$s</string>
+    <string name="battery_graph_minutes">%1$ddk</string>
+    <string name="battery_graph_hours">%1$dsa</string>
+    <string name="battery_graph_reset">Pil kullanımını sıfırla</string>
+    <string name="battery_graph_reset_title">Pil kullanımı sıfırlansın mı?</string>
+    <string name="battery_graph_reset_message">Bu işlem son 24 saatlik grafiği ve uygulama kullanım istatistiklerini temizler. Son 7 günlük grafik korunur. Yeni kullanım bundan sonra kaydedilecektir.</string>
+    <string name="battery_graph_reset_confirm">Sıfırla</string>
+    <string name="battery_graph_resetting">Pil kullanımı sıfırlanıyor…</string>
+    <string name="battery_graph_reset_success">Pil kullanımı sıfırlandı</string>
+    <string name="battery_graph_reset_failed">Pil kullanımı sıfırlanamadı. Lütfen tekrar deneyin.</string>
+    <string name="battery_graph_usage_info_reset">Son sıfırlamadan bu yana pilde aktif geçirilen süre; ekranın açık olduğu ve ekran kapalıyken cihazın uyanık kaldığı süreyi içerir. Sıfırlama, son 7 günlük grafiği korurken son 24 saatlik grafiği ve uygulama istatistiklerini temizler.</string>
+</resources>

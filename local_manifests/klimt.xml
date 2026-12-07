@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Xiaomi 15T Pro (klimt) Local Manifest for Lunaris AOSP 16.2 -->
+<manifest>
+  <remote name="klimt" fetch="https://github.com/repackage333" />
+
+  <!-- Device, Kernel, Prebuilt Modules/DTBO & Proprietary Vendor Blobs -->
+  <project path="device/xiaomi/klimt"
+           name="android_device_xiaomi_klimt"
+           remote="klimt"
+           revision="16.2" />
+
+  <project path="kernel/xiaomi/klimt"
+           name="android_kernel_xiaomi_klimt"
+           remote="klimt"
+           revision="16.2"
+           clone-depth="1" />
+
+  <project path="kernel/xiaomi/klimt-prebuilt"
+           name="android_kernel_xiaomi_klimt-prebuilt"
+           remote="klimt"
+           revision="16.2"
+           clone-depth="1" />
+
+  <project path="vendor/xiaomi/klimt"
+           name="android_vendor_xiaomi_klimt"
+           remote="klimt"
+           revision="16.2"
+           clone-depth="1" />
+
+  <!-- MediaTek & Xiaomi Dependencies (LineageOS 23.2 / Lunaris 16.2) -->
+  <project path="hardware/mediatek"
+           name="LineageOS/android_hardware_mediatek"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project path="device/mediatek/sepolicy_vndr"
+           name="LineageOS/android_device_mediatek_sepolicy_vndr"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project path="hardware/xiaomi"
+           name="LineageOS/android_hardware_xiaomi"
+           remote="github"
+           revision="lineage-23.2" />
+</manifest>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP -->
+<resources>
+    <string name="edge_aurora_title">Edge Aurora</string>
+    <string name="edge_aurora_peek_hint">Açmak için dokunun · Temizlemek için kaydırın</string>
+    <string name="edge_aurora_peek_app">%1$s bildirimlerine göz at</string>
+    <string name="edge_aurora_expand">Genişlet</string>
+    <string name="edge_aurora_reply">Yanıtla</string>
+    <string name="edge_aurora_reply_hint">Yanıtla…</string>
+    <string name="edge_aurora_reply_failed">Gönderilemedi. Yanıtınız kaydedildi; tekrar deneyin veya uygulamayı açın.</string>
+    <string name="edge_aurora_send">Gönder</string>
+    <string name="edge_aurora_collapse">Daralt</string>
+    <string name="edge_aurora_clear">Temizle</string>
+    <string name="edge_aurora_open_app">Uygulamayı aç</string>
+    <string name="edge_aurora_float">Yüzen pencere</string>
+    <string name="edge_aurora_unlock">Okumak için kilidi açın</string>
+    <string name="edge_aurora_attachment">Ek</string>
+</resources>

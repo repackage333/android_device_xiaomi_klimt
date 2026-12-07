@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Lunaris About Phone Hardware Info -->
+    <string name="lunaris_device_message" translatable="false">Xiaomi 15T Pro</string>
+    <string name="lunaris_processor_code_message" translatable="false">MediaTek Dimensity 9400+</string>
+    <string name="lunaris_battery_type_message" translatable="false">5500 mAh</string>
+    <string name="lunaris_screen_message" translatable="false">6.83″ 1.5K 144Hz AMOLED</string>
+</resources>

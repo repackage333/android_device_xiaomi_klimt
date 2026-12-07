@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="settings_scroll_bounce_title">Esnek kaydırma</string>
+    <string name="settings_scroll_bounce_summary">Elastik kaydırma ve yay ayarı</string>
+    <string name="settings_scroll_bounce_enabled">Yaylı kaydırmayı kullan</string>
+    <string name="settings_scroll_bounce_enabled_summary">Sayfa sonlarında içeriğin yumuşakça esnemesini sağlar</string>
+    <string name="settings_scroll_stiffness_title">Yay sertliği</string>
+    <string name="settings_scroll_stiffness_summary">Yüksek değerler daha hızlı sabitlenir</string>
+    <string name="settings_scroll_damping_title">Esneklik sönümlemesi</string>
+    <string name="settings_scroll_damping_summary">Düşük değerler geri dönüşü daha esnek yapar</string>
+    <string name="settings_scroll_stretch_title">Maksimum taşma</string>
+    <string name="settings_scroll_stretch_summary">İçeriğin kaydırma kenarını ne kadar aşabileceği</string>
+    <string name="settings_scroll_velocity_title">Hızlı kaydırma tepkisi</string>
+    <string name="settings_scroll_velocity_summary">Liste sonunda hızlı kaydırmanın ne kadar esneyeceği</string>
+    <string name="settings_scroll_bounce_footer">Ayarlar genelinde uygulanır. Değişiklikler bir sonraki kaydırmada geçerli olur.</string>
+</resources>

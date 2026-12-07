@@ -1,0 +1,173 @@
+diff --git a/libs/gui/BLASTBufferQueue.cpp b/libs/gui/BLASTBufferQueue.cpp
+index 33ddaf7874..8f62cc20d9 100644
+--- a/libs/gui/BLASTBufferQueue.cpp
++++ b/libs/gui/BLASTBufferQueue.cpp
+@@ -211,38 +211,42 @@ void BLASTBufferItemConsumer::resizeFrameEventHistory(size_t newSize) {
+ }
+ 
+ void BLASTBufferQueue::initialize() {
+-    std::lock_guard _lock{mMutex};
+-    createBufferQueue(&mProducer, &mConsumer);
+-    mBufferItemConsumer =
+-            sp<BLASTBufferItemConsumer>::make(mProducer, mConsumer,
+-                                              GraphicBuffer::USAGE_HW_COMPOSER |
+-                                                      GraphicBuffer::USAGE_HW_TEXTURE,
+-                                              1, false, wp<BLASTBufferQueue>::fromExisting(this));
+-    // since the adapter is in the client process, set dequeue timeout
+-    // explicitly so that dequeueBuffer will block
+-    mProducer->setDequeueTimeout(std::numeric_limits<int64_t>::max());
+-
+-    auto consumerName = mName + "(BLAST Consumer)" + std::to_string(mProducerId);
+-    mQueuedBufferTrace = "QueuedBuffer - " + mName + "BLAST#" + std::to_string(mProducerId);
+-    mBufferItemConsumer->setName(String8(consumerName.c_str()));
+-    mBufferItemConsumer->setFrameAvailableListener(wp<BLASTBufferQueue>::fromExisting(this));
+-
+-    ComposerServiceAIDL::getComposerService()->getMaxAcquiredBufferCount(&mMaxAcquiredBuffers);
+-    mBufferItemConsumer->setMaxAcquiredBufferCount(mMaxAcquiredBuffers);
+-    mCurrentMaxAcquiredBufferCount = mMaxAcquiredBuffers;
+-
+-    TransactionCompletedListener::getInstance()->addQueueStallListener(
+-            [&](const std::string& reason) {
+-                std::function<void(const std::string&)> callbackCopy;
+-                {
+-                    std::unique_lock _lock{mMutex};
+-                    callbackCopy = mTransactionHangCallback;
+-                }
+-                if (callbackCopy) callbackCopy(reason);
+-            },
+-            this);
++    {
++        std::lock_guard _lock{mMutex};
++        createBufferQueue(&mProducer, &mConsumer);
++        mBufferItemConsumer =
++                sp<BLASTBufferItemConsumer>::make(mProducer, mConsumer,
++                                                  GraphicBuffer::USAGE_HW_COMPOSER |
++                                                          GraphicBuffer::USAGE_HW_TEXTURE,
++                                                  1, false, wp<BLASTBufferQueue>::fromExisting(this));
++        // since the adapter is in the client process, set dequeue timeout
++        // explicitly so that dequeueBuffer will block
++        mProducer->setDequeueTimeout(std::numeric_limits<int64_t>::max());
++
++        auto consumerName = mName + "(BLAST Consumer)" + std::to_string(mProducerId);
++        mQueuedBufferTrace = "QueuedBuffer - " + mName + "BLAST#" + std::to_string(mProducerId);
++        mBufferItemConsumer->setName(String8(consumerName.c_str()));
++        mBufferItemConsumer->setFrameAvailableListener(wp<BLASTBufferQueue>::fromExisting(this));
++
++        ComposerServiceAIDL::getComposerService()->getMaxAcquiredBufferCount(&mMaxAcquiredBuffers);
++        mBufferItemConsumer->setMaxAcquiredBufferCount(mMaxAcquiredBuffers);
++        mCurrentMaxAcquiredBufferCount = mMaxAcquiredBuffers;
++
++        TransactionCompletedListener::getInstance()->addQueueStallListener(
++                [&](const std::string& reason) {
++                    std::function<void(const std::string&)> callbackCopy;
++                    {
++                        std::unique_lock _lock{mMutex};
++                        callbackCopy = mTransactionHangCallback;
++                    }
++                    if (callbackCopy) callbackCopy(reason);
++                },
++                this);
++    }
+ 
+     // safe default, most producers are expected to override this
++    // Called outside mMutex: BBQBufferQueueProducer::setMaxDequeuedBufferCount
++    // calls back into BLASTBufferQueue::resizeFrameEventHistory() which locks mMutex.
+     mProducer->setMaxDequeuedBufferCount(2);
+ 
+     BQA_LOGV("BLASTBufferQueue created");
+diff --git a/libs/ui/GraphicBuffer.cpp b/libs/ui/GraphicBuffer.cpp
+index b5dd98bb59..35dbe6c137 100644
+--- a/libs/ui/GraphicBuffer.cpp
++++ b/libs/ui/GraphicBuffer.cpp
+@@ -106,7 +106,9 @@ GraphicBuffer::GraphicBuffer()
+     usage  = 0;
+     layerCount = 0;
+     handle = nullptr;
++#ifndef __ANDROID_VNDK__
+     mDependencyMonitor.setToken(std::to_string(mId));
++#endif
+ }
+ 
+ // deprecated
+@@ -158,8 +160,10 @@ GraphicBuffer::GraphicBuffer(const GraphicBufferAllocator::AllocationRequest& re
+         layerCount = request.layerCount;
+         usage = request.usage;
+         usage_deprecated = int(usage);
++#ifndef __ANDROID_VNDK__
+         std::string name = request.requestorName;
+         mDependencyMonitor.setToken(name.append(":").append(std::to_string(mId)));
++#endif
+     }
+ }
+ 
+@@ -257,7 +261,9 @@ status_t GraphicBuffer::initWithSize(uint32_t inWidth, uint32_t inHeight,
+         usage = inUsage;
+         usage_deprecated = int(usage);
+         stride = static_cast<int>(outStride);
++#ifndef __ANDROID_VNDK__
+         mDependencyMonitor.setToken(requestorName.append(":").append(std::to_string(mId)));
++#endif
+     }
+     return err;
+ }
+@@ -615,6 +621,7 @@ status_t GraphicBuffer::unflatten(void const*& buffer, size_t& size, int const*&
+         mBufferMapper.getTransportSize(handle, &mTransportNumFds, &mTransportNumInts);
+     }
+ 
++#ifndef __ANDROID_VNDK__
+     std::string name;
+     status_t err = mBufferMapper.getName(handle, &name);
+     if (err != NO_ERROR) {
+@@ -622,6 +629,7 @@ status_t GraphicBuffer::unflatten(void const*& buffer, size_t& size, int const*&
+     }
+ 
+     mDependencyMonitor.setToken(name.append(":").append(std::to_string(mId)));
++#endif
+ 
+     buffer = static_cast<void const*>(static_cast<uint8_t const*>(buffer) + sizeNeeded);
+     size -= sizeNeeded;
+diff --git a/libs/ui/include/ui/GraphicBuffer.h b/libs/ui/include/ui/GraphicBuffer.h
+index 0ebfa5d661..55034c3bf7 100644
+--- a/libs/ui/include/ui/GraphicBuffer.h
++++ b/libs/ui/include/ui/GraphicBuffer.h
+@@ -23,7 +23,9 @@
+ #include <string>
+ #include <utility>
+ #include <vector>
++#ifndef __ANDROID_VNDK__
+ #include "ui/DependencyMonitor.h"
++#endif
+ 
+ #include <android/hardware_buffer.h>
+ #include <ui/ANativeObjectBase.h>
+@@ -235,7 +237,9 @@ public:
+ 
+     void addDeathCallback(GraphicBufferDeathCallback deathCallback, void* context);
+ 
++#ifndef __ANDROID_VNDK__
+     DependencyMonitor& getDependencyMonitor() { return mDependencyMonitor; }
++#endif
+ 
+ private:
+     ~GraphicBuffer();
+@@ -304,7 +308,9 @@ private:
+     std::vector<std::pair<GraphicBufferDeathCallback, void* /*mDeathCallbackContext*/>>
+             mDeathCallbacks;
+ 
++#ifndef __ANDROID_VNDK__
+     DependencyMonitor mDependencyMonitor;
++#endif
+ };
+ 
+ } // namespace android
+diff --git a/libs/vibrator/Android.bp b/libs/vibrator/Android.bp
+index d3b3a734f9..84cca76418 100644
+--- a/libs/vibrator/Android.bp
++++ b/libs/vibrator/Android.bp
+@@ -103,5 +103,6 @@ cc_library {
+         "//frameworks/native/libs/vibrator",
+         "//frameworks/native/libs/vibrator/tests",
+         "//frameworks/av/media/libeffects/hapticgenerator",
++        "//vendor:__subpackages__",
+     ],
+ }

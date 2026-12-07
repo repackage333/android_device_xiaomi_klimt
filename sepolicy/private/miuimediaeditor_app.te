@@ -7,7 +7,29 @@ typeattribute miuimediaeditor_app coredomain;
 app_domain(miuimediaeditor_app)
 net_domain(miuimediaeditor_app)
 bluetooth_domain(miuimediaeditor_app)
-platform_app_domain(miuimediaeditor_app)
+
+# Android 16 equivalent of platform_app_domain() for media editor
+allow miuimediaeditor_app media_rw_data_file:dir create_dir_perms;
+allow miuimediaeditor_app media_rw_data_file:file create_file_perms;
+allow miuimediaeditor_app cache_file:dir create_dir_perms;
+allow miuimediaeditor_app cache_file:file create_file_perms;
+allow miuimediaeditor_app mnt_media_rw_file:dir r_dir_perms;
+allow miuimediaeditor_app sdcard_type:dir create_dir_perms;
+allow miuimediaeditor_app sdcard_type:file create_file_perms;
+allow miuimediaeditor_app {
+    app_api_service
+    audioserver_service
+    cameraserver_service
+    drmserver_service
+    mediadrmserver_service
+    mediaextractor_service
+    mediametrics_service
+    mediaserver_service
+    stats_service
+    system_api_service
+    thermal_service
+}:service_manager find;
+binder_call(miuimediaeditor_app, statsd)
 
 # Allow downloaded algorithms to traverse the cgroup v2 hierarchy.
 allow miuimediaeditor_app cgroup_v2:dir search;
@@ -17,7 +39,5 @@ allow miuimediaeditor_app miuimediaeditor_data_file:dir create_dir_perms;
 allow miuimediaeditor_app miuimediaeditor_data_file:{ file lnk_file } create_file_perms;
 allow miuimediaeditor_app miuimediaeditor_data_file:file { execute map };
 
-# Match the legacy ashmem access provided to platform_app_36.
-allow miuimediaeditor_app domain:memfd_file ioctl;
-allowxperm miuimediaeditor_app domain:memfd_file ioctl ashmem_ioctls;
+# Match the legacy ashmem access.
 allow miuimediaeditor_app ashmem_libcutils_device:chr_file open;

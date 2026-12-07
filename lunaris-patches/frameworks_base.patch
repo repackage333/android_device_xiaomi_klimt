@@ -1,0 +1,72 @@
+diff --git a/packages/SystemUI/res/values-tr/cm_strings.xml b/packages/SystemUI/res/values-tr/cm_strings.xml
+index 086c41727..6463557ae 100644
+--- a/packages/SystemUI/res/values-tr/cm_strings.xml
++++ b/packages/SystemUI/res/values-tr/cm_strings.xml
+@@ -79,4 +79,36 @@
+     <string name="screenshot_delete_description">Ekran görüntüsünü sil</string>
+     <string name="screen_pinning_description_no_navbar">Bu işlem, siz sabitlemeyi kaldırana kadar ekranı görünür durumda tutar. Sabitlemeyi kaldırmak için Geri\'ye dokunun ve basılı tutun.</string>
+     <string name="screen_pinning_toast_no_navbar">Bu ekran görünümünü kaldırmak için, Geri tuşuna dokunun ve basılı tutun</string>
++    <string name="quick_settings_heads_up_less_boring_label">Daha az bildirim</string>
++    <string name="accessibility_quick_settings_heads_up_less_boring">Daha az bildirim modu etkinleştirildi.</string>
++    <string name="quick_settings_reading_mode_per_app">Seçili uygulamalar</string>
++    <string name="quick_settings_reading_mode_all_apps">Tüm uygulamalar</string>
++    <string name="accessibility_quick_settings_reading_mode_per_app">Seçili uygulamalar için okuma modu açık</string>
++    <string name="accessibility_quick_settings_reading_mode_all_apps">Tüm uygulamalar için okuma modu açık</string>
++    <string name="accessibility_adaptive_brightness">Uyarlanabilir parlaklık</string>
++    <string name="screenrecord_resolution_label">Çözünürlük</string>
++    <string name="screenrecord_fps_label">Kare hızı</string>
++    <string name="screenrecord_time_limit_label">Süre sınırı</string>
++    <string name="screenrecord_file_size_label">Dosya boyutu sınırı</string>
++    <string name="screenrecord_bitrate_label">Video kalitesi</string>
++    <string name="screenrecord_bitrate_high">Yüksek</string>
++    <string name="screenrecord_bitrate_medium">Orta</string>
++    <string name="screenrecord_bitrate_low">Düşük</string>
++    <string name="screenrecord_resolution_auto">Otomatik</string>
++    <string name="screenrecord_fps_auto">Otomatik</string>
++    <string name="screenrecord_fps_value">%1$d FPS</string>
++    <string name="screenrecord_time_unlimited">Sınırsız</string>
++    <string name="screenrecord_time_5min">5 dakika</string>
++    <string name="screenrecord_time_10min">10 dakika</string>
++    <string name="screenrecord_time_30min">30 dakika</string>
++    <string name="screenrecord_time_60min">60 dakika</string>
++    <string name="screenrecord_size_unlimited">Sınırsız</string>
++    <string name="screenrecord_size_10mb">10 MB</string>
++    <string name="screenrecord_size_100mb">100 MB</string>
++    <string name="screenrecord_size_500mb">500 MB</string>
++    <string name="screenrecord_size_1gb">1 GB</string>
++    <string name="screenrecord_size_15gb">15 GB</string>
++    <string name="flashlight_strength_title">El Feneri Parlaklığı</string>
++    <string name="flashlight_strength_turn_off">Kapat</string>
++    <string name="flashlight_strength_turn_on">Aç</string>
+ </resources>
+diff --git a/packages/SystemUI/res/values-tr/strings.xml b/packages/SystemUI/res/values-tr/strings.xml
+index 8ef4f5ba9..24c77b627 100644
+--- a/packages/SystemUI/res/values-tr/strings.xml
++++ b/packages/SystemUI/res/values-tr/strings.xml
+@@ -1724,4 +1724,26 @@
+     <string name="pager_dots_next_content_description" msgid="613943992626163120">"Sonraki"</string>
+     <string name="ambient_cue_autofill_action" msgid="9213025887835308128">"otomatik doldur"</string>
+     <string name="ambient_cue_expand_action" msgid="6803711089932959312">"genişlet"</string>
++    <string name="dynamic_island_screen_record_short">"KAYIT"</string>
++    <string name="dynamic_island_screen_record_active">"Kayıt etkin"</string>
++    <string name="dynamic_island_screen_record_countdown">"%1$s sn içinde başlıyor"</string>
++    <string name="dynamic_island_alarm_title">"Sonraki alarm"</string>
++    <string name="dynamic_island_flashlight_enabled">"Açık"</string>
++    <string name="dynamic_island_flashlight_short">"AÇIK"</string>
++    <string name="dynamic_island_open_action">"Aç"</string>
++    <string name="dynamic_island_open_clock_action">"Saati aç"</string>
++    <string name="dynamic_island_stopwatch_title">"Kronometre"</string>
++    <string name="dynamic_island_alarm_active_title">"Alarm"</string>
++    <string name="dynamic_island_action_snooze">"Ertele"</string>
++    <string name="dynamic_island_action_lap">"Tur"</string>
++    <string name="dynamic_island_action_stop">"Durdur"</string>
++    <string name="dynamic_island_action_resume">"Sürdür"</string>
++    <string name="volume_panel_expand_sliders">"Ses kontrollerini genişlet"</string>
++    <string name="status_bar_classic_icons_title">"Klasik durum çubuğu simgelerine geç"</string>
++    <string name="status_bar_classic_icons_summary">"Dolu Wi-Fi, sinyal ve pil simgelerini göster"</string>
++    <string name="tuner_restart_systemui_dialog_title">"Sistem Arayüzü yeniden başlatılsın mı?"</string>
++    <string name="tuner_restart_systemui_dialog_message">"Bu değişikliği uygulamak için Sistem Arayüzü\'nün yeniden başlatılması gerekiyor. Devam etmek istiyor musunuz?"</string>
++    <string name="zen_alarm_warning_indef">"Bu ayarı öncesinde kapatmazsanız sonraki alarmınızı (<xliff:g id="WHEN" example="07:00">%1$s</xliff:g>) duymayacaksınız"</string>
++    <string name="accessibility_status_bar_vowifi">"Wi-Fi araması"</string>
++    <string name="accessibility_pager_dots_navigate_to_next_page_action">"sonraki sayfaya git"</string>
+ </resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screenrecord_toolbar_settings">Ekran kaydedici ayarları</string>
+    <string name="screenrecord_advanced_options">Gelişmiş seçenekler</string>
+    <string name="screenrecord_settings_while_recording">Bu ayarları değiştirmek için kaydı durdurun.</string>
+    <string name="screenrecord_resolution_dimensions">%1$d × %2$d</string>
+    <string name="screenrecord_default_limit">Varsayılan (%1$s)</string>
+    <string name="screenrecord_size_5gb">5 GB</string>
+    <string name="screenrecord_camera_unavailable">Ön kamera kullanılamıyor. Ekran kaydı devam edecek.</string>
+    <string name="screenrecord_camera_preview">Ön kamera önizlemesi. Taşımak için sürükleyin.</string>
+</resources>

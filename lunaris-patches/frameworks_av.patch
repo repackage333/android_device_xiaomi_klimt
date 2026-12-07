@@ -1,0 +1,23 @@
+diff --git a/services/audioparameterparser/Android.bp b/services/audioparameterparser/Android.bp
+index eb112c48b1..54a3fe2093 100644
+--- a/services/audioparameterparser/Android.bp
++++ b/services/audioparameterparser/Android.bp
+@@ -70,3 +70,18 @@ cc_binary {
+         "main.cpp",
+     ],
+ }
++
++cc_binary {
++    name: "android.hardware.audio.parameter_parser.service",
++    system_ext_specific: true,
++    relative_install_path: "hw",
++
++    defaults: [
++        "android.hardware.audio.parameter_parser.example_defaults",
++    ],
++
++    srcs: [
++        "ParameterParser.cpp",
++        "main.cpp",
++    ],
++}

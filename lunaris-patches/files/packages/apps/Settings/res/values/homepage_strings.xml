@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="homepage_google_summary">Google services and preferences</string>
+    <string name="homepage_connectivity_title">Connectivity</string>
+    <string name="homepage_connectivity_summary">Bluetooth, pairing</string>
+    <string name="homepage_network_title">Network</string>
+    <string name="homepage_network_summary">Network &amp; connectivity</string>
+    <string name="homepage_wifi_title">Wi-Fi</string>
+    <string name="homepage_wallpaper_title">Wallpaper &amp; styles</string>
+    <string name="homepage_modes_summary">Do Not Disturb, custom modes</string>
+    <string name="homepage_battery_summary">Battery usage, Battery Saver</string>
+    <string name="homepage_storage_summary">Used and free space</string>
+    <string name="homepage_location_summary">App access to location</string>
+    <string name="homepage_accounts_summary">Accounts, passkeys, sync</string>
+    <string name="homepage_wellbeing_summary">Screen time, app timers</string>
+    <string name="homepage_about_summary">Model, Android version, legal info</string>
+    <string name="homepage_greeting">Hi, %1$s</string>
+    <string name="homepage_default_user">User</string>
+
+    <string-array name="homepage_search_hints">
+        <item>Are you searching something?</item>
+        <item>Click here to search</item>
+        <item>Lost? Tap to search</item>
+        <item>What are we looking for today?</item>
+        <item>Psst… search lives down here</item>
+    </string-array>
+</resources>

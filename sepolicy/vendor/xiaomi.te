@@ -108,7 +108,7 @@ allow mi_ric self:capability fsetid;
 allow mi_ric vendor_data_file:dir setattr;
 allow mi_ric proc_uptime:file { open read };
 allow mi_ric sysfs_mi_memory:dir r_dir_perms;
-allow mi_ric sysfs_block:dir search;
+allow mi_ric sysfs:dir search;
 allow mi_ric sysfs_bootinfo:dir search;
 allow mi_ric sysfs_bootinfo:file r_file_perms;
 allow mi_ric sysfs_ufs:dir search;
@@ -169,12 +169,18 @@ allow hal_displayfeature mtk_hal_pq:binder { call };
 allow hal_displayfeature persist_data_file:dir { search };
 allow hal_displayfeature persist_data_file:file { getattr open read };
 allow hal_displayfeature sysfs_display_feature:file { getattr open read write };
+allow hal_displayfeature displayfeature_device:chr_file rw_file_perms;
 allow hal_displayfeature sysfs_leds:dir { search };
 allow hal_displayfeature sysfs_leds:file { open read write };
 allow hal_displayfeature sysfs_therm:dir { search };
 allow hal_displayfeature sysfs_therm:file { r_file_perms watch };
 allow hal_displayfeature vendor_data_file:dir { add_name write };
 allow hal_displayfeature vendor_data_file:file { create open read write };
+
+# Allow mtk_hal_pq to reach ComposerExt AIDL (required to release PQ fence and
+# prevent display/hwcomposer AtomicCommit deadlock) and use displayfeature fds.
+typeattribute mtk_hal_pq hal_mtk_composer_ext_client;
+allow mtk_hal_pq hal_displayfeature:fd use;
 
 # network HAL
 type minet, domain;

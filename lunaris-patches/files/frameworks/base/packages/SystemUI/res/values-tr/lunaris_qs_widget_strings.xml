@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2024-2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="lunaris_qs_widget_title">Uygulama widget\'ı</string>
+    <string name="lunaris_qs_widget_choose">Widget seç</string>
+    <string name="lunaris_qs_widget_back">Geri</string>
+    <string name="lunaris_qs_widget_search">Uygulama ve widget ara</string>
+    <string name="lunaris_qs_widget_performance_warning">Widget\'lar Hızlı Ayarlar\'ı ağırlaştırır ve gecikmeye neden olabilir. Paneli kaydırırken animasyonlar duraklatılır.</string>
+    <string name="lunaris_qs_widget_frame_size">Widget alanı: %1$d × %2$d dp. Panel düzenleyicide yeniden boyutlandırın. Daha büyük widget\'lar sığacak şekilde küçültülür.</string>
+    <string name="lunaris_qs_widget_current">Mevcut widget</string>
+    <string name="lunaris_qs_widget_show_background">Kare arka planını göster</string>
+    <string name="lunaris_qs_widget_show_background_summary">Kare arka planı veya kenarlığı olmadan yalnızca widget\'ı göstermek için kapatın.</string>
+    <string name="lunaris_qs_widget_remove">Widget\'ı kaldır</string>
+    <string name="lunaris_qs_widget_select_again">Yeni bir kopya seç</string>
+    <string name="lunaris_qs_widget_unavailable">Widget kullanılamıyor. Başka bir tane seçin.</string>
+    <string name="lunaris_qs_widget_error">Widget yüklenemedi veya yapılandırılamadı. Başka bir widget deneyin.</string>
+    <string name="lunaris_qs_widget_empty">Eşleşen widget yok</string>
+    <string name="lunaris_qs_widget_preview">%1$s önizlemesi</string>
+    <string name="lunaris_qs_widget_no_preview">Önizleme yok</string>
+    <string name="lunaris_qs_content_size">Boyut: %1$d × %2$d</string>
+</resources>

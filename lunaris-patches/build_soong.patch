@@ -1,0 +1,10 @@
+diff --git a/scripts/check_boot_jars/package_allowed_list.txt b/scripts/check_boot_jars/package_allowed_list.txt
+index 9741ea6cb..19f7448dc 100644
+--- a/scripts/check_boot_jars/package_allowed_list.txt
++++ b/scripts/check_boot_jars/package_allowed_list.txt
+@@ -323,3 +323,5 @@ com.camera.camera2.extensions.*
+ ###################################################
+ # Xiaomi Extensions
+ com.xiaomi.extensions.*
++com\.xiaomi\.ims
++com\.xiaomi\.ims\..*
