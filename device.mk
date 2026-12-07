@@ -149,6 +149,7 @@ PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
     libperfctl_vendor \
     libpowerhalwrap_vendor \
+    vendor.mediatek.hardware.mtkpower-service.klimt \
     vendor.mediatek.hardware.mtkpower@1.0 \
     vendor.mediatek.hardware.mtkpower@1.1 \
     vendor.mediatek.hardware.mtkpower@1.2
