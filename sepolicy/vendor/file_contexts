@@ -37,6 +37,7 @@
 /vendor/bin/hw/vendor\.dolby\.media\.c2-service-vision                     u:object_r:hal_dolby_c2_vision_exec:s0
 /vendor/bin/hw/vendor\.mediatek\.hardware\.aee@V1-service                  u:object_r:mtk_hal_aee_exec:s0
 /vendor/bin/hw/vendor\.mediatek\.hardware\.mbrain-service\.mediatek        u:object_r:mtk_hal_mbrain_exec:s0
+/vendor/bin/hw/vendor\.mediatek\.hardware\.mtkpower-service\.klimt          u:object_r:mtk_hal_power_exec:s0
 /vendor/bin/hw/vendor\.qti\.sla\.service@2\.0-service                      u:object_r:hal_sla_exec:s0
 /vendor/bin/hw/vendor\.xiaomi\.aidl\.minet@1\.0-service                    u:object_r:minet_exec:s0
 /vendor/bin/hw/vendor\.xiaomi\.hardware\.cld_aidl-service                  u:object_r:xiaomi_cld_exec:s0

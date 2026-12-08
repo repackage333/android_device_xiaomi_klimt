@@ -16,3 +16,6 @@ allowxperm mtk_hal_power proc_easmgr:file ioctl { 0x673d 0x673e };
 # mpbe asks the power HAL for a hint, and it looks the caller up in /proc.
 allow mtk_hal_power mpbe:dir { getattr search };
 allow mtk_hal_power mpbe:file r_file_perms;
+
+# Double tap to wake bridge talks to /dev/xiaomi-touch.
+allow mtk_hal_power xiaomi_touch_device:chr_file rw_file_perms;

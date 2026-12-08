@@ -4,6 +4,13 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-allow hal_usb_gadget_default sysfs_udc:dir { search };
-allow hal_usb_gadget_default sysfs_usb:file { getattr open read };
+r_dir_file(hal_usb_gadget_default, sysfs_udc)
+r_dir_file(hal_usb_gadget_default, sysfs_usb)
+allow hal_usb_gadget_default sysfs_usb:file rw_file_perms;
+r_dir_file(hal_usb_gadget_default, sysfs_usb_nonplat)
+allow hal_usb_gadget_default sysfs_usb_nonplat:file rw_file_perms;
+allow hal_usb_gadget_default functionfs:dir { watch watch_reads };
+allow hal_usb_gadget_default configfs:dir create_dir_perms;
+allow hal_usb_gadget_default configfs:file create_file_perms;
 get_prop(hal_usb_gadget_default, usb_control_prop)
+set_prop(hal_usb_gadget_default, vendor_mtk_usb_prop)

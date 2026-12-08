@@ -100,7 +100,7 @@ PRODUCT_PACKAGES += \
 
 # MediaTek slot switcher and its vendor modem bridge.
 PRODUCT_PACKAGES += \
-    EsimSwitcher \
+    XiaomiEsimSwitcher \
     init.esim.rc \
     init.esim.sh
 
@@ -118,15 +118,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     mediatek-common
 
-PRODUCT_BOOT_JARS += \
-    system_ext:mediatek-common
-
 # IMS
 PRODUCT_PACKAGES += \
     KlimtProtectedBroadcasts
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.miui.euicc.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-com.miui.euicc.xml
 
 # Fingerprint
 PRODUCT_PACKAGES += \
@@ -151,6 +149,7 @@ PRODUCT_PACKAGES += \
     libmtkperf_client_vendor \
     libperfctl_vendor \
     libpowerhalwrap_vendor \
+    vendor.mediatek.hardware.mtkpower-service.klimt \
     vendor.mediatek.hardware.mtkpower@1.0 \
     vendor.mediatek.hardware.mtkpower@1.1 \
     vendor.mediatek.hardware.mtkpower@1.2
@@ -233,10 +232,29 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces \
     hardware/google/pixel/pixelstats \
     hardware/mediatek \
-    hardware/mediatek/libmtkperf_client \
     hardware/xiaomi
 
 PRODUCT_SOURCE_ROOT_DIRS += \
+    -hardware/mediatek/aidl/bluetooth_audio \
+    -hardware/mediatek/aidl/memtrack \
+    -hardware/mediatek/aidl/mtkpower \
+    -hardware/mediatek/aidl/thermal \
+    -hardware/mediatek/chipinfo \
+    -hardware/mediatek/connectivity/conninfra_loader \
+    -hardware/mediatek/frameworks \
+    -hardware/mediatek/hidl/mtkpower \
+    -hardware/mediatek/interfaces/hardware/bluetooth/audio \
+    -hardware/mediatek/interfaces/hardware/lbs \
+    -hardware/mediatek/interfaces/hardware/mtkpower \
+    -hardware/mediatek/interfaces/hardware/mtkradioex/3.0 \
+    -hardware/mediatek/interfaces/hardware/netdagent \
+    -hardware/mediatek/libaedv \
+    -hardware/mediatek/libion_mtk \
+    -hardware/mediatek/libmtkperf_client \
+    -hardware/mediatek/wlan/config \
+    -hardware/mediatek/wlan/wlan_assistant \
+    -hardware/nxp/keymint \
+    -hardware/nxp/weaver \
     -vendor/qcom/opensource/interfaces/qacs
 
 # Thermal HAL reporting; vendor thermal engines retain cooling control.

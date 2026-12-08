@@ -4,11 +4,10 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# WitAqua
-WITAQUA_MAINTAINER := Misaka (@misakazip)
-PROCESSOR_INFO := MediaTek Dimensity 9400+
-CAMERA_REAR_INFO := 50,50,12
-CAMERA_FRONT_INFO := 32
+# crDroid
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_HAS_UDFPS := true
+WITH_GMS := true
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
@@ -17,8 +16,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from klimt device
 $(call inherit-product, device/xiaomi/klimt/device.mk)
 
-# Inherit some common Lineage stuff.
+# Inherit some common Lineage / crDroid stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+
+# Inherit MindTheGapps (Android 17 / cinnamonbun)
+$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
 
 PRODUCT_DEVICE := klimt
 PRODUCT_NAME := lineage_klimt

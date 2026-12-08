@@ -5,3 +5,13 @@
 #
 
 allow hal_usb_default sysfs_extcon:dir { search };
+r_dir_file(hal_usb_default, sysfs_usb_nonplat)
+allow hal_usb_default sysfs_usb_nonplat:file rw_file_perms;
+r_dir_file(hal_usb_default, sysfs_udc)
+allow hal_usb_default sysfs_udc:file rw_file_perms;
+r_dir_file(hal_usb_default, sysfs_usb)
+allow hal_usb_default sysfs_usb:file rw_file_perms;
+allow hal_usb_default configfs:dir search;
+allow hal_usb_default configfs:file rw_file_perms;
+get_prop(hal_usb_default, usb_control_prop)
+set_prop(hal_usb_default, vendor_mtk_usb_prop)
