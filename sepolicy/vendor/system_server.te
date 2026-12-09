@@ -10,3 +10,8 @@ allow system_server klimt_felica:binder call;
 allow system_server klimt_felica:fd use;
 allow system_server klimt_felica:fifo_file write;
 allow system_server mtk_hal_mali_platform_default_service:service_manager find;
+
+# Allow BatteryService to read Xiaomi PD adapter verification status for Turbo Charging.
+allow system_server sysfs_xiaomi_pd_adapter:dir search;
+allow system_server sysfs_xiaomi_pd_adapter:file r_file_perms;
+allow system_server sysfs_xiaomi_pd_adapter:lnk_file r_file_perms;

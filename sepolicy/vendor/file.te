@@ -28,3 +28,4 @@ type vendor_dolby_data_file, file_type, data_file_type;
 # lands on socket_device, which init may not unlink when the service restarts.
 type fpsensor_socket, file_type;
 type sysfs_powersave, fs_type, sysfs_type;
+type sysfs_xiaomi_pd_adapter, fs_type, sysfs_type;

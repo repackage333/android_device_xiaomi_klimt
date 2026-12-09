@@ -13,6 +13,9 @@
     <!-- The panel is 1280x2772, an aspect ratio of 2.17. -->
     <bool name="config_haveHigherAspectRatioScreen">true</bool>
 
+    <!-- Enable Charging Control via /sys/class/power_supply/battery/input_suspend. -->
+    <bool name="config_chargingControlEnabled">true</bool>
+
     <string-array name="config_restartActionsList">
         <item>restart</item>
         <item>restart_recovery</item>
