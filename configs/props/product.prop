@@ -31,7 +31,6 @@ ro.product.mod_device=klimt_global
 ro.product.marketname=Xiaomi 15T Pro
 
 # Display
-debug.sf.disable_backpressure=1
 persist.sys.sf.releasebuf_rt=1
 ro.surface_flinger.ignore_hdr_camera_layers=true
 

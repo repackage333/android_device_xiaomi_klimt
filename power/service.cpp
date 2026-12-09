@@ -98,12 +98,19 @@ class KlimtPower : public IPowerDelegator {
             setDoubleTapWake(enabled);
             return ScopedAStatus::ok();
         }
+        if (type == Mode::EXPENSIVE_RENDERING) {
+            return ScopedAStatus::ok();
+        }
         return IPowerDelegator::setMode(type, enabled);
     }
 
     ScopedAStatus isModeSupported(Mode type, bool* _aidl_return) override {
         if (type == Mode::DOUBLE_TAP_TO_WAKE) {
             *_aidl_return = true;
+            return ScopedAStatus::ok();
+        }
+        if (type == Mode::EXPENSIVE_RENDERING) {
+            *_aidl_return = false;
             return ScopedAStatus::ok();
         }
         return IPowerDelegator::isModeSupported(type, _aidl_return);
