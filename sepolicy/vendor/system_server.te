@@ -10,3 +10,7 @@ allow system_server klimt_felica:binder call;
 allow system_server klimt_felica:fd use;
 allow system_server klimt_felica:fifo_file write;
 allow system_server mtk_hal_mali_platform_default_service:service_manager find;
+
+# Allow BatteryService to traverse power_supply sysfs for OEM fast charger status.
+allow system_server sysfs_batteryinfo:dir search;
+allow system_server sysfs_batteryinfo:lnk_file r_file_perms;

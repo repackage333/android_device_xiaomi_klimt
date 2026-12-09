@@ -5,8 +5,17 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Allow ImsManager to enable VoLTE when supported by the carrier. -->
+    <!-- Enable IMS (VoLTE, ViLTE, VoWiFi) and 5G SA/NSA device capabilities. -->
     <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_allow_ussd_over_ims">true</bool>
+    <bool name="config_telephony5gStandalone">true</bool>
+    <bool name="config_telephony5gNonStandalone">true</bool>
+    <bool name="config_hotswapCapable">true</bool>
+    <bool name="skip_restoring_network_selection">true</bool>
+    <bool name="config_switch_phone_on_voice_reg_state_change">false</bool>
+    <bool name="config_voice_data_sms_auto_fallback">true</bool>
 
     <!-- The panel reports 60, 90, 120 and 144 Hz and prefers 144. AOSP defaults
          config_defaultRefreshRate to 60, which votes a render frame rate cap of
@@ -29,6 +38,12 @@
 
     <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
     <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+    <!-- Xiaomi HyperCharge / Turbo Charging detection -->
+    <bool name="config_hasTurboPowerCharger">true</bool>
+    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/power_supply/usb/pd_authentication</string>
+    <string name="config_oemFastChargerStatusPath2" translatable="false">/sys/class/power_supply/bms/fastcharge_mode</string>
+    <string name="config_oemFastChargerStatusValue" translatable="false">1</string>
     <bool name="config_showNavigationBar">true</bool>
     <bool name="config_supportsCamToggle">true</bool>
     <bool name="config_supportsMicToggle">true</bool>

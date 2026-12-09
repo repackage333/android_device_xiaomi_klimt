@@ -45,3 +45,8 @@ genfscon sysfs /devices/platform/1c013000.dvfsrc                 u:object_r:sysf
 
 # mi_thermald toggles /sys/powersave/boost, which carries no label of its own.
 genfscon sysfs /powersave                                        u:object_r:sysfs_powersave:s0
+
+# Xiaomi PD adapter authentication (Charging_Adapter/pd_adapter) and Type-C role nodes
+# used by batterysecret for 90W HyperCharge handshake.
+genfscon sysfs /devices/platform/pd-adapter                      u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/rt-pd-manager                   u:object_r:sysfs_batteryinfo:s0
